@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5장 흔들기만 하는데 왜 앞으로 갈까 — 마찰의 비대칭 · 뱀 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="뱀 비늘은 앞뒤로는 잘 미끄러지고 옆으로는 잘 안 미끄러집니다. 옆 마찰 ÷ 앞 마찰 = r이 1보다 클 때만 뱀이 앞으로 갑니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="5장 흔들기만 하는데 왜 앞으로 갈까 — 마찰의 비대칭">
+<meta property="og:description" content="뱀 비늘은 앞뒤로는 잘 미끄러지고 옆으로는 잘 안 미끄러집니다. 옆 마찰 ÷ 앞 마찰 = r이 1보다 클 때만 뱀이 앞으로 갑니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_08_snake/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "흔들기만 하는데 왜 앞으로 갈까 — 마찰의 비대칭", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "뱀 수학 연구실"}, "teaches": ["이방성 마찰", "벡터 분해", "힘의 평형"], "url": "https://adminmrobo.github.io/creature_math_08_snake/ch05.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 사인파</a><a href="ch02.html">2 진행파</a><a href="ch03.html">3 각도 더하기</a><a href="ch04.html">4 곡선의 길이</a><a href="ch05.html" class=on>5 마찰 비대칭</a><a href="ch06.html">6 가장 빠른 굽힘</a><a href="ch07.html">7 곡률</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">뱀 수학 연구실 · 5장</div>
+<h1>흔들기만 하는데 왜 앞으로 갈까 — 마찰의 비대칭</h1>
+<figure class="hero"><img src="img/preview_ice.webp" alt="마찰 비 1(얼음판)에서 제자리에서만 꿈틀대는 뱀. 바닥 자국이 거의 없다." width="1200" height="675"><figcaption>마찰 비 1(얼음판)에서 제자리에서만 꿈틀대는 뱀. 바닥 자국이 거의 없다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 뱀 비늘은 앞뒤로는 잘 미끄러지고 옆으로는 잘 안 미끄러집니다. 옆 마찰 ÷ 앞 마찰 = r이 1보다 클 때만 뱀이 앞으로 갑니다.</li><li><b>왜 중요한가:</b> 몸이 45도로 놓였을 때 앞으로 가는 비율은 (r − 1) ÷ (r + 1)입니다. r = 1이면 0, r = 10이면 0.818 — 마찰이 &#x27;같으면&#x27; 제자리입니다.</li><li><b>현장에서는:</b> 스키와 스케이트 날, 노 젓기, 썰매 개 대신 바퀴 달린 뱀 로봇, 오르막 스키의 &#x27;물개 가죽&#x27;이 같은 원리를 씁니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 사인파</span><i>→</i><span class="">2 진행파</span><i>→</i><span class="">3 각도 더하기</span><i>→</i><span class="">4 곡선의 길이</span><i>→</i><span class="on">5 마찰 비대칭</span><i>→</i><span class="">6 가장 빠른 굽힘</span><i>→</i><span class="">7 곡률</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>하루 씨, 얼음판 위에서 뱀이 S자로 흔들면 어떻게 될까요?</div></div><div class="say "><img src="img/cast/haru.png" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>음… 미끄러져서 제자리에서 꿈틀대기만 할 것 같아요. 물고기를 땅에 놓은 것처럼요.</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>맞아요. 흔들기는 같은데 땅이 다릅니다. 무엇이 다른지 화살표를 두 방향으로 나눠서 봅시다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 2장의 물결은 꼬리 쪽으로 흘러가지만, 그것만으로는 몸이 앞으로 가지 않습니다. 얼음 위에서는 흔들어도 제자리입니다.</p>
+      <p><b>앞 방법의 한계</b> — &#x27;몸을 흔들면 앞으로 간다&#x27;고만 적으면, 얼음판·모래·풀밭에서 왜 빠르기가 다른지 설명할 수 없습니다.</p>
+      <p><b>해법</b> — 마디가 미끄러지는 속도를 몸 방향(앞) 몫과 옆 몫으로 나눕니다. 앞 몫에는 작은 마찰 μt, 옆 몫에는 큰 마찰 μn = r·μt가 걸립니다. 몸 전체의 힘과 돌림힘 합이 0이 되는 속도를 풉니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 스케이트 날은 앞으로는 쭉 미끄러지지만 옆으로는 잘 안 밀립니다. 그래서 날을 비스듬히 밀면 앞으로 나갑니다. 뱀 비늘이 스케이트 날 역할을 합니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/haru.png" alt="하루"><div><b>하루</b> (r − 1) ÷ (r + 1)에서 왜 r에서 1을 빼요? 1이 무슨 뜻이에요?</div></div>
+      <p class="school">학교 수학으로 보면: 벡터를 두 방향으로 나누기(cos, sin), 분수식</p>
+      <div class="formula">마찰 = −(μt · 앞 몫 · 앞 방향 + μn · 옆 몫 · 옆 방향),  r = μn ÷ μt<br>45도로 놓인 몸: 앞으로 가는 비율 η = (r − 1) ÷ (r + 1)<br>r = 1 이면 η = 0 (제자리)</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>μt</b></td><td>몸 방향(앞뒤)으로 미끄러질 때의 마찰 — 작음</td></tr><tr><td><b>μn</b></td><td>옆으로 미끄러질 때의 마찰 — 큼</td></tr><tr><td><b>r</b></td><td>옆 ÷ 앞. 1이면 어느 쪽이나 같은 얼음판, 클수록 레일 위</td></tr><tr><td><b>r − 1</b></td><td>옆과 앞의 &#x27;차이&#x27;. 차이가 있어야 미는 힘이 생김</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>45도로 놓인 마디가 속도 (1, 0)으로 미끄러질 때: 앞 몫 <b>0.707</b>, 옆 몫 <b>0.707</b></li><li>r = 1 → η = 0 ÷ 2 = <b>0</b>,  r = 2 → 1 ÷ 3 = <b>0.333</b>,  r = 3 → <b>0.5</b>,  r = 10 → 9 ÷ 11 = <b>0.818</b></li><li>엔진으로 사인파 몸(최대 굽힘 0.8)을 돌리면 물결 한 번에: r = 1 → <b>0</b>, r = 2 → 0.138, r = 10 → <b>0.526</b>, r = 50 → 0.757 (몸 길이 배)</li><li>진짜 뱀 비늘은 옆 마찰이 앞의 약 <b>1.8배</b>(0.20 ÷ 0.11) — 그래서 뱀은 몸 일부를 살짝 들어 무게를 옮기며 더 잘 갑니다</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="하루"><div><b>하루</b> 1은 &#x27;옆과 앞이 똑같다&#x27;는 뜻이네요. 거기서 얼마나 벗어나느냐가 r − 1이고요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="45도로 놓인 몸 마디에 미끄러지는 속도 화살표를 앞 몫과 옆 몫으로 나누고, 옆 몫에는 큰 마찰, 앞 몫에는 작은 마찰이 걸려 합친 힘이 앞쪽을 향하는 그림. 오른쪽은 r = 1 얼음판과 r = 10 홈 매트 비교">
+<rect width="860" height="300" fill="#fff"/>
+<defs><marker id="a5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="context-stroke"/></marker></defs>
+<line x1="120" y1="240" x2="300" y2="60" stroke="#2f8f63" stroke-width="22" stroke-linecap="round" opacity=".85"/>
+<text x="250" y="52" font-size="15" fill="#2f8f63">몸 마디 (45도)</text>
+<line x1="210" y1="150" x2="330" y2="150" stroke="#1b2430" stroke-width="3" marker-end="url(#a5)"/><text x="300" y="140" font-size="15" fill="#1b2430">미끄러짐 (1, 0)</text>
+<line x1="210" y1="150" x2="270" y2="90" stroke="#2f7fb8" stroke-width="3" marker-end="url(#a5)"/><text x="156" y="96" font-size="14" fill="#2f7fb8">앞 몫 0.707</text>
+<line x1="210" y1="150" x2="270" y2="210" stroke="#e2577f" stroke-width="3" marker-end="url(#a5)"/><text x="276" y="226" font-size="14" fill="#e2577f">옆 몫 0.707</text>
+<line x1="210" y1="150" x2="190" y2="170" stroke="#2f7fb8" stroke-width="5" marker-end="url(#a5)"/>
+<line x1="210" y1="150" x2="90" y2="30" stroke="#e2577f" stroke-width="5" marker-end="url(#a5)" opacity=".8"/>
+<text x="20" y="22" font-size="14" fill="#e2577f">옆 마찰 (r배 큼)</text><text x="70" y="196" font-size="14" fill="#2f7fb8">앞 마찰 (작음)</text>
+<g transform="translate(470 40)">
+<rect x="0" y="0" width="360" height="100" rx="12" fill="#eef5fb" stroke="#c9d3dd"/><text x="14" y="26" font-size="15" fill="#2f7fb8">얼음판 r = 1 → η = 0</text>
+<path d="M40 60 c20 -25 40 25 60 0 s40 25 60 0 s40 25 60 0" fill="none" stroke="#2f8f63" stroke-width="6"/><text x="250" y="66" font-size="14" fill="#5b6878">제자리 꿈틀</text>
+<rect x="0" y="130" width="360" height="100" rx="12" fill="#fff6ea" stroke="#e7cfa6"/><text x="14" y="156" font-size="15" fill="#e0952f">홈 매트 r = 10 → η = 0.818</text>
+<g stroke="#e7cfa6"><line x1="20" y1="170" x2="20" y2="220"/><line x1="42" y1="170" x2="42" y2="220"/><line x1="64" y1="170" x2="64" y2="220"/><line x1="86" y1="170" x2="86" y2="220"/><line x1="108" y1="170" x2="108" y2="220"/><line x1="130" y1="170" x2="130" y2="220"/><line x1="152" y1="170" x2="152" y2="220"/><line x1="174" y1="170" x2="174" y2="220"/><line x1="196" y1="170" x2="196" y2="220"/><line x1="218" y1="170" x2="218" y2="220"/><line x1="240" y1="170" x2="240" y2="220"/><line x1="262" y1="170" x2="262" y2="220"/><line x1="284" y1="170" x2="284" y2="220"/><line x1="306" y1="170" x2="306" y2="220"/><line x1="328" y1="170" x2="328" y2="220"/></g>
+<path d="M40 195 c20 -25 40 25 60 0 s40 25 60 0 s40 25 60 0" fill="none" stroke="#2f8f63" stroke-width="6"/><line x1="230" y1="195" x2="320" y2="195" stroke="#2f8f63" stroke-width="3" marker-end="url(#a5)"/></g>
+</svg><figcaption>옆으로 미끄러지기 어려울수록(r이 클수록), 마찰을 합친 힘이 몸을 앞으로 밉니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>마찰 비 r을 1로 내려 보세요. 뱀이 흔드는 건 똑같은데 무엇이 달라지나요?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>마찰이 작아지면 미끄러지니까 더 빨리 가겠죠! 얼음판은 빠르잖아요.</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>r = 1로 해 봐. 빠르기 읽기 줄이 몇이야?</div></div><div class="say "><img src="img/cast/haru.png" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>0이에요! 마찰이 &#x27;작은&#x27; 게 아니라 &#x27;옆과 앞이 같은&#x27; 거라 밀 데가 없어요. r을 올리면 다시 가요.</div></div></div>
+  <div id="anim" data-hint="왼쪽은 위에서 본 뱀과 마디마다 마찰 화살표(분홍 = 옆, 파랑 = 앞), 오른쪽은 r에 따른 빠르기 그래프입니다." data-alt="흔들기만 하는데 왜 앞으로 갈까 — 마찰의 비대칭 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?ratio=1">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch5.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch5.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="5장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>스케이트와 스키, 썰매 날, 칼로 빵을 자를 때 앞뒤로만 잘 미끄러지는 칼날, 결 방향이 있는 털옷(쓰다듬으면 한쪽만 부드러움)이 &#x27;방향마다 다른 마찰&#x27;입니다.</p></div><div><h3>현장에서는</h3><p>뱀 로봇은 배에 작은 바퀴를 달아 옆으로는 안 밀리고 앞뒤로만 굴러가게 만듭니다(r을 크게). 산악 스키의 &#x27;스킨&#x27;, 의료용 내시경 로봇, 파이프 점검 로봇도 같은 원리입니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>여기서는 마찰이 미끄러지는 빠르기에 비례한다고 단순하게 봤습니다(점성 마찰). 진짜 땅의 마찰은 빠르기와 상관없이 일정한 쪽에 가깝고, 뱀은 앞으로·뒤로·옆으로 마찰이 셋 다 다르며, 몸 일부를 들어 무게를 옮깁니다. 이런 효과가 빠르기를 크게 바꿉니다.</p><p class="kicker" style="margin:6px 0 0">뱀 비늘 마찰 측정과 S자 운동 모형: Hu, D. L., Nirody, J., Scott, T., Shelley, M. J. (2009) The mechanics of slithering locomotion, PNAS 106(25)</p></div>
+  <div class="box" style="margin-top:14px"><h3>참고 학습 — 연구실의 다른 글에서 이어 보기</h3><ul><li><a href="https://adminmrobo.github.io/vector_analysis_lab/">벡터 분석 랩 — 네 개의 자로 읽는 화살표</a> — 화살표를 두 방향으로 나누기 <span class="kicker">(<a href="https://ahnboat.xyz/#/lab-server/rack05/linear-algebra/vector-calculus">ahnboat.xyz 서가</a>)</span></li><li><a href="https://adminmrobo.github.io/euclidean_space_lab/01_ruler_rooms.html">자와 각도기의 방 ①편</a> — 겹침 점수(내적)와 각도 <span class="kicker">(<a href="https://ahnboat.xyz/#/lab-server/rack05/mathematics/coordinate-space">ahnboat.xyz 서가</a>)</span></li></ul><p class="kicker" style="margin:6px 0 0">더 많은 글: <a href="https://ahnboat.xyz/articlestudy/">ahnboat.xyz · Article &amp; Study</a> · <a href="https://adminmrobo.github.io/">adminmrobo.github.io</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch05_friction.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>np.outer(tg, tg) + r * np.outer(nn, nn)</code></td><td>앞 방향에는 마찰 1, 옆 방향에는 마찰 r을 거는 &#x27;마찰 표(행렬)&#x27;</td></tr><tr><td><code>np.linalg.solve(M3, b)</code></td><td>힘 2개 + 돌림힘 1개의 합이 0이 되는 속도 (Vx, Vy, Ω)를 풀기</td></tr><tr><td><code>(r - 1) / (r + 1)</code></td><td>45도로 놓인 몸의 앞으로 가는 비율</td></tr></table>
+    <pre class="code"><code># 5장 마찰의 비대칭 — 옆 마찰(μn)이 앞 마찰(μt)보다 커야 앞으로 간다.
+# 45도로 놓인 몸: 앞으로 가는 비율 η = (r − 1) ÷ (r + 1),  r = μn ÷ μt
+# 실행: python ch05_friction.py  →  ch05_friction.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+v = np.array([1.0, 0.0])                                   # 땅에 대해 미끄러지는 속도
+t = np.array([np.cos(np.pi / 4), np.sin(np.pi / 4)])        # 몸 방향(45도)
+n = np.array([-t[1], t[0]])                                # 몸에 수직인 방향
+print(f&quot;속도 (1, 0)을 몸 방향과 옆 방향으로 나누면: 앞 {v@t:.3f}, 옆 {v@n:.3f}&quot;)
+for r in (1, 2, 3, 10):
+    print(f&quot;r = {r:&gt;2}: 앞으로 가는 비율 η = ({r} − 1) ÷ ({r} + 1) = {(r-1)/(r+1):.3f}&quot;)
+
+# 엔진과 같은 계산: 몸 길이 1, 마디 40개, 최대 굽힘 0.8, 몸 위 물결 1개, 1초에 1번
+def shape(t, N=40, A=0.8):
+    s = (np.arange(N) + 0.5) / N; th = A * np.sin(2 * np.pi * (s - t))
+    p = -np.c_[np.cumsum(np.cos(th)), np.cumsum(np.sin(th))] / N
+    return p - p.mean(0), np.c_[np.cos(th), np.sin(th)]
+def travel(r, T=3.0, dt=1 / 120):
+    X = np.zeros(2); psi = 0.0; xs = []
+    for k in range(int(T / dt)):
+        P, Tg = shape(k * dt); P2, _ = shape(k * dt + dt); U = (P2 - P) / dt
+        M3 = np.zeros((3, 3)); b = np.zeros(3)
+        for p, tg, u in zip(P, Tg, U):
+            nn = np.array([-tg[1], tg[0]]); M = (np.outer(tg, tg) + r * np.outer(nn, nn)) / 40
+            B = np.array([[1, 0, -p[1]], [0, 1, p[0]]]); M3 += B.T @ M @ B; b -= B.T @ M @ u
+        q = np.linalg.solve(M3, b); R = np.array([[np.cos(psi), -np.sin(psi)], [np.sin(psi), np.cos(psi)]])
+        X = X + R @ q[:2] * dt; psi += q[2] * dt; xs.append(X[0])
+    return (xs[-1] - xs[len(xs) // 3]) / 2                 # 1초(물결 한 번)에 나아간 거리
+res = {r: travel(r) for r in (1, 2, 5, 10, 50)}
+for r, d in res.items(): print(f&quot;엔진 계산 r = {r:&gt;2}: 물결 한 번에 몸 길이의 {abs(d) if abs(d) &lt; 5e-4 else d:.3f}배 전진&quot;)
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 3.8), dpi=110)
+rs = np.linspace(1, 20, 200); a1.plot(rs, (rs - 1) / (rs + 1), color=&quot;#2f7fb8&quot;); a1.axhline(1, color=&quot;#c9d3dd&quot;, ls=&quot;--&quot;)
+a1.set_xlabel(&quot;friction ratio r = side / forward&quot;); a1.set_ylabel(&quot;efficiency&quot;); a1.set_title(&quot;45-degree body: (r - 1) / (r + 1)&quot;)
+a2.plot(list(res), list(res.values()), &quot;o-&quot;, color=&quot;#e2577f&quot;); a2.set_xscale(&quot;log&quot;)
+a2.set_xlabel(&quot;friction ratio r (log)&quot;); a2.set_ylabel(&quot;advance per wave (body lengths)&quot;); a2.set_title(&quot;Simulated snake (engine)&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch05_friction.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">속도 (1, 0)을 몸 방향과 옆 방향으로 나누면: 앞 0.707, 옆 -0.707
+r =  1: 앞으로 가는 비율 η = (1 − 1) ÷ (1 + 1) = 0.000
+r =  2: 앞으로 가는 비율 η = (2 − 1) ÷ (2 + 1) = 0.333
+r =  3: 앞으로 가는 비율 η = (3 − 1) ÷ (3 + 1) = 0.500
+r = 10: 앞으로 가는 비율 η = (10 − 1) ÷ (10 + 1) = 0.818
+엔진 계산 r =  1: 물결 한 번에 몸 길이의 0.000배 전진
+엔진 계산 r =  2: 물결 한 번에 몸 길이의 0.138배 전진
+엔진 계산 r =  5: 물결 한 번에 몸 길이의 0.362배 전진
+엔진 계산 r = 10: 물결 한 번에 몸 길이의 0.526배 전진
+엔진 계산 r = 50: 물결 한 번에 몸 길이의 0.757배 전진</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_08_snake/blob/main/python/notebooks/ch05_friction.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch05_friction.webp" alt="흔들기만 하는데 왜 앞으로 갈까 — 마찰의 비대칭 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch05_friction.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 &#x27;마찰 비대칭으로 뱀이 앞으로 가는&#x27; 계산을 써 줘.
+- 속도 (1, 0)을 45도 방향 몸의 앞 몫과 옆 몫(내적)으로 나눠 출력한다.
+- r = 1, 2, 3, 10에서 η = (r − 1) ÷ (r + 1)을 소수 셋째 자리까지 출력한다.
+- 시뮬레이션: 몸 길이 1, 마디 40개, 마디 방향 θ = 0.8 × sin(2π(s − t)). 몸 점은 무게중심이 원점이 되게 한다.
+  마디 속도 = (Vx, Vy) + Ω × (자리) + 몸 모양이 변하는 속도. 마찰 = −(앞 몫 × 1 × 앞 방향 + 옆 몫 × r × 옆 방향).
+  힘 두 개와 돌림힘 하나의 합이 0이 되도록 (Vx, Vy, Ω)를 3×3 일차방정식으로 풀고 1/120초씩 3초 움직인다.
+  r = 1, 2, 5, 10, 50마다 &#x27;물결 한 번(1초)에 나아간 거리&#x27;를 출력한다.
+- 그림 두 칸: (r − 1) ÷ (r + 1) 곡선, 시뮬레이션 결과(r 로그 눈금). 그래프 글자는 영어로.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>r = 1에서도 앞으로 가는 결과가 나오는지 — 마찰을 앞과 옆으로 나누지 않고 한 덩어리로 계산했거나, 몸 모양 변화 속도를 빼먹은 경우입니다. r = 1이면 반드시 0이어야 합니다.</li><li>돌림힘(회전) 식을 빼고 힘 두 개만 풀었는지 — 그러면 몸이 제멋대로 돌아야 할 만큼을 무시해 r = 10에서 0.526과 다른 값이 나옵니다.</li><li>마찰 부호를 +로 써서 속도를 키우지 않았는지 — 마찰은 늘 미끄러지는 방향의 반대입니다. 뱀이 뒤로 가면 부호를 확인하세요.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch05 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. (1 − 1) ÷ (1 + 1) = 0. 옆과 앞이 같으면 밀어 줄 &#x27;차이&#x27;가 없어 제자리입니다." data-wrong="마찰의 크기보다 &#x27;옆과 앞의 차이&#x27;가 중요해요. r = 1을 (r − 1) ÷ (r + 1)에 넣어 보세요."><b>질문 1. 옆 마찰과 앞 마찰이 똑같은(r = 1) 얼음판에서 뱀이 S자로 흔들면?</b><div class="opts"><button class="opt" data-ok="0">더 빨리 간다</button><button class="opt" data-ok="1">제자리에서 꿈틀댄다</button><button class="opt" data-ok="0">뒤로 간다</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. (3 − 1) ÷ (3 + 1) = 2 ÷ 4 = 0.5." data-wrong="(r − 1) ÷ (r + 1)에 r = 3을 넣어 보세요."><b>질문 2. 45도로 놓인 몸, r = 3일 때 앞으로 가는 비율은?</b><div class="opts"><button class="opt" data-ok="0">0.333</button><button class="opt" data-ok="1">0.5</button><button class="opt" data-ok="0">0.75</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 바퀴는 앞뒤로 잘 구르고 옆으로는 안 밀려서 r이 아주 커집니다." data-wrong="바퀴가 잘 구르는 방향과 안 구르는 방향을 생각해 보세요."><b>질문 3. 뱀 로봇 배에 옆으로는 안 구르는 바퀴를 다는 까닭은?</b><div class="opts"><button class="opt" data-ok="0">앞 마찰을 키우려고</button><button class="opt" data-ok="1">옆 마찰 ÷ 앞 마찰(r)을 크게 하려고</button><button class="opt" data-ok="0">무게를 줄이려고</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch05.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>옆 마찰이 클수록 잘 간다는 걸 알았습니다. 그럼 몸은 많이 굽힐수록 좋을까요? 다음 장에서 &#x27;가장 빠른 굽힘&#x27;을 찾습니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch04.html"><small>← 앞 장</small>4장 곡선의 길이</a><a class="next" href="ch06.html"><small>다음 장 →</small>6장 가장 빠른 굽힘</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>이방성 마찰</dt><dd>방향에 따라 크기가 다른 마찰. 뱀 비늘은 옆 마찰이 앞 마찰보다 큼</dd><dt>벡터 분해</dt><dd>화살표 하나를 서로 수직인 두 방향의 몫으로 나누기 (내적)</dd><dt>힘의 평형</dt><dd>힘의 합과 돌림힘의 합이 0 — 빠르기가 일정할 때의 조건</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/snake-core.js">snake-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch05.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

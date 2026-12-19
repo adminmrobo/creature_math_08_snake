@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3장 길이가 변하지 않는 몸 — 각도 더하기 · 뱀 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="몸을 같은 길이의 마디 여러 개로 나누고, 마디마다 방향(각도)만 사인으로 정합니다. 마디를 (cos θ, sin θ)씩 이어 붙이면 몸이 됩니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="3장 길이가 변하지 않는 몸 — 각도 더하기">
+<meta property="og:description" content="몸을 같은 길이의 마디 여러 개로 나누고, 마디마다 방향(각도)만 사인으로 정합니다. 마디를 (cos θ, sin θ)씩 이어 붙이면 몸이 됩니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_08_snake/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "길이가 변하지 않는 몸 — 각도 더하기", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "뱀 수학 연구실"}, "teaches": ["서펜노이드 곡선", "정기구학", "삼각비"], "url": "https://adminmrobo.github.io/creature_math_08_snake/ch03.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 사인파</a><a href="ch02.html">2 진행파</a><a href="ch03.html" class=on>3 각도 더하기</a><a href="ch04.html">4 곡선의 길이</a><a href="ch05.html">5 마찰 비대칭</a><a href="ch06.html">6 가장 빠른 굽힘</a><a href="ch07.html">7 곡률</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">뱀 수학 연구실 · 3장</div>
+<h1>길이가 변하지 않는 몸 — 각도 더하기</h1>
+<figure class="hero"><img src="img/preview_one.webp" alt="3D 놀이터 속 뱀 한 마리. 비늘은 숫자, 등 무늬는 자음, 눈은 모음 글자로 되어 있고, 몸 색이 굽은 방향을 보여 준다." width="1200" height="675"><figcaption>3D 놀이터 속 뱀 한 마리. 비늘은 숫자, 등 무늬는 자음, 눈은 모음 글자로 되어 있고, 몸 색이 굽은 방향을 보여 준다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 몸을 같은 길이의 마디 여러 개로 나누고, 마디마다 방향(각도)만 사인으로 정합니다. 마디를 (cos θ, sin θ)씩 이어 붙이면 몸이 됩니다.</li><li><b>왜 중요한가:</b> y = A·sin(…) 꼴은 A를 키우면 몸이 늘어납니다. 각도로 정하면 아무리 굽혀도 몸 길이는 그대로이고, 대신 머리~꼬리 거리가 줄어듭니다.</li><li><b>현장에서는:</b> 로봇 팔의 관절 각도로 손끝 자리 구하기(정기구학), 거북이 그래픽, 기차 칸 잇기, 뱀 로봇의 &#x27;서펜노이드 곡선&#x27;이 같은 계산입니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 사인파</span><i>→</i><span class="">2 진행파</span><i>→</i><span class="on">3 각도 더하기</span><i>→</i><span class="">4 곡선의 길이</span><i>→</i><span class="">5 마찰 비대칭</span><i>→</i><span class="">6 가장 빠른 굽힘</span><i>→</i><span class="">7 곡률</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>모아 씨, 기차가 굽은 선로를 달릴 때 기차 길이가 늘어나나요?</div></div><div class="say "><img src="img/cast/moa.png" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>아니요! 칸마다 길이는 그대로고, 칸이 비스듬히 꺾일 뿐이에요.</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>뱀도 그렇습니다. 그래서 엔진은 &#x27;옆으로 몇 cm&#x27;가 아니라 &#x27;마디마다 몇 도&#x27;를 사인으로 정합니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — y = A·sin(2πx ÷ λ)로 그린 몸은 A를 키우면 곡선이 길어집니다. 몸 길이가 1인 뱀이 흔들기만 했는데 1.3이 되면 이상합니다.</p>
+      <p><b>앞 방법의 한계</b> — 늘어난 만큼 λ를 줄여 맞추는 방법도 있지만, A가 바뀔 때마다 계산을 새로 해야 하고 머리와 꼬리가 어디로 갈지 알기 어렵습니다.</p>
+      <p><b>해법</b> — 마디 길이 Δs는 고정하고 방향만 θᵢ = A·sin(2π(sᵢ ÷ λ − f·t))로 정합니다. 마디 끝점 = 앞 끝점 + Δs·(cos θᵢ, sin θᵢ).</p>
+      <div class="easy"><b>쉽게 말하면</b> &#x27;앞으로 한 걸음, 왼쪽으로 30도 돌고 한 걸음…&#x27;처럼 걸음 길이는 같고 방향만 바꾸며 걸으면, 걸은 거리는 걸음 수 × 보폭 그대로입니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/moa.png" alt="모아"><div><b>모아</b> cos θ랑 sin θ를 왜 같이 써요? 각도 하나에서 두 개가 나와요?</div></div>
+      <p class="school">학교 수학으로 보면: 삼각비(빗변 1인 직각삼각형의 밑변 cos θ, 높이 sin θ), 벡터 더하기</p>
+      <div class="formula">θᵢ = A · sin(2π · (sᵢ ÷ λ − f·t))<br>(xᵢ₊₁, yᵢ₊₁) = (xᵢ, yᵢ) + Δs · (cos θᵢ, sin θᵢ)<br>몸 길이 = 마디 수 × Δs (A와 상관없이 일정)</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>θᵢ</b></td><td>i번째 마디가 향하는 방향(라디안)</td></tr><tr><td><b>cos θ</b></td><td>길이 1인 마디가 앞(가로)으로 가는 몫</td></tr><tr><td><b>sin θ</b></td><td>같은 마디가 옆(세로)으로 가는 몫. cos² + sin² = 1이라 마디 길이는 늘 1</td></tr><tr><td><b>Σ (이어 붙이기)</b></td><td>끝점을 차례로 더해 몸 전체의 모양을 얻음</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>길이 1인 마디 4개, 각도 0°, 30°, 0°, −30°</li><li>1번 끝 (1, 0) → 2번 (1 + 0.866, 0.5) = <b>(1.866, 0.5)</b> → 3번 (2.866, 0.5) → 4번 <b>(3.732, 0)</b></li><li>몸 길이는 4 그대로인데 머리~꼬리 곧은 거리는 <b>3.732</b></li><li>몸 길이 1, 마디 48개: 최대 굽힘 A = 0.3 → 곧은 거리 <b>0.978</b>, A = 0.9 → <b>0.808</b>, A = 1.4 → <b>0.567</b> (몸 길이는 셋 다 1.000)</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/moa.png" alt="모아"><div><b>모아</b> 각도 하나가 &#x27;앞으로 얼마, 옆으로 얼마&#x27;를 동시에 정해 주는 거네요. 그래서 둘을 같이 써요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 280" role="img" aria-label="길이 1인 마디 네 개를 0도, 30도, 0도, 마이너스 30도로 이어 붙여 끝점이 (1,0), (1.866,0.5), (2.866,0.5), (3.732,0)이 되는 그림과, 한 마디의 cos θ(가로)와 sin θ(세로)를 직각삼각형으로 보여 주는 그림">
+<rect width="860" height="280" fill="#fff"/>
+<g stroke="#2f8f63" stroke-width="10" stroke-linecap="round"><line x1="60" y1="200" x2="200" y2="200"/><line x1="200" y1="200" x2="321" y2="130"/><line x1="321" y1="130" x2="461" y2="130"/><line x1="461" y1="130" x2="582" y2="200"/></g>
+<g fill="#e0952f"><circle cx="60" cy="200" r="7"/><circle cx="200" cy="200" r="7"/><circle cx="321" cy="130" r="7"/><circle cx="461" cy="130" r="7"/><circle cx="582" cy="200" r="7"/></g>
+<text x="185" y="228" font-size="14" fill="#5b6878">(1, 0)</text><text x="280" y="115" font-size="14" fill="#5b6878">(1.866, 0.5)</text><text x="430" y="115" font-size="14" fill="#5b6878">(2.866, 0.5)</text><text x="560" y="228" font-size="14" fill="#5b6878">(3.732, 0)</text>
+<text x="110" y="190" font-size="14" fill="#2f8f63">0°</text><text x="236" y="178" font-size="14" fill="#2f8f63">30°</text><text x="380" y="122" font-size="14" fill="#2f8f63">0°</text><text x="530" y="158" font-size="14" fill="#2f8f63">−30°</text>
+<line x1="60" y1="250" x2="582" y2="250" stroke="#e2577f" stroke-dasharray="5 4"/><text x="250" y="270" font-size="14" fill="#e2577f">곧은 거리 3.732 &lt; 몸 길이 4</text>
+<g transform="translate(650 60)"><line x1="0" y1="140" x2="160" y2="140" stroke="#2f7fb8" stroke-width="3"/><line x1="160" y1="140" x2="160" y2="48" stroke="#e2577f" stroke-width="3"/><line x1="0" y1="140" x2="160" y2="48" stroke="#2f8f63" stroke-width="6" stroke-linecap="round"/>
+<text x="40" y="162" font-size="15" fill="#2f7fb8">cos θ (앞)</text><text x="166" y="100" font-size="15" fill="#e2577f">sin θ</text><text x="40" y="84" font-size="15" fill="#2f8f63">길이 1</text><text x="20" y="132" font-size="14" fill="#5b6878">θ</text></g>
+</svg><figcaption>마디마다 방향만 정해 이어 붙입니다. 몸 길이는 마디 수 그대로, 대신 곧은 거리가 줄어듭니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>최대 굽힘 A를 0에서 1.6까지 밀어 보세요. 몸 길이와 머리~꼬리 거리가 각각 어떻게 되나요?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>굽힐수록 몸이 길어집니다! S자가 커지니까요.</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>&#x27;y = A·sin으로 그리기&#x27;를 켜고 다시 봐. 그쪽이 늘어나는 거지.</div></div><div class="say "><img src="img/cast/moa.png" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>각도로 그리면 몸 길이는 계속 1.000이에요. 곧은 거리만 0.808, 0.567로 줄어들어요. 기차 칸처럼요.</div></div></div>
+  <div id="anim" data-hint="초록이 각도로 그린 몸(길이 고정), 회색 점선이 y = A·sin으로 그린 몸입니다. 읽기 줄의 두 길이를 비교해 보세요." data-alt="길이가 변하지 않는 몸 — 각도 더하기 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?amp=1.4">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch3.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch3.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="3장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>같은 보폭으로 걸으며 방향만 바꾸는 산책, 굽은 선로를 달리는 기차, 구슬을 꿴 목걸이를 구불구불 놓는 것이 모두 &#x27;길이는 그대로, 방향만&#x27;입니다.</p></div><div><h3>현장에서는</h3><p>로봇 팔은 관절 각도를 알면 손끝 자리를 이 방법(정기구학)으로 계산합니다. 뱀 로봇 연구에서는 각도가 사인으로 변하는 이 몸 모양을 &#x27;서펜노이드(serpenoid) 곡선&#x27;이라고 부릅니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>마디를 48개로 나눴기 때문에 아주 가까이 보면 꺾인 선입니다. 마디를 늘리면 매끈해지지만 계산이 늘어납니다. 진짜 뱀은 척추뼈가 200~400개라 훨씬 매끈합니다. 또 여기 몸은 위아래로 들리지 않는 평면 위의 몸입니다.</p><p class="kicker" style="margin:6px 0 0">서펜노이드 곡선: Hirose, S. (1993) Biologically Inspired Robots, Oxford University Press — 각도가 사인으로 변하는 뱀 몸</p></div>
+  <div class="box" style="margin-top:14px"><h3>참고 학습 — 연구실의 다른 글에서 이어 보기</h3><ul><li><a href="https://adminmrobo.github.io/hello_space_lab/03_polar.html">좌표 첫걸음 3장 · 극좌표</a> — 길이와 각도 → (cos θ, sin θ) <span class="kicker">(<a href="https://ahnboat.xyz/#/lab-server/rack05/mathematics/coordinate-space">ahnboat.xyz 서가</a>)</span></li><li><a href="https://adminmrobo.github.io/math_basic_for_ai_dictionary/03_vector_ops.html">수리 도감 03장 · 벡터 연산</a> — 화살표 더하기 <span class="kicker">(<a href="https://ahnboat.xyz/#/lab-server/rack05/mathematics/math-for-ai">ahnboat.xyz 서가</a>)</span></li></ul><p class="kicker" style="margin:6px 0 0">더 많은 글: <a href="https://ahnboat.xyz/articlestudy/">ahnboat.xyz · Article &amp; Study</a> · <a href="https://adminmrobo.github.io/">adminmrobo.github.io</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch03_angles.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>th = A * np.sin(2 * np.pi * (K * s / L - f * t))</code></td><td>마디마다 방향 θ (진행파를 각도에 넣음)</td></tr><tr><td><code>np.cumsum(np.cos(th) * ds)</code></td><td>앞 몫을 차례로 더해 x 좌표 (Σ)</td></tr><tr><td><code>np.hypot(np.diff(px), np.diff(py))</code></td><td>마디 길이 다시 재기 → 합이 1.000인지 확인</td></tr></table>
+    <pre class="code"><code># 3장 각도를 더해 몸 만들기 — 마디마다 각도 θ = A·sin(2π(s ÷ λ − f·t))를 정하고 (cos θ, sin θ)를 이어 붙인다.
+# 실행: python ch03_angles.py  →  ch03_angles.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+# 작은 예: 길이 1인 마디 4개, 각도 0°, 30°, 0°, −30°
+x = y = 0.0
+for k, deg in enumerate((0, 30, 0, -30), 1):
+    th = np.radians(deg); x += np.cos(th); y += np.sin(th)
+    print(f&quot;마디 {k} (각도 {deg:&gt;3}도): 끝점 = ({x:.3f}, {y:.3f})&quot;)
+
+def body(A, N=48, L=1.0, K=1.0, t=0.0, f=0.8):
+    s = (np.arange(N) + 0.5) / N * L; ds = L / N
+    th = A * np.sin(2 * np.pi * (K * s / L - f * t))
+    px = np.concatenate([[0], np.cumsum(np.cos(th) * ds)]); py = np.concatenate([[0], np.cumsum(np.sin(th) * ds)])
+    return px, py
+for A in (0.3, 0.9, 1.4):
+    px, py = body(A)
+    length = np.sum(np.hypot(np.diff(px), np.diff(py)))
+    print(f&quot;최대 굽힘 A = {A} (약 {np.degrees(A):.0f}도): 몸 길이 {length:.3f}, 머리~꼬리 곧은 거리 {px[-1]:.3f}&quot;)
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 3.8), dpi=110)
+xs = np.cumsum([0, *np.cos(np.radians([0, 30, 0, -30]))]); ys = np.cumsum([0, *np.sin(np.radians([0, 30, 0, -30]))])
+a1.plot(xs, ys, &quot;-o&quot;, color=&quot;#2f7fb8&quot;); a1.set_aspect(&quot;equal&quot;); a1.set_title(&quot;4 links: angles 0, 30, 0, -30 deg&quot;)
+for A, col in ((0.3, &quot;#7bd389&quot;), (0.9, &quot;#2f7fb8&quot;), (1.4, &quot;#e2577f&quot;)):
+    px, py = body(A); a2.plot(px, py, color=col, lw=2, label=f&quot;A = {A} rad&quot;)
+a2.set_aspect(&quot;equal&quot;); a2.legend(fontsize=8); a2.set_title(&quot;Same length 1, different bending A&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch03_angles.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">마디 1 (각도   0도): 끝점 = (1.000, 0.000)
+마디 2 (각도  30도): 끝점 = (1.866, 0.500)
+마디 3 (각도   0도): 끝점 = (2.866, 0.500)
+마디 4 (각도 -30도): 끝점 = (3.732, 0.000)
+최대 굽힘 A = 0.3 (약 17도): 몸 길이 1.000, 머리~꼬리 곧은 거리 0.978
+최대 굽힘 A = 0.9 (약 52도): 몸 길이 1.000, 머리~꼬리 곧은 거리 0.808
+최대 굽힘 A = 1.4 (약 80도): 몸 길이 1.000, 머리~꼬리 곧은 거리 0.567</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_08_snake/blob/main/python/notebooks/ch03_angles.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch03_angles.webp" alt="길이가 변하지 않는 몸 — 각도 더하기 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch03_angles.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 &#x27;각도를 더해 뱀 몸 만들기&#x27; 코드를 써 줘.
+- 먼저 길이 1인 마디 4개를 각도 0, 30, 0, −30도로 이어 붙이며 마디마다 끝점을 소수 셋째 자리까지 출력한다.
+- 몸 길이 1을 마디 48개로 나눈다. 마디 가운데 자리 s에서 방향 θ = A × sin(2π × s). (cos θ, sin θ) × 마디 길이를 차례로 더해 몸의 점을 만든다.
+- A = 0.3, 0.9, 1.4마다 &#x27;마디 길이의 합(몸 길이)&#x27;과 &#x27;머리~꼬리 곧은 거리&#x27;를 출력한다.
+- 그림 두 칸: 왼쪽은 마디 4개 예, 오른쪽은 A 세 가지 몸 모양. 가로세로 비율 같게. 그래프 글자는 영어로.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>각도를 더하지 않고 마디마다 y = sin(…)을 바로 쓰지 않았는지 — 그러면 1장처럼 몸 길이가 1보다 길게 나옵니다. 출력의 몸 길이가 A와 상관없이 1.000인지 보세요.</li><li>np.sin에 도(°)를 그대로 넣지 않았는지 — 30을 넣으면 30라디안이 되어 끝점이 (1.866, 0.5)가 아니라 엉뚱하게 나옵니다. np.radians를 거쳐야 합니다.</li><li>cos과 sin을 바꿔 쓰지 않았는지 — 각도 0인 마디가 옆(세로)으로 가면 바뀐 것입니다.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch03 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. cos 60° = 0.5. 옆으로는 sin 60° = 0.866만큼 갑니다." data-wrong="앞으로 가는 몫은 cos θ예요. 60도면 많이 기울어 앞으로는 절반만 갑니다."><b>질문 1. 길이 1인 마디를 60도 방향으로 놓으면 앞(가로)으로 얼마나 가나요?</b><div class="opts"><button class="opt" data-ok="1">0.5</button><button class="opt" data-ok="0">0.866</button><button class="opt" data-ok="0">1</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. A = 0.3 → 0.978, 0.9 → 0.808, 1.4 → 0.567. 몸 길이는 늘 1입니다." data-wrong="마디 길이를 고정했으니 몸 길이는 변하지 않아요. 무엇이 줄어들까요?"><b>질문 2. 각도로 몸을 만들 때 최대 굽힘 A를 키우면?</b><div class="opts"><button class="opt" data-ok="0">몸 길이가 늘어난다</button><button class="opt" data-ok="1">몸 길이는 그대로, 머리~꼬리 거리가 줄어든다</button><button class="opt" data-ok="0">둘 다 그대로</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. (1, 0) + (cos 90°, sin 90°) = (1, 0) + (0, 1) = (1, 1)." data-wrong="두 번째 마디는 90도라 옆(위)으로만 1 갑니다."><b>질문 3. 길이 1인 마디 두 개를 0도와 90도로 이으면 끝점은?</b><div class="opts"><button class="opt" data-ok="0">(2, 0)</button><button class="opt" data-ok="1">(1, 1)</button><button class="opt" data-ok="0">(1.414, 0)</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch03.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>몸 길이는 지켰지만, &#x27;굽은 몸이 실제로 얼마나 긴가&#x27;를 재는 일은 남았습니다. 다음 장에서 구불구불한 곡선의 길이를 피타고라스로 잽니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch02.html"><small>← 앞 장</small>2장 진행파</a><a class="next" href="ch04.html"><small>다음 장 →</small>4장 곡선의 길이</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>서펜노이드 곡선</dt><dd>마디 방향이 사인으로 변하는 뱀 몸 모양. 몸 길이가 늘 일정</dd><dt>정기구학</dt><dd>관절 각도들로 끝점의 자리를 계산하는 방법</dd><dt>삼각비</dt><dd>빗변 1인 직각삼각형에서 밑변 cos θ, 높이 sin θ</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/snake-core.js">snake-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch03.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

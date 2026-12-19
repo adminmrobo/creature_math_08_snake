@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6장 얼마나 굽혀야 가장 빠를까 — 최댓값 찾기 · 뱀 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="몸이 너무 곧으면 옆으로 밀 데가 없고, 너무 굽으면 힘이 옆으로 새어 나갑니다. 그 사이 어딘가에 가장 빠른 굽힘이 있습니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="6장 얼마나 굽혀야 가장 빠를까 — 최댓값 찾기">
+<meta property="og:description" content="몸이 너무 곧으면 옆으로 밀 데가 없고, 너무 굽으면 힘이 옆으로 새어 나갑니다. 그 사이 어딘가에 가장 빠른 굽힘이 있습니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_08_snake/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "얼마나 굽혀야 가장 빠를까 — 최댓값 찾기", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "뱀 수학 연구실"}, "teaches": ["최댓값", "트레이드오프", "저항력 모형"], "url": "https://adminmrobo.github.io/creature_math_08_snake/ch06.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 사인파</a><a href="ch02.html">2 진행파</a><a href="ch03.html">3 각도 더하기</a><a href="ch04.html">4 곡선의 길이</a><a href="ch05.html">5 마찰 비대칭</a><a href="ch06.html" class=on>6 가장 빠른 굽힘</a><a href="ch07.html">7 곡률</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">뱀 수학 연구실 · 6장</div>
+<h1>얼마나 굽혀야 가장 빠를까 — 최댓값 찾기</h1>
+<figure class="hero"><img src="img/preview_one.webp" alt="3D 놀이터 속 뱀 한 마리. 비늘은 숫자, 등 무늬는 자음, 눈은 모음 글자로 되어 있고, 몸 색이 굽은 방향을 보여 준다." width="1200" height="675"><figcaption>3D 놀이터 속 뱀 한 마리. 비늘은 숫자, 등 무늬는 자음, 눈은 모음 글자로 되어 있고, 몸 색이 굽은 방향을 보여 준다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 몸이 너무 곧으면 옆으로 밀 데가 없고, 너무 굽으면 힘이 옆으로 새어 나갑니다. 그 사이 어딘가에 가장 빠른 굽힘이 있습니다.</li><li><b>왜 중요한가:</b> 속도 비율 v(θ) = cos θ · (r − 1)·sin²θ ÷ (cos²θ + r·sin²θ)를 0도부터 90도까지 훑어 가장 큰 값을 찾습니다. r = 10이면 35.3도에서 0.612입니다.</li><li><b>현장에서는:</b> 엔진·모터의 가장 효율 좋은 회전수, 자전거 기어 고르기, 공 던지는 각도, 인공지능 학습률 고르기가 같은 &#x27;너무 작지도 크지도 않게&#x27; 문제입니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 사인파</span><i>→</i><span class="">2 진행파</span><i>→</i><span class="">3 각도 더하기</span><i>→</i><span class="">4 곡선의 길이</span><i>→</i><span class="">5 마찰 비대칭</span><i>→</i><span class="on">6 가장 빠른 굽힘</span><i>→</i><span class="">7 곡률</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>모아 씨, 노를 저을 때 노를 물에 거의 눕혀서 저으면 어떤가요?</div></div><div class="say "><img src="img/cast/moa.png" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>물을 잘 못 밀어요. 그렇다고 너무 세우면 배가 옆으로 돌기만 하고요.</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>뱀 몸의 각도도 그렇습니다. 오늘은 &#x27;딱 좋은 각도&#x27;를 계산으로 찾아봅니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 5장에서 r이 클수록 빠르다는 걸 봤습니다. 그런데 같은 땅(같은 r)에서 몸을 얼마나 굽혀야 가장 빠를까요?</p>
+      <p><b>앞 방법의 한계</b> — &#x27;많이 굽힐수록 힘이 세다&#x27;거나 &#x27;곧을수록 앞을 향한다&#x27; 중 하나만 생각하면 답이 양 끝(0도나 90도)으로 가 버립니다. 둘 다 실제로는 느립니다.</p>
+      <p><b>해법</b> — 각도마다 속도 비율을 식으로 계산해 0.1도 간격으로 훑고, 가장 큰 값을 고릅니다. 식을 미분해 기울기가 0인 곳을 찾아도 같은 답입니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 샤워기 온도 손잡이는 끝까지 돌리면 너무 뜨겁고, 반대 끝은 너무 찹니다. 딱 좋은 곳은 중간 어딘가이고, 조금씩 돌려 보며 찾습니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/moa.png" alt="모아"><div><b>모아</b> 식이 너무 길어요. cos θ랑 sin²θ가 각각 무슨 역할이에요?</div></div>
+      <p class="school">학교 수학으로 보면: 함수의 최댓값, 증가와 감소, 기울기가 0인 점</p>
+      <div class="formula">v(θ) = cos θ · (r − 1) · sin²θ ÷ (cos²θ + r · sin²θ)<br>앞을 향한 몫 cos θ  ×  옆으로 미는 몫 sin²θ  (r이 클수록 옆이 잘 버팀)<br>θ를 0°~90° 훑어 v가 가장 큰 곳 = 가장 빠른 굽힘</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>cos θ</b></td><td>몸이 앞을 향한 정도. 굽을수록(θ 클수록) 줄어듦</td></tr><tr><td><b>sin²θ</b></td><td>옆으로 땅을 미는 정도. 곧을수록(θ 작을수록) 0에 가까움</td></tr><tr><td><b>cos²θ + r·sin²θ</b></td><td>앞·옆 마찰을 합친 &#x27;버팀&#x27;의 크기 (나누기로 비율을 만듦)</td></tr><tr><td><b>최댓값</b></td><td>커지다가 작아지기 시작하는 꼭대기. 거기서 기울기가 0</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>r = 10, 10도 → <b>0.210</b>,  30도 → <b>0.600</b>,  45도 → 0.579,  70도 → <b>0.304</b></li><li>0.1도 간격으로 훑으면 r = 10에서 <b>35.3도</b>일 때 가장 빠름: <b>0.612</b></li><li>r = 2 → 48.5도 (0.238),  r = 50 → <b>24.6도</b> (0.813): 옆이 잘 버틸수록 덜 굽혀도 됨</li><li>엔진의 사인파 몸(r = 10)으로 재면 최대 굽힘 A = 0.2 → 0.108, 0.6 → 0.452, <b>1.0 → 0.538</b>, 1.4 → 0.454 (물결 한 번에 전진)</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/moa.png" alt="모아"><div><b>모아</b> 앞을 향하는 몫과 옆으로 미는 몫이 서로 줄다리기를 하네요. 그 둘의 곱이 가장 클 때가 꼭대기고요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 290" role="img" aria-label="가로축 몸 각도 0도에서 90도, 세로축 속도 비율. r = 2, 10, 50 세 곡선이 각각 48.5도, 35.3도, 24.6도에서 꼭대기를 이루는 그림">
+<rect width="860" height="290" fill="#fff"/>
+<line x1="70" y1="240" x2="800" y2="240" stroke="#5b6878"/><line x1="70" y1="240" x2="70" y2="30" stroke="#5b6878"/>
+<text x="740" y="266" font-size="14" fill="#5b6878">각도 θ →</text><text x="76" y="28" font-size="14" fill="#5b6878">속도 비율</text>
+<text x="62" y="258" font-size="13" fill="#5b6878">0°</text><text x="420" y="258" font-size="13" fill="#5b6878">45°</text><text x="786" y="258" font-size="13" fill="#5b6878">90°</text>
+<polyline fill="none" stroke="#7bd389" stroke-width="3" points="70.0,240.0 86.2,239.7 102.4,238.9 118.7,237.5 134.9,235.7 151.1,233.4 167.3,230.7 183.6,227.7 199.8,224.4 216.0,220.9 232.2,217.4 248.4,213.8 264.7,210.2 280.9,206.7 297.1,203.3 313.3,200.2 329.6,197.2 345.8,194.6 362.0,192.2 378.2,190.2 394.4,188.5 410.7,187.1 426.9,186.1 443.1,185.5 459.3,185.2 475.6,185.3 491.8,185.8 508.0,186.5 524.2,187.6 540.4,189.0 556.7,190.7 572.9,192.7 589.1,194.9 605.3,197.4 621.6,200.2 637.8,203.1 654.0,206.2 670.2,209.6 686.4,213.0 702.7,216.6 718.9,220.3 735.1,224.2 751.3,228.0 767.6,232.0 783.8,236.0 800.0,240.0"/><polyline fill="none" stroke="#2f7fb8" stroke-width="3" points="70.0,240.0 86.2,237.5 102.4,230.4 118.7,219.5 134.9,206.2 151.1,191.7 167.3,177.0 183.6,163.0 199.8,150.2 216.0,138.9 232.2,129.2 248.4,121.0 264.7,114.3 280.9,109.0 297.1,105.0 313.3,102.1 329.6,100.2 345.8,99.3 362.0,99.2 378.2,99.8 394.4,101.1 410.7,103.1 426.9,105.5 443.1,108.5 459.3,111.9 475.6,115.7 491.8,119.9 508.0,124.4 524.2,129.3 540.4,134.4 556.7,139.8 572.9,145.5 589.1,151.4 605.3,157.4 621.6,163.7 637.8,170.1 654.0,176.7 670.2,183.4 686.4,190.2 702.7,197.2 718.9,204.2 735.1,211.2 751.3,218.4 767.6,225.6 783.8,232.8 800.0,240.0"/><polyline fill="none" stroke="#e2577f" stroke-width="3" points="70.0,240.0 86.2,227.1 102.4,195.8 118.7,160.2 134.9,129.1 151.1,104.9 167.3,87.2 183.6,74.5 199.8,65.7 216.0,59.8 232.2,56.0 248.4,53.8 264.7,53.0 280.9,53.1 297.1,54.1 313.3,55.8 329.6,58.2 345.8,61.0 362.0,64.3 378.2,68.0 394.4,72.1 410.7,76.5 426.9,81.3 443.1,86.3 459.3,91.6 475.6,97.1 491.8,102.9 508.0,108.9 524.2,115.1 540.4,121.5 556.7,128.0 572.9,134.8 589.1,141.7 605.3,148.7 621.6,155.8 637.8,163.1 654.0,170.5 670.2,178.0 686.4,185.5 702.7,193.2 718.9,200.9 735.1,208.6 751.3,216.4 767.6,224.3 783.8,232.1 800.0,240.0"/>
+<circle cx="463" cy="185" r="6" fill="#7bd389"/><text x="470" y="178" font-size="14" fill="#2f8f63">r = 2: 48.5°</text>
+<circle cx="356" cy="99" r="6" fill="#2f7fb8"/><text x="366" y="92" font-size="14" fill="#2f7fb8">r = 10: 35.3° → 0.612</text>
+<circle cx="269" cy="53" r="6" fill="#e2577f"/><text x="280" y="46" font-size="14" fill="#e2577f">r = 50: 24.6° → 0.813</text>
+</svg><figcaption>너무 곧아도(왼쪽 끝) 너무 굽어도(오른쪽 끝) 느립니다. 옆 마찰이 클수록 꼭대기가 왼쪽(덜 굽힘)으로 옵니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>최대 굽힘을 0.2부터 1.6까지 바꿔 보세요. 가장 빠른 곳이 어디인가요?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>굽힐수록 힘이 세지니 1.6이 가장 빠를 겁니다!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>1.6으로 해 봐. 몸이 거의 C자인데 앞으로 가?</div></div><div class="say "><img src="img/cast/moa.png" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>1.6은 오히려 느려요. 1.0 근처가 가장 빨라요. 마찰 비를 50으로 올리면 꼭대기가 더 작은 굽힘으로 옮겨 가요.</div></div></div>
+  <div id="anim" data-hint="왼쪽은 지금 굽힘으로 기어가는 뱀, 오른쪽은 굽힘에 따른 빠르기 곡선과 지금 자리(점)입니다." data-alt="얼마나 굽혀야 가장 빠를까 — 최댓값 찾기 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?amp=1.0&ratio=10">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch6.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch6.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="6장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>공을 멀리 던지는 각도(약 45도), 자전거 기어(너무 가벼우면 헛돌고 너무 무거우면 안 나감), 연 날릴 때 줄의 각도가 모두 &#x27;중간에 꼭대기가 있는&#x27; 문제입니다.</p></div><div><h3>현장에서는</h3><p>뱀 로봇은 땅이 미끄러우면 더 크게, 잘 버티면 덜 굽혀 가장 빠른 굽힘을 고릅니다. 공장의 가장 효율 좋은 운전 조건, 인공지능의 학습률 찾기, 가격 정하기(너무 비싸도 싸도 수익이 줄어듦)도 최댓값 찾기입니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>이 식은 몸 전체가 같은 각도 θ로 지그재그로 놓였다고 본 단순 모형입니다. 사인파 몸은 각도가 0에서 A까지 섞여 있어서, 엔진으로 재면 가장 빠른 최대 굽힘이 약 1.0라디안(57도)으로 나옵니다. 또 &#x27;가장 빠름&#x27;과 &#x27;힘이 가장 덜 드는 것&#x27;은 다른 답일 수 있습니다.</p><p class="kicker" style="margin:6px 0 0">굽힘과 빠르기의 관계(저항력 모형): Gray, J. & Hancock, G. J. (1955) The propulsion of sea-urchin spermatozoa, Journal of Experimental Biology 32 — 가늘고 긴 몸의 저항력 이론</p></div>
+  <div class="box" style="margin-top:14px"><h3>참고 학습 — 연구실의 다른 글에서 이어 보기</h3><ul><li><a href="https://adminmrobo.github.io/gradient_descent_zero_lab/dialogue.html">제로부터 시작하는 경사하강법</a> — 기울기가 0인 곳이 꼭대기·바닥 <span class="kicker">(<a href="https://ahnboat.xyz/#/lab-server/rack01/ml-models/ml-models">ahnboat.xyz 서가</a>)</span></li><li><a href="https://adminmrobo.github.io/optimization_3d_map/">좌표축 위의 그릇 · 3D 지도로 본 모델 최적화</a> — 가장 좋은 값을 찾는 지도 읽기 <span class="kicker">(<a href="https://ahnboat.xyz/#/lab-server/rack05/optimization-methods/applied-math">ahnboat.xyz 서가</a>)</span></li></ul><p class="kicker" style="margin:6px 0 0">더 많은 글: <a href="https://ahnboat.xyz/articlestudy/">ahnboat.xyz · Article &amp; Study</a> · <a href="https://adminmrobo.github.io/">adminmrobo.github.io</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch06_best.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>np.cos(th) * (r - 1) * np.sin(th) ** 2 / (...)</code></td><td>각도 θ에서의 속도 비율</td></tr><tr><td><code>np.argmax(v(degs, r))</code></td><td>가장 큰 값이 있는 자리 찾기 (0.1도 간격으로 훑기)</td></tr><tr><td><code>travel(A)</code></td><td>5장과 같은 엔진 계산으로 사인파 몸의 실제 빠르기 재기</td></tr></table>
+    <pre class="code"><code># 6장 가장 빠른 굽힘 — 너무 곧으면 밀 곳이 없고, 너무 굽으면 옆으로 헛힘. 가운데에 최댓값이 있다.
+# 몸이 각도 θ로 놓일 때 속도 비율 v = cos θ · (r − 1)·sin²θ ÷ (cos²θ + r·sin²θ)
+# 실행: python ch06_best.py  →  ch06_best.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+def v(deg, r):
+    th = np.radians(deg); return np.cos(th) * (r - 1) * np.sin(th) ** 2 / (np.cos(th) ** 2 + r * np.sin(th) ** 2)
+for deg in (10, 30, 45, 70):
+    print(f&quot;r = 10, 각도 {deg}도: 속도 비율 {v(deg, 10):.3f}&quot;)
+degs = np.arange(0, 90.01, 0.1)
+for r in (2, 10, 50):
+    k = np.argmax(v(degs, r)); print(f&quot;r = {r:&gt;2}: 가장 빠른 각도 {degs[k]:.1f}도, 속도 비율 {v(degs[k], r):.3f}&quot;)
+# 엔진(사인파 몸)으로 최대 굽힘 A를 바꿔 가며 재기, r = 10
+def shape(t, A, N=40):
+    s = (np.arange(N) + 0.5) / N; th = A * np.sin(2 * np.pi * (s - t))
+    p = -np.c_[np.cumsum(np.cos(th)), np.cumsum(np.sin(th))] / N
+    return p - p.mean(0), np.c_[np.cos(th), np.sin(th)]
+def travel(A, r=10, T=3.0, dt=1 / 60):
+    X = np.zeros(2); psi = 0.0; xs = []
+    for k in range(int(T / dt)):
+        P, Tg = shape(k * dt, A); P2, _ = shape(k * dt + dt, A); U = (P2 - P) / dt
+        M3 = np.zeros((3, 3)); b = np.zeros(3)
+        for p, tg, u in zip(P, Tg, U):
+            nn = np.array([-tg[1], tg[0]]); M = (np.outer(tg, tg) + r * np.outer(nn, nn)) / 40
+            B = np.array([[1, 0, -p[1]], [0, 1, p[0]]]); M3 += B.T @ M @ B; b -= B.T @ M @ u
+        q = np.linalg.solve(M3, b); R = np.array([[np.cos(psi), -np.sin(psi)], [np.sin(psi), np.cos(psi)]])
+        X = X + R @ q[:2] * dt; psi += q[2] * dt; xs.append(X[0])
+    return (xs[-1] - xs[len(xs) // 3]) / 2
+As = [0.2, 0.6, 1.0, 1.4]; ds = [travel(a) for a in As]
+for a, d in zip(As, ds): print(f&quot;엔진 사인파 몸, 최대 굽힘 A = {a} ({np.degrees(a):.0f}도): 물결 한 번에 {d:.3f} 전진&quot;)
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 3.8), dpi=110)
+for r, col in ((2, &quot;#7bd389&quot;), (10, &quot;#2f7fb8&quot;), (50, &quot;#e2577f&quot;)):
+    vv = v(degs, r); k = np.argmax(vv); a1.plot(degs, vv, color=col, label=f&quot;r = {r}&quot;); a1.plot(degs[k], vv[k], &quot;o&quot;, color=col)
+a1.set_xlabel(&quot;body angle (deg)&quot;); a1.set_ylabel(&quot;speed ratio&quot;); a1.legend(fontsize=8); a1.set_title(&quot;Too straight or too bent: both slow&quot;)
+a2.plot(np.degrees(As), ds, &quot;o-&quot;, color=&quot;#e0952f&quot;); a2.set_xlabel(&quot;max bend A (deg)&quot;); a2.set_ylabel(&quot;advance per wave&quot;); a2.set_title(&quot;Engine, sine body, r = 10&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch06_best.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">r = 10, 각도 10도: 속도 비율 0.210
+r = 10, 각도 30도: 속도 비율 0.600
+r = 10, 각도 45도: 속도 비율 0.579
+r = 10, 각도 70도: 속도 비율 0.304
+r =  2: 가장 빠른 각도 48.5도, 속도 비율 0.238
+r = 10: 가장 빠른 각도 35.3도, 속도 비율 0.612
+r = 50: 가장 빠른 각도 24.6도, 속도 비율 0.813
+엔진 사인파 몸, 최대 굽힘 A = 0.2 (11도): 물결 한 번에 0.108 전진
+엔진 사인파 몸, 최대 굽힘 A = 0.6 (34도): 물결 한 번에 0.452 전진
+엔진 사인파 몸, 최대 굽힘 A = 1.0 (57도): 물결 한 번에 0.538 전진
+엔진 사인파 몸, 최대 굽힘 A = 1.4 (80도): 물결 한 번에 0.454 전진</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_08_snake/blob/main/python/notebooks/ch06_best.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch06_best.webp" alt="얼마나 굽혀야 가장 빠를까 — 최댓값 찾기 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch06_best.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 뱀 몸의 &#x27;가장 빠른 굽힘 각도&#x27;를 찾는 코드를 써 줘.
+- 속도 비율 v(θ) = cos θ × (r − 1) × sin²θ ÷ (cos²θ + r × sin²θ).
+- r = 10에서 θ = 10, 30, 45, 70도의 v를 소수 셋째 자리까지 출력한다.
+- θ를 0도부터 90도까지 0.1도 간격으로 훑어, r = 2, 10, 50마다 가장 빠른 각도와 그때의 v를 출력한다.
+- (선택) 5장의 시뮬레이션으로 r = 10, 최대 굽힘 A = 0.2, 0.6, 1.0, 1.4마다 물결 한 번에 나아간 거리를 출력한다.
+- 그림 두 칸: r 세 가지의 v(θ) 곡선과 꼭대기 점, 시뮬레이션 결과. 그래프 글자는 영어로.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>np.cos에 도(°)를 그대로 넣지 않았는지 — 35.3 같은 숫자 대신 이상한 각도가 &#x27;가장 빠름&#x27;으로 나옵니다. np.radians를 거쳐야 합니다.</li><li>분모 (cos²θ + r·sin²θ)를 빼먹지 않았는지 — 그러면 r = 10에서 꼭대기가 54.7도로 옮겨 갑니다.</li><li>훑는 간격을 10도처럼 너무 성기게 하지 않았는지 — 35.3도 대신 30도나 40도가 나옵니다.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch06 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. r = 2 → 48.5도, 10 → 35.3도, 50 → 24.6도. 옆이 잘 버티면 조금만 굽혀도 충분히 밀 수 있습니다." data-wrong="r = 2, 10, 50일 때의 꼭대기 각도를 비교해 보세요. 레일 위라면 살짝만 굽혀도 됩니다."><b>질문 1. 옆 마찰이 더 커지면(r이 커지면) 가장 빠른 굽힘 각도는?</b><div class="opts"><button class="opt" data-ok="0">더 커진다</button><button class="opt" data-ok="1">작아진다</button><button class="opt" data-ok="0">그대로다</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 둘 다 꼭대기(35.3도)에서 멀지만 70도가 조금 더 빠릅니다." data-wrong="계산 결과 10도는 0.210, 70도는 0.304예요."><b>질문 2. r = 10일 때 각도 10도와 70도 중 더 빠른 쪽은?</b><div class="opts"><button class="opt" data-ok="0">10도 (0.210)</button><button class="opt" data-ok="1">70도 (0.304)</button><button class="opt" data-ok="0">같다</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 오르막이 끝나고 내리막이 시작되는 꼭대기에서 기울기는 0입니다." data-wrong="꼭대기에서는 오르지도 내려가지도 않아요."><b>질문 3. 함수가 최댓값인 자리에서 그래프의 기울기는?</b><div class="opts"><button class="opt" data-ok="0">가장 크다</button><button class="opt" data-ok="1">0이다</button><button class="opt" data-ok="0">음수다</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch06.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>같은 자리에서 가장 빠르게 가는 법을 알았습니다. 마지막으로, 먹이가 옆에 있으면 어떻게 방향을 틀까요? 다음 장에서 몸을 원호로 굽혀 봅니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch05.html"><small>← 앞 장</small>5장 마찰 비대칭</a><a class="next" href="ch07.html"><small>다음 장 →</small>7장 곡률</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>최댓값</dt><dd>함수가 가장 큰 값. 그 자리에서 기울기가 0</dd><dt>트레이드오프</dt><dd>하나를 늘리면 다른 하나가 줄어드는 관계. 중간에 가장 좋은 점이 생김</dd><dt>저항력 모형</dt><dd>가늘고 긴 몸의 조각마다 앞·옆 저항을 따로 계산해 더하는 방법</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/snake-core.js">snake-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch06.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

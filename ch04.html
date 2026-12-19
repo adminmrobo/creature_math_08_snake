@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4장 구불구불한 몸은 얼마나 길까 — 곡선의 길이 · 뱀 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="곡선을 잘게 잘라 조각마다 피타고라스 √(Δx² + Δy²)로 길이를 재고 모두 더합니다. 잘게 자를수록 진짜 길이에 가까워집니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="4장 구불구불한 몸은 얼마나 길까 — 곡선의 길이">
+<meta property="og:description" content="곡선을 잘게 잘라 조각마다 피타고라스 √(Δx² + Δy²)로 길이를 재고 모두 더합니다. 잘게 자를수록 진짜 길이에 가까워집니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_08_snake/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "구불구불한 몸은 얼마나 길까 — 곡선의 길이", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "뱀 수학 연구실"}, "teaches": ["곡선의 길이", "피타고라스 정리", "극한"], "url": "https://adminmrobo.github.io/creature_math_08_snake/ch04.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 사인파</a><a href="ch02.html">2 진행파</a><a href="ch03.html">3 각도 더하기</a><a href="ch04.html" class=on>4 곡선의 길이</a><a href="ch05.html">5 마찰 비대칭</a><a href="ch06.html">6 가장 빠른 굽힘</a><a href="ch07.html">7 곡률</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">뱀 수학 연구실 · 4장</div>
+<h1>구불구불한 몸은 얼마나 길까 — 곡선의 길이</h1>
+<figure class="hero"><img src="img/preview_zoom.webp" alt="뱀 머리를 가까이 본 모습. 비늘을 따라 숫자 글자가 줄지어 있다." width="1200" height="675"><figcaption>뱀 머리를 가까이 본 모습. 비늘을 따라 숫자 글자가 줄지어 있다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 곡선을 잘게 잘라 조각마다 피타고라스 √(Δx² + Δy²)로 길이를 재고 모두 더합니다. 잘게 자를수록 진짜 길이에 가까워집니다.</li><li><b>왜 중요한가:</b> S자 한 번(파장 1)을 크게 흔들면 곡선이 길어집니다. 반대로 몸 길이가 정해진 뱀은 크게 흔들수록 S자 한 번이 짧아집니다.</li><li><b>현장에서는:</b> 지도에서 굽은 길 거리 재기, 해안선 길이, 케이블·호스를 얼마나 사야 할지, 옷의 솔기 길이 계산이 같은 방법을 씁니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 사인파</span><i>→</i><span class="">2 진행파</span><i>→</i><span class="">3 각도 더하기</span><i>→</i><span class="on">4 곡선의 길이</span><i>→</i><span class="">5 마찰 비대칭</span><i>→</i><span class="">6 가장 빠른 굽힘</span><i>→</i><span class="">7 곡률</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>시아 씨, 지도에서 구불구불한 산길이 몇 km인지 자로 어떻게 잴까요?</div></div><div class="say "><img src="img/cast/sia.png" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>자는 곧으니까… 짧게 짧게 끊어서 곧은 조각으로 보고 더하면 될 것 같아요.</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>정확합니다. 조각 하나는 직각삼각형의 빗변이라, 피타고라스로 잽니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 1장의 S자 y = A·sin(2πx ÷ λ)는 가로로 λ만큼 가는 동안 위아래로도 흔들립니다. 그 곡선의 실제 길이는 λ보다 깁니다. 얼마나 길까요?</p>
+      <p><b>앞 방법의 한계</b> — 곡선 길이를 정확히 구하는 식(적분)은 사인 곡선에서는 깔끔한 답이 나오지 않습니다.</p>
+      <p><b>해법</b> — 가로를 n조각으로 나누고, 조각마다 √(Δx² + Δy²)를 더합니다. n을 2, 4, 8, 16…으로 늘리면 값이 한곳으로 모입니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 구불구불한 길을 걸을 때 걸음 수를 세면, 지도 위 곧은 거리보다 많이 걷습니다. 걸음이 작을수록 실제 길이를 잘 셉니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/sia.png" alt="시아"><div><b>시아</b> √ 안에 Δx²랑 Δy²가 있어요. 조각 하나가 왜 그 길이예요?</div></div>
+      <p class="school">학교 수학으로 보면: 피타고라스 정리 (빗변² = 밑변² + 높이²)</p>
+      <div class="formula">조각 길이 = √(Δx² + Δy²)<br>곡선 길이 ≈ Σ √(Δx² + Δy²)  (조각을 잘게 할수록 정확)<br>몸 길이 1인 뱀의 파장 = 1 ÷ (파장 1짜리 곡선 길이)</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>Δx</b></td><td>조각 하나의 가로 길이 (λ ÷ n)</td></tr><tr><td><b>Δy</b></td><td>그 조각 동안 위아래로 움직인 양</td></tr><tr><td><b>√(Δx² + Δy²)</b></td><td>가로 Δx, 세로 Δy인 직각삼각형의 빗변 = 조각의 곧은 길이</td></tr><tr><td><b>n</b></td><td>자른 조각 수. 클수록 곡선에 바짝 붙음</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>A = 0.1, 파장 1을 2조각 → <b>1.0000</b> (점이 모두 y = 0이라 굽은 것을 못 봄!)</li><li>4조각 → <b>1.0770</b>, 8조각 → 1.0880, 16조각 → 1.0913, 1000조각 → <b>1.0924</b></li><li>A = 0.2이면 곡선 길이 <b>1.3207</b> → 몸 길이 1인 뱀이 A = 0.2로 흔들면 S자 한 번은 1 ÷ 1.3207 = <b>0.757</b></li><li>A = 0.05 → 0.976, A = 0.3 → <b>0.618</b>: 크게 흔들수록 한 번 S자가 짧아짐</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.png" alt="시아"><div><b>시아</b> 조각 하나하나가 작은 직각삼각형이네요. 2조각처럼 너무 성기면 굽은 걸 놓쳐요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 280" role="img" aria-label="사인 곡선 위에 4조각 꺾은선을 겹치고, 한 조각을 확대해 가로 Δx, 세로 Δy, 빗변 √(Δx²+Δy²) 직각삼각형으로 보여 주는 그림">
+<rect width="860" height="280" fill="#fff"/>
+<line x1="40" y1="150" x2="520" y2="150" stroke="#c9d3dd"/>
+<path d="M40 150 C80 150 90 60 130 60 S180 150 220 150 S270 240 310 240 S360 150 400 150 S450 60 490 60 S510 110 520 130" fill="none" stroke="#c9d3dd" stroke-width="8" stroke-linecap="round"/>
+<polyline points="40,150 130,60 220,150 310,240 400,150 490,60" fill="none" stroke="#e2577f" stroke-width="3"/>
+<g fill="#e2577f"><circle cx="40" cy="150" r="5"/><circle cx="130" cy="60" r="5"/><circle cx="220" cy="150" r="5"/><circle cx="310" cy="240" r="5"/><circle cx="400" cy="150" r="5"/><circle cx="490" cy="60" r="5"/></g>
+<text x="60" y="270" font-size="14" fill="#5b6878">회색 = 진짜 곡선, 분홍 = 조각 길이의 합(조금 짧음)</text>
+<g transform="translate(590 40)"><line x1="0" y1="190" x2="200" y2="190" stroke="#2f7fb8" stroke-width="3"/><line x1="200" y1="190" x2="200" y2="30" stroke="#e0952f" stroke-width="3"/><line x1="0" y1="190" x2="200" y2="30" stroke="#e2577f" stroke-width="4"/>
+<text x="80" y="214" font-size="16" fill="#2f7fb8">Δx</text><text x="208" y="115" font-size="16" fill="#e0952f">Δy</text><text x="10" y="96" font-size="16" fill="#e2577f">√(Δx² + Δy²)</text>
+<rect x="186" y="176" width="14" height="14" fill="none" stroke="#5b6878"/></g>
+</svg><figcaption>굽은 곡선을 짧은 곧은 조각으로 나누면, 조각 하나는 직각삼각형의 빗변입니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>조각 수를 2부터 늘려 보세요. 길이 값이 어디로 모이나요?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>조각을 많이 자를수록 길이가 계속 늘어나서 끝이 없습니다!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>1000조각이랑 2000조각을 비교해 봐. 계속 늘어?</div></div><div class="say "><img src="img/cast/sia.png" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>1.0924에서 거의 안 변해요. 늘어나긴 하지만 한 값으로 모여요. 그게 진짜 곡선 길이예요.</div></div></div>
+  <div id="anim" data-hint="조각 수와 진폭을 바꿔 보세요. 아래 막대는 &#x27;몸 길이 1인 뱀이면 S자 한 번이 얼마나 되나&#x27;입니다." data-alt="구불구불한 몸은 얼마나 길까 — 곡선의 길이 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?waves=2">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch4.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch4.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="4장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>자전거 앱이 GPS 점을 이어 달린 거리를 잴 때, 점을 자주 찍을수록 실제 거리에 가깝습니다. 구불구불한 산길은 지도 위 직선거리보다 훨씬 깁니다.</p></div><div><h3>현장에서는</h3><p>CAD 프로그램의 곡선 길이, 자동차 내비게이션의 경로 거리, 전선·호스 주문량, 해안선 측량이 모두 잘게 나눠 더하는 방법을 씁니다. 수학에서는 이것을 적분으로 정확하게 적습니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>조각의 합은 진짜 곡선보다 늘 조금 짧습니다(곧은 길이 가장 짧으므로). 또 해안선처럼 확대할수록 더 구불구불한 곡선은 조각을 잘게 할수록 길이가 끝없이 늘어나기도 합니다. 뱀 몸처럼 매끈한 곡선은 한 값으로 모입니다.</p><p class="kicker" style="margin:6px 0 0">해안선 역설: Mandelbrot, B. (1967) How Long Is the Coast of Britain? Science 156(3775)</p></div>
+  <div class="box" style="margin-top:14px"><h3>참고 학습 — 연구실의 다른 글에서 이어 보기</h3><ul><li><a href="https://adminmrobo.github.io/hello_space_lab/03_polar.html">좌표 첫걸음 3장 · 극좌표</a> — 호의 길이 = 반지름 × 각도 <span class="kicker">(<a href="https://ahnboat.xyz/#/lab-server/rack05/mathematics/coordinate-space">ahnboat.xyz 서가</a>)</span></li><li><a href="https://adminmrobo.github.io/structure_first_drawing_lab_01/04_motion.html">구조 먼저 그리기 연구실 01 · 움직이면 주름도 움직인다</a> — 굽힘의 안팎 길이 차이 = 두께 × 굽힌 각 <span class="kicker">(<a href="https://ahnboat.xyz/#/lab-server/rack03/character-design/hall1-f-clothes">ahnboat.xyz 서가</a>)</span></li></ul><p class="kicker" style="margin:6px 0 0">더 많은 글: <a href="https://ahnboat.xyz/articlestudy/">ahnboat.xyz · Article &amp; Study</a> · <a href="https://adminmrobo.github.io/">adminmrobo.github.io</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch04_length.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>np.sqrt(np.diff(x) ** 2 + np.diff(y) ** 2)</code></td><td>조각마다 피타고라스 빗변</td></tr><tr><td><code>np.sum(...)</code></td><td>조각 길이를 모두 더함 (Σ)</td></tr><tr><td><code>1 / L</code></td><td>몸 길이 1인 뱀이 같은 A로 흔들 때 S자 한 번의 길이</td></tr></table>
+    <pre class="code"><code># 4장 곡선의 길이 — 잘게 자른 조각마다 피타고라스 √(Δx² + Δy²)를 더한다.
+# 실행: python ch04_length.py  →  ch04_length.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+def length(A, lam=1.0, n=1000):
+    x = np.linspace(0, lam, n + 1); y = A * np.sin(2 * np.pi * x / lam)
+    return np.sum(np.sqrt(np.diff(x) ** 2 + np.diff(y) ** 2))
+print(&quot;한 파장(λ = 1)짜리 S자의 길이, A = 0.1:&quot;)
+for n in (2, 4, 8, 16, 1000):
+    print(f&quot;  {n:&gt;4}조각으로 자르면 {length(0.1, n=n):.4f}&quot;)
+for A in (0.05, 0.1, 0.2, 0.3):
+    L = length(A)
+    print(f&quot;A = {A}: 곡선 길이 {L:.4f} → 몸 길이 1인 뱀이 만드는 파장 = 1 ÷ {L:.4f} = {1/L:.3f}&quot;)
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 3.8), dpi=110)
+xf = np.linspace(0, 1, 400); a1.plot(xf, 0.1 * np.sin(2 * np.pi * xf), color=&quot;#c9d3dd&quot;, lw=4, label=&quot;curve&quot;)
+for n, col in ((4, &quot;#e2577f&quot;), (8, &quot;#e0952f&quot;), (16, &quot;#2f7fb8&quot;)):
+    x = np.linspace(0, 1, n + 1); a1.plot(x, 0.1 * np.sin(2 * np.pi * x), &quot;-o&quot;, ms=3, color=col, label=f&quot;{n} pieces: {length(0.1, n=n):.4f}&quot;)
+a1.set_aspect(&quot;equal&quot;); a1.set_ylim(-0.2, 0.25); a1.legend(fontsize=8, loc=&quot;upper right&quot;); a1.set_title(&quot;More pieces, closer to the true length&quot;)
+As = np.linspace(0, 0.4, 60); a2.plot(As, [length(a) for a in As], color=&quot;#2f7fb8&quot;)
+a2.set_xlabel(&quot;amplitude A (wavelength 1)&quot;); a2.set_ylabel(&quot;length of one S&quot;); a2.set_title(&quot;Bigger swing, longer body for one S&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch04_length.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">한 파장(λ = 1)짜리 S자의 길이, A = 0.1:
+     2조각으로 자르면 1.0000
+     4조각으로 자르면 1.0770
+     8조각으로 자르면 1.0880
+    16조각으로 자르면 1.0913
+  1000조각으로 자르면 1.0924
+A = 0.05: 곡선 길이 1.0242 → 몸 길이 1인 뱀이 만드는 파장 = 1 ÷ 1.0242 = 0.976
+A = 0.1: 곡선 길이 1.0924 → 몸 길이 1인 뱀이 만드는 파장 = 1 ÷ 1.0924 = 0.915
+A = 0.2: 곡선 길이 1.3207 → 몸 길이 1인 뱀이 만드는 파장 = 1 ÷ 1.3207 = 0.757
+A = 0.3: 곡선 길이 1.6186 → 몸 길이 1인 뱀이 만드는 파장 = 1 ÷ 1.6186 = 0.618</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_08_snake/blob/main/python/notebooks/ch04_length.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch04_length.webp" alt="구불구불한 몸은 얼마나 길까 — 곡선의 길이 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch04_length.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 사인 곡선의 길이를 재는 코드를 써 줘.
+- y = A × sin(2πx), x는 0부터 1까지(파장 하나). 가로를 n조각으로 나눠 조각마다 √(Δx² + Δy²)를 더한다.
+- A = 0.1일 때 n = 2, 4, 8, 16, 1000의 길이를 소수 넷째 자리까지 출력한다.
+- A = 0.05, 0.1, 0.2, 0.3마다 곡선 길이(n = 1000)와 &#x27;몸 길이 1인 뱀의 파장 = 1 ÷ 곡선 길이&#x27;를 출력한다.
+- 그림 두 칸: 왼쪽은 곡선과 4·8·16조각 꺾은선, 오른쪽은 A(0~0.4)에 따른 곡선 길이. 그래프 글자는 영어로.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>√ 없이 Δx² + Δy²를 그대로 더하지 않았는지 — 그러면 길이가 아니라 넓이 단위가 되어 0.001처럼 아주 작은 값이 나옵니다.</li><li>Δy만 더하지 않았는지(위아래 움직임만) — A = 0.1에서 1.0924 대신 0.4가 나오면 가로 몫을 빠뜨린 것입니다.</li><li>n = 2의 1.0000을 보고 &#x27;곡선이 곧다&#x27;고 결론 내리지 않는지 — 점이 모두 y = 0에 찍혀 굽은 것을 놓친 경우입니다.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch04 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. √(0.09 + 0.16) = √0.25 = 0.5. 3 : 4 : 5 직각삼각형입니다." data-wrong="그냥 더하면 안 돼요. 제곱해서 더한 다음 제곱근: √(0.3² + 0.4²)."><b>질문 1. 가로 0.3, 세로 0.4만큼 움직인 조각의 길이는?</b><div class="opts"><button class="opt" data-ok="0">0.7</button><button class="opt" data-ok="1">0.5</button><button class="opt" data-ok="0">0.25</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. x = 0, 0.5, 1에서 sin이 모두 0이라 굽은 것을 못 봅니다. 너무 성기게 자르면 생기는 일이에요." data-wrong="x = 0, 0.5, 1에서 y 값을 계산해 보세요."><b>질문 2. A = 0.1, 파장 1을 2조각으로 자르면 길이가 1.0000이 나오는 이유는?</b><div class="opts"><button class="opt" data-ok="0">곡선이 실제로 곧아서</button><button class="opt" data-ok="1">자른 점이 모두 y = 0에 있어 굽은 것을 놓쳐서</button><button class="opt" data-ok="0">계산 실수</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 곡선이 길어지니 길이 1 안에 들어가는 S자 한 번은 짧아집니다(A = 0.3이면 0.618)." data-wrong="파장 1짜리 곡선이 1.3207로 길어진다면, 길이 1로는 S자를 얼마나 만들 수 있을까요?"><b>질문 3. 몸 길이 1인 뱀이 더 크게 흔들면(A를 키우면) S자 한 번의 길이는?</b><div class="opts"><button class="opt" data-ok="0">길어진다</button><button class="opt" data-ok="1">짧아진다</button><button class="opt" data-ok="0">그대로</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch04.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>뱀이 어떤 모양으로 몸을 흔드는지는 다 알았습니다. 그런데 흔들기만 해서는 앞으로 가지 않습니다. 다음 장에서 땅과 비늘 사이 마찰이 어떻게 뱀을 앞으로 미는지 봅니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch03.html"><small>← 앞 장</small>3장 각도 더하기</a><a class="next" href="ch05.html"><small>다음 장 →</small>5장 마찰 비대칭</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>곡선의 길이</dt><dd>곡선을 잘게 나눈 곧은 조각 길이의 합이 모이는 값</dd><dt>피타고라스 정리</dt><dd>직각삼각형에서 빗변² = 밑변² + 높이²</dd><dt>극한</dt><dd>조각을 끝없이 잘게 할 때 합이 다가가는 값</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/snake-core.js">snake-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch04.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

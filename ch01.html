@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1장 S자 몸은 어떤 곡선일까 — 사인파 · 뱀 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="뱀의 S자 몸을 y = A·sin(2πx ÷ λ)라는 식 하나로 그립니다. A는 옆으로 흔드는 크기, λ는 S자 한 번의 길이입니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="1장 S자 몸은 어떤 곡선일까 — 사인파">
+<meta property="og:description" content="뱀의 S자 몸을 y = A·sin(2πx ÷ λ)라는 식 하나로 그립니다. A는 옆으로 흔드는 크기, λ는 S자 한 번의 길이입니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_08_snake/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "S자 몸은 어떤 곡선일까 — 사인파", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "뱀 수학 연구실"}, "teaches": ["사인 함수", "진폭", "파장"], "url": "https://adminmrobo.github.io/creature_math_08_snake/ch01.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html" class=on>1 사인파</a><a href="ch02.html">2 진행파</a><a href="ch03.html">3 각도 더하기</a><a href="ch04.html">4 곡선의 길이</a><a href="ch05.html">5 마찰 비대칭</a><a href="ch06.html">6 가장 빠른 굽힘</a><a href="ch07.html">7 곡률</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">뱀 수학 연구실 · 1장</div>
+<h1>S자 몸은 어떤 곡선일까 — 사인파</h1>
+<figure class="hero"><img src="img/preview_one.webp" alt="3D 놀이터 속 뱀 한 마리. 비늘은 숫자, 등 무늬는 자음, 눈은 모음 글자로 되어 있고, 몸 색이 굽은 방향을 보여 준다." width="1200" height="675"><figcaption>3D 놀이터 속 뱀 한 마리. 비늘은 숫자, 등 무늬는 자음, 눈은 모음 글자로 되어 있고, 몸 색이 굽은 방향을 보여 준다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 뱀의 S자 몸을 y = A·sin(2πx ÷ λ)라는 식 하나로 그립니다. A는 옆으로 흔드는 크기, λ는 S자 한 번의 길이입니다.</li><li><b>왜 중요한가:</b> 구불구불한 모양을 점 수백 개로 적어 두면 바꾸기 어렵습니다. 식으로 적으면 숫자 두 개만 바꿔 크게·작게, 길게·짧게 만들 수 있습니다.</li><li><b>현장에서는:</b> 소리와 전파, 바닷물결, 시계추, 교류 전기, 뱀 로봇의 관절 각도가 모두 같은 사인 곡선을 씁니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="on">1 사인파</span><i>→</i><span class="">2 진행파</span><i>→</i><span class="">3 각도 더하기</span><i>→</i><span class="">4 곡선의 길이</span><i>→</i><span class="">5 마찰 비대칭</span><i>→</i><span class="">6 가장 빠른 굽힘</span><i>→</i><span class="">7 곡률</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>시아 씨, 뱀이 기어간 모래 위 자국을 보면 어떤 모양인가요?</div></div><div class="say "><img src="img/cast/sia.png" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>S자가 이어진 물결이요. 위로 갔다가 아래로 갔다가, 같은 모양이 되풀이돼요.</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>그 &#x27;되풀이&#x27;를 식 하나로 적는 게 오늘 할 일입니다. 위아래를 −1과 1 사이에서 일정하게 오가는 함수, 사인을 씁니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 뱀 몸은 S자로 굽어 있고, 그 굽기가 크기도 작기도 합니다. 그림을 그리려면 몸의 자리마다 옆으로 얼마나 비켜나 있는지 알아야 합니다.</p>
+      <p><b>앞 방법의 한계</b> — 점마다 옆 거리를 표로 적어 두면, &#x27;조금 더 크게 흔들어 봐&#x27; 한마디에 표 전체를 다시 써야 합니다.</p>
+      <p><b>해법</b> — 옆 거리 y를 x의 식 y = A·sin(2πx ÷ λ)로 적습니다. 크게 흔들려면 A만, S자를 길게 하려면 λ만 바꿉니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 그네는 앞뒤로 같은 박자로 오갑니다. 그네 끝이 그리는 &#x27;오갔다 돌아오기&#x27;를 종이에 옆으로 펼치면 사인 곡선이 됩니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/sia.png" alt="시아"><div><b>시아</b> sin 앞의 A랑 괄호 속 2π, λ가 각각 무슨 일을 해요?</div></div>
+      <p class="school">학교 수학으로 보면: 삼각함수 sin, 진폭과 주기, 라디안(한 바퀴 = 2π)</p>
+      <div class="formula">y = A · sin(2π · x ÷ λ)<br>x가 λ만큼 가면 괄호 속이 2π(한 바퀴)만큼 커져서 같은 모양이 다시 시작</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>A (진폭)</b></td><td>옆으로 흔드는 최대 크기. y는 −A와 A 사이만 오감</td></tr><tr><td><b>λ (람다, 파장)</b></td><td>S자 한 번의 길이. x가 λ만큼 가면 처음 모양으로 돌아옴</td></tr><tr><td><b>2π</b></td><td>한 바퀴를 라디안으로 잰 값(약 6.283). x ÷ λ가 1이면 한 바퀴</td></tr><tr><td><b>sin</b></td><td>한 바퀴 도는 동안 0 → 1 → 0 → −1 → 0으로 매끄럽게 오가는 함수</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>A = 0.1, λ = 1, x = 0.125 (1/8 바퀴) → 0.1 × sin(π/4) = <b>0.0707</b></li><li>x = 0.25 (1/4 바퀴) → 0.1 × sin(π/2) = <b>0.1</b> (가장 높은 곳, 마루)</li><li>x = 0.5 → <b>0</b>,  x = 0.75 → <b>−0.1</b> (가장 낮은 곳, 골)</li><li>가장 가파른 기울기(x = 0) = 2π × A ÷ λ = <b>0.628</b> → 몸이 약 <b>32.1도</b> 기울어짐. λ를 0.5로 줄이면 51.5도</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.png" alt="시아"><div><b>시아</b> A는 키, λ는 보폭이네요. 둘만 정하면 S자가 끝까지 저절로 그려져요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 290" role="img" aria-label="사인 곡선 위에 진폭 A(마루 높이)와 파장 λ(마루에서 다음 마루까지)를 표시하고, x = 0.125, 0.25, 0.5, 0.75 자리의 y 값을 점으로 찍은 그림">
+<rect width="860" height="290" fill="#fff"/>
+<line x1="60" y1="145" x2="820" y2="145" stroke="#c9d3dd"/>
+<path d="M60 145 C110 145 120 45 160 45 S210 145 260 145 S310 245 360 245 S410 145 460 145 S510 45 560 45 S610 145 660 145 S710 245 760 245 S800 165 820 150" fill="none" stroke="#2f8f63" stroke-width="5" stroke-linecap="round"/>
+<line x1="160" y1="45" x2="160" y2="145" stroke="#e2577f" stroke-dasharray="4 4"/><text x="168" y="100" font-size="16" fill="#e2577f">A = 0.1</text>
+<line x1="160" y1="22" x2="560" y2="22" stroke="#2f7fb8" stroke-width="2"/><line x1="160" y1="14" x2="160" y2="30" stroke="#2f7fb8" stroke-width="2"/><line x1="560" y1="14" x2="560" y2="30" stroke="#2f7fb8" stroke-width="2"/>
+<text x="330" y="16" font-size="16" fill="#2f7fb8">파장 λ = 1 (S자 한 번)</text>
+<circle cx="110" cy="74" r="6" fill="#e0952f"/><text x="64" y="66" font-size="14" fill="#e0952f">0.0707</text>
+<circle cx="160" cy="45" r="6" fill="#e0952f"/>
+<circle cx="260" cy="145" r="6" fill="#e0952f"/><text x="250" y="170" font-size="14" fill="#e0952f">0</text>
+<circle cx="360" cy="245" r="6" fill="#e0952f"/><text x="372" y="250" font-size="14" fill="#e0952f">−0.1 (골)</text>
+<text x="60" y="282" font-size="14" fill="#5b6878">x = 0 (머리)</text><text x="700" y="282" font-size="14" fill="#5b6878">x → 꼬리 쪽</text>
+</svg><figcaption>A는 마루의 높이, λ는 마루에서 다음 마루까지. 식 하나로 S자가 끝없이 이어집니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>진폭 A와 파장 λ를 움직여 보세요. 몸이 가장 가파르게 기울어지는 각도가 어떻게 바뀌나요?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>A를 두 배로 하면 기울기 각도도 정확히 두 배입니다! 32.1도의 두 배, 64.2도!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>정말? A를 0.2로 해 봐. 기울기 0.628의 두 배는 1.257인데, 각도는…</div></div><div class="say "><img src="img/cast/sia.png" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>51.5도예요. 기울기는 두 배가 돼도 각도는 두 배가 아니에요. 각도는 아크탄젠트로 다시 구해야 해요.</div></div></div>
+  <div id="anim" data-hint="슬라이더로 A와 λ를 바꿔 보세요. 주황 점은 마우스나 손가락으로 끌 수 있습니다." data-alt="S자 몸은 어떤 곡선일까 — 사인파 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?amp=0.9">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch1.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch1.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="1장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>놀이터 그네, 메트로놈, 바닷가 파도, 스피커에서 나오는 &#x27;삐—&#x27; 소리가 모두 같은 박자로 되풀이되는 사인 모양입니다.</p></div><div><h3>현장에서는</h3><p>전기는 1초에 60번 오가는 사인파(교류)로 집에 옵니다. 라디오·와이파이 전파, 지진파, 뱀 로봇 관절의 각도 명령도 사인으로 적습니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>진짜 뱀은 몸의 앞쪽과 뒤쪽 굽기가 조금씩 다르고, 모래나 풀에 따라 S자 크기를 바꿉니다. 여기서는 &#x27;하나의 사인&#x27;으로 단순하게 봤습니다. 또 y = A·sin(…) 꼴은 A를 키우면 몸이 늘어나는 문제가 있는데, 3장과 4장에서 고칩니다.</p><p class="kicker" style="margin:6px 0 0">뱀 S자 운동 연구의 고전: Gray, J. (1946) The mechanism of locomotion in snakes, Journal of Experimental Biology 23</p></div>
+  <div class="box" style="margin-top:14px"><h3>참고 학습 — 연구실의 다른 글에서 이어 보기</h3><ul><li><a href="https://adminmrobo.github.io/adminmrobo-lhopital_lab/03_slope_derivative.html">로피탈 교실 03 · 기울기와 미분 다시 잡기</a> — 사인 곡선의 &#x27;가장 가파른 기울기&#x27;가 미분계수라는 것 <span class="kicker">(<a href="https://ahnboat.xyz/#/lab-server/rack05/mathematics/lhopitals-rule">ahnboat.xyz 서가</a>)</span></li><li><a href="https://adminmrobo.github.io/hello_space_lab/03_polar.html">좌표 첫걸음 3장 · 극좌표</a> — 각도와 사인·코사인으로 점 찍기 <span class="kicker">(<a href="https://ahnboat.xyz/#/lab-server/rack05/mathematics/coordinate-space">ahnboat.xyz 서가</a>)</span></li></ul><p class="kicker" style="margin:6px 0 0">더 많은 글: <a href="https://ahnboat.xyz/articlestudy/">ahnboat.xyz · Article &amp; Study</a> · <a href="https://adminmrobo.github.io/">adminmrobo.github.io</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch01_sine.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>A * np.sin(2 * np.pi * x / lam)</code></td><td>y = A·sin(2πx ÷ λ) — 사인 안에는 라디안을 넣음</td></tr><tr><td><code>2 * np.pi * A / lam</code></td><td>가장 가파른 기울기 (x = 0에서의 미분값)</td></tr><tr><td><code>np.degrees(np.arctan(slope))</code></td><td>기울기를 각도로 바꾸기 (아크탄젠트)</td></tr></table>
+    <pre class="code"><code># 1장 사인파 — 뱀의 S자 몸을 y = A·sin(2πx ÷ λ)로 그린다.
+# 실행: python ch01_sine.py  →  ch01_sine.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+A, lam = 0.1, 1.0                      # 진폭(옆으로 흔드는 크기), 파장(S자 한 번의 길이)
+def y(x, A=A, lam=lam): return A * np.sin(2 * np.pi * x / lam)
+for x in (0.125, 0.25, 0.5, 0.75):
+    print(f&quot;x = {x}: y = 0.1 × sin(2π × {x}) = {y(x):.4f}&quot;)
+slope = 2 * np.pi * A / lam            # 가장 가파른 기울기 (x = 0에서)
+print(f&quot;가장 가파른 기울기 = 2π × A ÷ λ = {slope:.3f} → 각도 {np.degrees(np.arctan(slope)):.1f}도&quot;)
+print(f&quot;파장을 0.5로 줄이면 기울기 = {2*np.pi*A/0.5:.3f} → 각도 {np.degrees(np.arctan(2*np.pi*A/0.5)):.1f}도&quot;)
+
+xs = np.linspace(0, 2, 400)
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 3.6), dpi=110)
+for AA, col in ((0.05, &quot;#7bd389&quot;), (0.1, &quot;#2f7fb8&quot;), (0.2, &quot;#e2577f&quot;)):
+    a1.plot(xs, y(xs, AA), color=col, label=f&quot;A = {AA}&quot;)
+a1.set_title(&quot;Amplitude A: how far the body swings&quot;); a1.set_aspect(&quot;equal&quot;); a1.legend(fontsize=8, loc=&quot;upper right&quot;); a1.set_ylim(-0.35, 0.35)
+for LL, col in ((0.5, &quot;#e0952f&quot;), (1.0, &quot;#2f7fb8&quot;), (2.0, &quot;#7a5cc7&quot;)):
+    a2.plot(xs, y(xs, 0.1, LL), color=col, label=f&quot;wavelength = {LL}&quot;)
+a2.set_title(&quot;Wavelength: length of one S&quot;); a2.set_aspect(&quot;equal&quot;); a2.legend(fontsize=8, loc=&quot;upper right&quot;); a2.set_ylim(-0.35, 0.35)
+for a in (a1, a2): a.set_xlabel(&quot;x (along the body)&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch01_sine.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">x = 0.125: y = 0.1 × sin(2π × 0.125) = 0.0707
+x = 0.25: y = 0.1 × sin(2π × 0.25) = 0.1000
+x = 0.5: y = 0.1 × sin(2π × 0.5) = 0.0000
+x = 0.75: y = 0.1 × sin(2π × 0.75) = -0.1000
+가장 가파른 기울기 = 2π × A ÷ λ = 0.628 → 각도 32.1도
+파장을 0.5로 줄이면 기울기 = 1.257 → 각도 51.5도</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_08_snake/blob/main/python/notebooks/ch01_sine.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch01_sine.webp" alt="S자 몸은 어떤 곡선일까 — 사인파 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch01_sine.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 뱀의 S자 몸을 사인 곡선으로 그리는 코드를 써 줘.
+- 옆 거리 y = A × sin(2π × x ÷ λ). 기본 A = 0.1, λ = 1.
+- x = 0.125, 0.25, 0.5, 0.75에서 y를 소수 넷째 자리까지 출력한다.
+- 가장 가파른 기울기 2π × A ÷ λ와, 그것을 아크탄젠트로 바꾼 각도(도)를 출력한다.
+- λ를 0.5로 줄였을 때의 기울기와 각도도 출력한다.
+- 그림 두 칸: 왼쪽은 A = 0.05, 0.1, 0.2 비교, 오른쪽은 λ = 0.5, 1, 2 비교. 가로세로 비율을 같게(aspect equal). 그래프 글자는 영어로.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>sin 안에 2π를 빠뜨리지 않았는지 — sin(x ÷ λ)로 쓰면 S자 한 번 길이가 λ가 아니라 6.28λ가 됩니다(x = 0.25에서 0.1이 아니라 0.0247).</li><li>각도를 도로 바꿀 때 np.degrees를 썼는지 — 라디안 0.561을 그대로 &#x27;도&#x27;라고 쓰면 틀립니다.</li><li>그래프 가로세로 비율을 같게 했는지 — 비율이 다르면 S자가 실제보다 훨씬 가파르게 보입니다.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch01 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. x = 0.75는 3/4 바퀴라 사인이 −1이 되어 y = −0.1, 가장 낮은 골입니다." data-wrong="x = 0.75면 괄호 속이 2π × 0.75 = 3/4 바퀴입니다. 사인은 1/4 바퀴에서 1, 3/4 바퀴에서 −1이에요."><b>질문 1. y = 0.1 × sin(2πx ÷ 1)에서 x = 0.75일 때 y는?</b><div class="opts"><button class="opt" data-ok="0">0.1</button><button class="opt" data-ok="0">0</button><button class="opt" data-ok="1">−0.1</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 파장은 λ가 정하고, A는 높이만 바꿉니다." data-wrong="y = A·sin(2πx ÷ λ)에서 파장을 정하는 것은 괄호 속의 λ예요."><b>질문 2. 진폭 A를 두 배로 키우면 S자 한 번의 길이(파장)는?</b><div class="opts"><button class="opt" data-ok="0">두 배</button><button class="opt" data-ok="1">그대로</button><button class="opt" data-ok="0">절반</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 아크탄젠트(0.628) ≈ 32.1도. 기울기 값을 그대로 각도로 읽으면 안 됩니다." data-wrong="기울기를 각도로 바꾸려면 아크탄젠트를 써야 해요."><b>질문 3. 가장 가파른 기울기 2πA ÷ λ가 0.628일 때 각도는 약 몇 도?</b><div class="opts"><button class="opt" data-ok="0">62.8도</button><button class="opt" data-ok="1">32.1도</button><button class="opt" data-ok="0">36도</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch01.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>S자 모양을 식으로 적었습니다. 그런데 그림 속 뱀은 아직 굳어 있어요. 다음 장에서는 이 S자를 꼬리 쪽으로 흘려보내 움직이게 합니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="index.html"><small>← 처음으로</small>뱀 수학 연구실</a><a class="next" href="ch02.html"><small>다음 장 →</small>2장 진행파</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>사인 함수</dt><dd>한 바퀴(2π) 도는 동안 0, 1, 0, −1, 0을 매끄럽게 오가는 함수</dd><dt>진폭</dt><dd>사인 곡선이 가운데에서 가장 멀리 벗어나는 크기 A</dd><dt>파장</dt><dd>같은 모양이 다시 시작될 때까지의 거리 λ</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/snake-core.js">snake-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch01.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

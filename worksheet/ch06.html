@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>활동지 6장 · 뱀 수학 연구실</title><link rel="icon" href="../img/favicon.svg">
+<style>
+ body { font-family:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif; color:#1b2430; max-width:760px; margin:24px auto; padding:0 18px; line-height:1.7; }
+ h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:22px 0 8px; border-bottom:1px solid #d7dee6; padding-bottom:4px; }
+ .meta { color:#5b6878; font-size:13px; } .name { display:flex; gap:24px; margin:12px 0; font-size:14px; } .name span { flex:1; border-bottom:1px solid #9aa8b6; }
+ table { width:100%; border-collapse:collapse; font-size:14px; } td, th { border:1px solid #c9d3dd; padding:8px; vertical-align:top; height:34px; } th { background:#f3f6f9; text-align:left; }
+ .blank { border-bottom:1px dashed #9aa8b6; min-height:44px; color:#5b6878; font-size:13px; } .formula { font-family:ui-monospace,monospace; background:#fffaf2; border:1px dashed #e7cfa6; padding:8px 10px; border-radius:6px; }
+ .no-print { margin:10px 0; } .teacher { break-before:page; page-break-before:always; }
+ @media print { .no-print { display:none; } body { margin:0 auto; } }
+</style></head><body>
+<div class="no-print"><button onclick="print()">인쇄하기</button> · <a href="../ch06.html">6장 해설로</a></div>
+<div class="meta">뱀 수학 연구실 · 활동지</div>
+<h1>6장 얼마나 굽혀야 가장 빠를까 — 최댓값 찾기</h1>
+<div class="name"><span>이름: </span><span>날짜: </span></div>
+<p><b>오늘의 목표</b> — 몸이 너무 곧으면 옆으로 밀 데가 없고, 너무 굽으면 힘이 옆으로 새어 나갑니다. 그 사이 어딘가에 가장 빠른 굽힘이 있습니다.</p>
+<h2>1. 식을 말로 풀기</h2>
+<div class="formula">v(θ) = cos θ · (r − 1) · sin²θ ÷ (cos²θ + r · sin²θ)<br>앞을 향한 몫 cos θ  ×  옆으로 미는 몫 sin²θ  (r이 클수록 옆이 잘 버팀)<br>θ를 0°~90° 훑어 v가 가장 큰 곳 = 가장 빠른 굽힘</div>
+<p class="blank">이 식이 하는 일을 한 문장으로: </p>
+<h2>2. 실험 기록 (해설 페이지 ④ 또는 놀이터에서)</h2>
+<table><tr><th style="width:34%">바꾼 것</th><th>보인 것</th><th style="width:30%">왜 그럴까?</th></tr><tr><td>최대 굽힘을 0.2, 1.0, 1.6으로</td><td></td><td></td></tr><tr><td>r = 50에서 다시 꼭대기 찾기</td><td></td><td></td></tr><tr><td>r = 2에서 다시 꼭대기 찾기</td><td></td><td></td></tr></table>
+<h2>3. 확인 질문</h2><ol><li><p>옆 마찰이 더 커지면(r이 커지면) 가장 빠른 굽힘 각도는?</p><ol type="a"><li>더 커진다</li><li>작아진다</li><li>그대로다</li></ol><p class="blank">내 답과 이유: </p></li><li><p>r = 10일 때 각도 10도와 70도 중 더 빠른 쪽은?</p><ol type="a"><li>10도 (0.210)</li><li>70도 (0.304)</li><li>같다</li></ol><p class="blank">내 답과 이유: </p></li><li><p>함수가 최댓값인 자리에서 그래프의 기울기는?</p><ol type="a"><li>가장 크다</li><li>0이다</li><li>음수다</li></ol><p class="blank">내 답과 이유: </p></li></ol>
+<h2>4. AI 결과 확인 (해설 페이지 ⑦의 프롬프트)</h2>
+<table><tr><th style="width:30%">쓴 AI와 날짜</th><th>기준값 일치 (check_ai.py)</th><th>빼먹은 것·틀린 것</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>
+<div class="teacher"><h2>교사용 답</h2><ol><li>작아진다 — 맞아요. r = 2 → 48.5도, 10 → 35.3도, 50 → 24.6도. 옆이 잘 버티면 조금만 굽혀도 충분히 밀 수 있습니다.</li><li>70도 (0.304) — 맞아요. 둘 다 꼭대기(35.3도)에서 멀지만 70도가 조금 더 빠릅니다.</li><li>0이다 — 맞아요. 오르막이 끝나고 내리막이 시작되는 꼭대기에서 기울기는 0입니다.</li></ol><p class="meta">숫자는 저장소의 python/ch06_best.py 실행 결과와 같습니다. 글 · 안상선 ((주)M-Robo 대표)</p></div>
+</body></html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>활동지 3장 · 뱀 수학 연구실</title><link rel="icon" href="../img/favicon.svg">
+<style>
+ body { font-family:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif; color:#1b2430; max-width:760px; margin:24px auto; padding:0 18px; line-height:1.7; }
+ h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:22px 0 8px; border-bottom:1px solid #d7dee6; padding-bottom:4px; }
+ .meta { color:#5b6878; font-size:13px; } .name { display:flex; gap:24px; margin:12px 0; font-size:14px; } .name span { flex:1; border-bottom:1px solid #9aa8b6; }
+ table { width:100%; border-collapse:collapse; font-size:14px; } td, th { border:1px solid #c9d3dd; padding:8px; vertical-align:top; height:34px; } th { background:#f3f6f9; text-align:left; }
+ .blank { border-bottom:1px dashed #9aa8b6; min-height:44px; color:#5b6878; font-size:13px; } .formula { font-family:ui-monospace,monospace; background:#fffaf2; border:1px dashed #e7cfa6; padding:8px 10px; border-radius:6px; }
+ .no-print { margin:10px 0; } .teacher { break-before:page; page-break-before:always; }
+ @media print { .no-print { display:none; } body { margin:0 auto; } }
+</style></head><body>
+<div class="no-print"><button onclick="print()">인쇄하기</button> · <a href="../ch03.html">3장 해설로</a></div>
+<div class="meta">뱀 수학 연구실 · 활동지</div>
+<h1>3장 길이가 변하지 않는 몸 — 각도 더하기</h1>
+<div class="name"><span>이름: </span><span>날짜: </span></div>
+<p><b>오늘의 목표</b> — 몸을 같은 길이의 마디 여러 개로 나누고, 마디마다 방향(각도)만 사인으로 정합니다. 마디를 (cos θ, sin θ)씩 이어 붙이면 몸이 됩니다.</p>
+<h2>1. 식을 말로 풀기</h2>
+<div class="formula">θᵢ = A · sin(2π · (sᵢ ÷ λ − f·t))<br>(xᵢ₊₁, yᵢ₊₁) = (xᵢ, yᵢ) + Δs · (cos θᵢ, sin θᵢ)<br>몸 길이 = 마디 수 × Δs (A와 상관없이 일정)</div>
+<p class="blank">이 식이 하는 일을 한 문장으로: </p>
+<h2>2. 실험 기록 (해설 페이지 ④ 또는 놀이터에서)</h2>
+<table><tr><th style="width:34%">바꾼 것</th><th>보인 것</th><th style="width:30%">왜 그럴까?</th></tr><tr><td>최대 굽힘 A를 0.3, 0.9, 1.4로</td><td></td><td></td></tr><tr><td>&#x27;y = A·sin으로 그리기&#x27; 켜고 몸 길이 비교</td><td></td><td></td></tr><tr><td>마디 수를 4로</td><td></td><td></td></tr></table>
+<h2>3. 확인 질문</h2><ol><li><p>길이 1인 마디를 60도 방향으로 놓으면 앞(가로)으로 얼마나 가나요?</p><ol type="a"><li>0.5</li><li>0.866</li><li>1</li></ol><p class="blank">내 답과 이유: </p></li><li><p>각도로 몸을 만들 때 최대 굽힘 A를 키우면?</p><ol type="a"><li>몸 길이가 늘어난다</li><li>몸 길이는 그대로, 머리~꼬리 거리가 줄어든다</li><li>둘 다 그대로</li></ol><p class="blank">내 답과 이유: </p></li><li><p>길이 1인 마디 두 개를 0도와 90도로 이으면 끝점은?</p><ol type="a"><li>(2, 0)</li><li>(1, 1)</li><li>(1.414, 0)</li></ol><p class="blank">내 답과 이유: </p></li></ol>
+<h2>4. AI 결과 확인 (해설 페이지 ⑦의 프롬프트)</h2>
+<table><tr><th style="width:30%">쓴 AI와 날짜</th><th>기준값 일치 (check_ai.py)</th><th>빼먹은 것·틀린 것</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>
+<div class="teacher"><h2>교사용 답</h2><ol><li>0.5 — 맞아요. cos 60° = 0.5. 옆으로는 sin 60° = 0.866만큼 갑니다.</li><li>몸 길이는 그대로, 머리~꼬리 거리가 줄어든다 — 맞아요. A = 0.3 → 0.978, 0.9 → 0.808, 1.4 → 0.567. 몸 길이는 늘 1입니다.</li><li>(1, 1) — 맞아요. (1, 0) + (cos 90°, sin 90°) = (1, 0) + (0, 1) = (1, 1).</li></ol><p class="meta">숫자는 저장소의 python/ch03_angles.py 실행 결과와 같습니다. 글 · 안상선 ((주)M-Robo 대표)</p></div>
+</body></html>

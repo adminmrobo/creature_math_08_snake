@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7장 먹이 쪽으로 어떻게 돌까 — 곡률 · 뱀 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="마디 각도에 b·s를 더하면 몸 전체가 원호로 굽습니다. b를 곡률이라 하고, 그 원의 반지름은 1 ÷ b입니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7장 먹이 쪽으로 어떻게 돌까 — 곡률">
+<meta property="og:description" content="마디 각도에 b·s를 더하면 몸 전체가 원호로 굽습니다. b를 곡률이라 하고, 그 원의 반지름은 1 ÷ b입니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_08_snake/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "먹이 쪽으로 어떻게 돌까 — 곡률", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "뱀 수학 연구실"}, "teaches": ["곡률", "호의 길이", "비례 제어"], "url": "https://adminmrobo.github.io/creature_math_08_snake/ch07.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 사인파</a><a href="ch02.html">2 진행파</a><a href="ch03.html">3 각도 더하기</a><a href="ch04.html">4 곡선의 길이</a><a href="ch05.html">5 마찰 비대칭</a><a href="ch06.html">6 가장 빠른 굽힘</a><a href="ch07.html" class=on>7 곡률</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">뱀 수학 연구실 · 7장</div>
+<h1>먹이 쪽으로 어떻게 돌까 — 곡률</h1>
+<figure class="hero"><img src="img/preview_turn.webp" alt="먹이 쪽으로 몸을 둥글게 굽히며 방향을 트는 뱀과 바닥에 남은 굽은 자국." width="1200" height="675"><figcaption>먹이 쪽으로 몸을 둥글게 굽히며 방향을 트는 뱀과 바닥에 남은 굽은 자국.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 마디 각도에 b·s를 더하면 몸 전체가 원호로 굽습니다. b를 곡률이라 하고, 그 원의 반지름은 1 ÷ b입니다.</li><li><b>왜 중요한가:</b> 먹이와 가는 방향의 차이만큼 b를 주면(b = k × 차이) 뱀은 먹이 쪽으로 저절로 돕니다. 너무 크게 틀지 않도록 한도를 둡니다.</li><li><b>현장에서는:</b> 자동차 핸들과 도로 설계(곡선 반경), 자전거 타기, 로봇 청소기와 드론의 경로 따라가기가 같은 &#x27;곡률 = 1 ÷ 반지름&#x27;을 씁니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 사인파</span><i>→</i><span class="">2 진행파</span><i>→</i><span class="">3 각도 더하기</span><i>→</i><span class="">4 곡선의 길이</span><i>→</i><span class="">5 마찰 비대칭</span><i>→</i><span class="">6 가장 빠른 굽힘</span><i>→</i><span class="on">7 곡률</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>하루 씨, 자전거를 탈 때 핸들을 많이 꺾으면 어떤 원을 그리나요?</div></div><div class="say "><img src="img/cast/haru.png" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>작은 원이요! 조금 꺾으면 크게 돌고요.</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>그 &#x27;얼마나 꺾었나&#x27;를 수로 적은 것이 곡률입니다. 뱀은 핸들 대신 몸 전체를 살짝 한쪽으로 굽힙니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 지금까지 뱀은 곧게만 갔습니다. 먹이가 옆이나 뒤에 있으면 방향을 바꿔야 합니다.</p>
+      <p><b>앞 방법의 한계</b> — 몸을 통째로 돌려 세우면(제자리 회전) 진짜 뱀처럼 보이지 않고, 5장의 마찰 계산과도 맞지 않습니다.</p>
+      <p><b>해법</b> — S자 각도에 b·(s − ½)를 더합니다. 몸이 한쪽으로 살짝 말려 원호를 따라가고, 마찰 계산이 알아서 몸을 돌립니다. b = k × (먹이 방향 − 가는 방향), 한도 ±2.</p>
+      <div class="easy"><b>쉽게 말하면</b> 줄넘기 줄을 바닥에 놓고 한쪽으로 살짝 말면 원의 일부가 됩니다. 많이 말수록 작은 원입니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/haru.png" alt="하루"><div><b>하루</b> 곡률 b가 1이면 반지름이 1이고, 2면 0.5예요? 왜 거꾸로 돼요?</div></div>
+      <p class="school">학교 수학으로 보면: 호의 길이 = 반지름 × 중심각(라디안), 반비례</p>
+      <div class="formula">θᵢ = A · sin(…) + b · (sᵢ − ½)<br>곡률 b = 1 ÷ 반지름 R   (몸 길이 1이 감는 각도 = b 라디안)<br>먹이 쪽으로: b = k × (먹이 방향 − 가는 방향),  |b| ≤ 2</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>b (곡률)</b></td><td>몸 길이 1을 가는 동안 방향이 몇 라디안 바뀌는지</td></tr><tr><td><b>R = 1 ÷ b</b></td><td>같은 길이로 많이 돌수록(b 클수록) 원이 작음 — 반비례</td></tr><tr><td><b>호의 길이 = R × 각도</b></td><td>몸 길이 1 = R × b 이므로 R = 1 ÷ b</td></tr><tr><td><b>k</b></td><td>방향 차이를 곡률로 바꾸는 비율. 크면 홱, 작으면 천천히 돎</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>b = 0.5 → R = <b>2</b>, 몸이 감는 각도 28.6도, 한 바퀴 둘레 2πR = 12.566</li><li>b = 1 → R = <b>1</b>, 57.3도, 둘레 <b>6.283</b> (몸 길이의 6.3배를 가면 한 바퀴)</li><li>b = 2 → R = <b>0.5</b>, 114.6도, 둘레 3.142</li><li>k = 1.5, 먹이가 45도 옆 → b = 1.5 × 0.785 = <b>1.178</b>, 120도 옆 → 3.142 → 한도 <b>2</b></li><li>엔진에서 b = 1로 6초 가면 231도 돌고 3.08 이동 → 실제 길의 곡률 <b>1.31</b> (S자 흔들림이 더해져 조금 더 돎)</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="하루"><div><b>하루</b> 같은 길이로 더 많이 돌면 원이 작아지니 거꾸로(반비례)가 되는 거네요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 290" role="img" aria-label="길이가 같은 몸 세 개가 곡률 0.5, 1, 2로 굽어 각각 반지름 2, 1, 0.5인 원의 일부가 되는 그림. 오른쪽은 먹이 방향과 가는 방향의 차이 각도로 곡률을 정하는 그림">
+<rect width="860" height="290" fill="#fff"/>
+<g fill="none" stroke-dasharray="4 5" stroke="#c9d3dd"><circle cx="100" cy="250" r="200"/><circle cx="100" cy="150" r="100"/><circle cx="100" cy="100" r="50"/></g>
+<path d="M100 50.0 A 200.0 200.0 0 0 1 195.9 74.5" fill="none" stroke="#7bd389" stroke-width="10" stroke-linecap="round"/><path d="M100 50.0 A 100.0 100.0 0 0 1 184.1 96.0" fill="none" stroke="#2f7fb8" stroke-width="10" stroke-linecap="round"/><path d="M100 50.0 A 50.0 50.0 0 0 1 145.5 120.8" fill="none" stroke="#e2577f" stroke-width="10" stroke-linecap="round"/>
+<text x="300" y="80" font-size="15" fill="#2f8f63">b = 0.5 → R = 2</text><text x="200" y="150" font-size="15" fill="#2f7fb8">b = 1 → R = 1</text><text x="160" y="40" font-size="15" fill="#e2577f">b = 2 → R = 0.5</text>
+<text x="30" y="280" font-size="14" fill="#5b6878">세 몸의 길이는 모두 같음 (몸 길이 1 = 100)</text>
+<g transform="translate(540 40)"><defs><marker id="a7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="context-stroke"/></marker></defs>
+<circle cx="40" cy="190" r="12" fill="#2f8f63"/><line x1="40" y1="190" x2="250" y2="190" stroke="#2f7fb8" stroke-width="3" marker-end="url(#a7)"/><text x="150" y="214" font-size="14" fill="#2f7fb8">가는 방향</text>
+<line x1="40" y1="190" x2="190" y2="40" stroke="#e0952f" stroke-width="3" marker-end="url(#a7)"/><circle cx="200" cy="30" r="10" fill="#e2577f"/><text x="212" y="34" font-size="14" fill="#e2577f">먹이</text>
+<path d="M120 190 A80 80 0 0 0 97 133" fill="none" stroke="#5b6878" stroke-width="2"/><text x="112" y="160" font-size="14" fill="#5b6878">45°</text>
+<text x="0" y="244" font-size="15" fill="#1b2430">b = 1.5 × 0.785 = 1.178</text></g>
+</svg><figcaption>몸 길이가 같아도 곡률이 클수록 작은 원을 그립니다. 먹이가 옆에 있을수록 더 크게 굽힙니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>트는 정도 k와 곡률 한도를 바꿔 보세요. 먹이를 지나쳐 빙빙 도는 건 언제인가요?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>k를 최대로 하면 먹이 쪽으로 가장 빨리 돌아서 가장 빨리 먹겠죠!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>k를 4로, 한도도 4로 해 봐. 먹이 근처에서 뭐 해?</div></div><div class="say "><img src="img/cast/haru.png" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>너무 홱 틀어서 먹이를 지나치고 다시 돌아오느라 빙빙 돌아요. 적당한 k와 한도가 있어야 곧장 가요.</div></div></div>
+  <div id="anim" data-hint="캔버스를 누르면 먹이가 그 자리로 옮겨집니다. 주황 화살표가 먹이 방향, 초록이 가는 방향, 점선 원이 지금 곡률의 원입니다." data-alt="먹이 쪽으로 어떻게 돌까 — 곡률 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?steer=2.5&maxBend=3">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch7.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch7.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="7장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>도로의 &#x27;급커브&#x27; 표지판은 곡선 반경이 작은 곳에 섭니다. 자전거를 천천히 타면 핸들을 많이 꺾어 작게 돌 수 있지만, 빠르면 크게 돕니다.</p></div><div><h3>현장에서는</h3><p>도로와 철도 설계는 곡선 반경(= 1 ÷ 곡률)을 법으로 정합니다. 자율주행차는 앞 경로의 곡률로 핸들 각도를 정하고, 뱀 로봇은 몸 각도에 곡률을 더해 방향을 바꿉니다(Hirose의 방법).</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>여기서는 머리 방향만 보고 몸 전체에 같은 곡률을 더했습니다. 진짜 뱀은 머리부터 굽히고 그 굽힘이 꼬리로 전해지게 하며, 혀로 냄새를 맡아 먹이 방향을 정합니다(이 놀이터의 혀는 장식입니다). 또 S자 흔들림과 곡률이 섞여 실제 길은 1 ÷ b보다 조금 더 작게 돕니다.</p><p class="kicker" style="margin:6px 0 0">뱀 로봇의 방향 바꾸기: Hirose, S. (1993) Biologically Inspired Robots, Oxford University Press · 곡률과 경로 따라가기: Coulter, R. C. (1992) Implementation of the Pure Pursuit Path Tracking Algorithm, CMU-RI-TR-92-01</p></div>
+  <div class="box" style="margin-top:14px"><h3>참고 학습 — 연구실의 다른 글에서 이어 보기</h3><ul><li><a href="https://adminmrobo.github.io/covariant_chase_lab/">주판봇의 초파리 추적 대작전 ① 공변미분</a> — 곡률 — 화살표가 돌아간 정도 <span class="kicker">(<a href="https://ahnboat.xyz/#/lab-server/rack05/mathematics/calculus">ahnboat.xyz 서가</a>)</span></li><li><a href="https://adminmrobo.github.io/hello_space_lab/03_polar.html">좌표 첫걸음 3장 · 극좌표</a> — 원 둘레와 라디안 <span class="kicker">(<a href="https://ahnboat.xyz/#/lab-server/rack05/mathematics/coordinate-space">ahnboat.xyz 서가</a>)</span></li></ul><p class="kicker" style="margin:6px 0 0">더 많은 글: <a href="https://ahnboat.xyz/articlestudy/">ahnboat.xyz · Article &amp; Study</a> · <a href="https://adminmrobo.github.io/">adminmrobo.github.io</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch07_turn.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>A * np.sin(2 * np.pi * (s - t)) + b * (s - 0.5)</code></td><td>S자 각도에 곡률 b만큼 고르게 굽힘을 더함</td></tr><tr><td><code>np.clip(k * np.radians(err), -2, 2)</code></td><td>방향 차이 × k, 한도 ±2</td></tr><tr><td><code>abs(psi) / dist</code></td><td>실제로 돈 각도 ÷ 간 거리 = 실제 길의 곡률</td></tr></table>
+    <pre class="code"><code># 7장 방향 틀기 — 각도에 b·s를 더하면 몸이 원호로 굽는다. 곡률 b = 1 ÷ 반지름 R.
+# 실행: python ch07_turn.py  →  ch07_turn.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+for b in (0.5, 1.0, 2.0):
+    R = 1 / b
+    print(f&quot;곡률 b = {b}: 반지름 R = 1 ÷ {b} = {R:.2f}, 몸 길이 1이 감는 각도 = {np.degrees(b):.1f}도, 한 바퀴 둘레 2πR = {2*np.pi*R:.3f}&quot;)
+# 먹이 쪽으로 틀기: b = k × (방향 차이), 한도 ±2
+k = 1.5
+for err in (10, 45, 120):
+    b = np.clip(k * np.radians(err), -2, 2); print(f&quot;먹이가 {err}도 옆: b = {k} × {np.radians(err):.3f} = {k*np.radians(err):.3f} → 한도 적용 {b:.3f}&quot;)
+
+def shape(t, b, A=0.8, N=40):
+    s = (np.arange(N) + 0.5) / N; th = A * np.sin(2 * np.pi * (s - t)) + b * (s - 0.5)
+    p = -np.c_[np.cumsum(np.cos(th)), np.cumsum(np.sin(th))] / N
+    return p - p.mean(0), np.c_[np.cos(th), np.sin(th)]
+def path(b, r=10, T=6.0, dt=1 / 60):
+    X = np.zeros(2); psi = 0.0; out = []
+    for k in range(int(T / dt)):
+        P, Tg = shape(k * dt, b); P2, _ = shape(k * dt + dt, b); U = (P2 - P) / dt
+        M3 = np.zeros((3, 3)); bb = np.zeros(3)
+        for p, tg, u in zip(P, Tg, U):
+            nn = np.array([-tg[1], tg[0]]); M = (np.outer(tg, tg) + r * np.outer(nn, nn)) / 40
+            B = np.array([[1, 0, -p[1]], [0, 1, p[0]]]); M3 += B.T @ M @ B; bb -= B.T @ M @ u
+        q = np.linalg.solve(M3, bb); R = np.array([[np.cos(psi), -np.sin(psi)], [np.sin(psi), np.cos(psi)]])
+        X = X + R @ q[:2] * dt; psi += q[2] * dt; out.append(X.copy())
+    return np.array(out), psi
+res = {}
+for b in (0.0, 1.0, 2.0):
+    p, psi = path(b); dist = np.sum(np.linalg.norm(np.diff(p, axis=0), axis=1)); res[b] = p
+    print(f&quot;엔진 b = {b}: 6초 동안 {abs(np.degrees(psi)):.0f}도 돌고 {dist:.2f} 이동 → 실제 길의 곡률 {abs(psi)/dist:.2f}&quot;)
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 3.8), dpi=110)
+for b, col in ((0.5, &quot;#7bd389&quot;), (1.0, &quot;#2f7fb8&quot;), (2.0, &quot;#e2577f&quot;)):
+    s = np.linspace(0, 1, 100); a1.plot(np.sin(b * s) / b, (1 - np.cos(b * s)) / b, color=col, lw=3, label=f&quot;b = {b}, R = {1/b:.1f}&quot;)
+a1.set_aspect(&quot;equal&quot;); a1.legend(fontsize=8); a1.set_title(&quot;Body of length 1 bent with curvature b&quot;)
+for b, col in ((0.0, &quot;#5b6878&quot;), (1.0, &quot;#2f7fb8&quot;), (2.0, &quot;#e2577f&quot;)):
+    a2.plot(res[b][:, 0], res[b][:, 1], color=col, label=f&quot;b = {b}&quot;)
+a2.set_aspect(&quot;equal&quot;); a2.legend(fontsize=8); a2.set_title(&quot;Engine paths in 6 s&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch07_turn.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">곡률 b = 0.5: 반지름 R = 1 ÷ 0.5 = 2.00, 몸 길이 1이 감는 각도 = 28.6도, 한 바퀴 둘레 2πR = 12.566
+곡률 b = 1.0: 반지름 R = 1 ÷ 1.0 = 1.00, 몸 길이 1이 감는 각도 = 57.3도, 한 바퀴 둘레 2πR = 6.283
+곡률 b = 2.0: 반지름 R = 1 ÷ 2.0 = 0.50, 몸 길이 1이 감는 각도 = 114.6도, 한 바퀴 둘레 2πR = 3.142
+먹이가 10도 옆: b = 1.5 × 0.175 = 0.262 → 한도 적용 0.262
+먹이가 45도 옆: b = 1.5 × 0.785 = 1.178 → 한도 적용 1.178
+먹이가 120도 옆: b = 1.5 × 2.094 = 3.142 → 한도 적용 2.000
+엔진 b = 0.0: 6초 동안 0도 돌고 3.17 이동 → 실제 길의 곡률 0.00
+엔진 b = 1.0: 6초 동안 231도 돌고 3.08 이동 → 실제 길의 곡률 1.31
+엔진 b = 2.0: 6초 동안 488도 돌고 2.74 이동 → 실제 길의 곡률 3.10</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_08_snake/blob/main/python/notebooks/ch07_turn.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch07_turn.webp" alt="먹이 쪽으로 어떻게 돌까 — 곡률 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch07_turn.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 &#x27;곡률로 방향 틀기&#x27; 코드를 써 줘.
+- 곡률 b = 0.5, 1, 2마다 반지름 R = 1 ÷ b, 몸 길이 1이 감는 각도(도), 한 바퀴 둘레 2πR을 소수 셋째 자리까지 출력한다.
+- k = 1.5일 때 먹이가 10, 45, 120도 옆에 있으면 b = k × (라디안 차이)를 계산하고 ±2로 자른 값을 출력한다.
+- 시뮬레이션: 5장과 같은 마찰 계산(r = 10, 마디 40개)에서 마디 방향 θ = 0.8 × sin(2π(s − t)) + b × (s − 0.5).
+  b = 0, 1, 2마다 6초 동안 돈 각도(도), 이동 거리, &#x27;돈 각도 ÷ 거리&#x27;를 출력한다.
+- 그림 두 칸: 곡률 b로 굽은 길이 1인 원호 세 개, 시뮬레이션 경로 세 개. 가로세로 비율 같게. 그래프 글자는 영어로.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>반지름을 b로(1 ÷ b가 아니라) 쓰지 않았는지 — b = 2에서 R = 0.5가 아니라 2가 나오면 반비례를 놓친 것입니다.</li><li>곡률을 각도에 더할 때 b × s만 쓰고 (s − 0.5)로 가운데를 맞추지 않으면 몸 전체가 한쪽으로 돌아가 시작합니다. 결과는 비슷하지만 처음 방향이 틀어집니다.</li><li>한도(±2)를 빼먹지 않았는지 — 먹이가 뒤에 있을 때 b가 3.142처럼 커져 몸이 고리 모양으로 말립니다.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch07 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. R = 1 ÷ b = 1 ÷ 4 = 0.25. 많이 굽힐수록 작은 원입니다." data-wrong="곡률과 반지름은 반비례예요. R = 1 ÷ b를 계산해 보세요."><b>질문 1. 곡률 b = 4로 굽힌 몸이 따라가는 원의 반지름은?</b><div class="opts"><button class="opt" data-ok="0">4</button><button class="opt" data-ok="1">0.25</button><button class="opt" data-ok="0">2</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. R = 1이라 둘레 2πR = 6.283." data-wrong="반지름 R = 1 ÷ b = 1인 원의 둘레를 구해 보세요."><b>질문 2. 곡률 b = 1로 굽힌 몸이 원을 한 바퀴 돌려면 몸 길이의 몇 배를 가야 하나요?</b><div class="opts"><button class="opt" data-ok="0">1배</button><button class="opt" data-ok="1">약 6.28배</button><button class="opt" data-ok="0">3.14배</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 홱 틀어 지나치고 다시 홱 돌아오기를 반복합니다. 그래서 한도와 알맞은 k가 필요해요." data-wrong="놀이터에서 k와 한도를 4로 올려 먹이 근처를 지켜보세요."><b>질문 3. 트는 정도 k가 너무 크면 생기는 일은?</b><div class="opts"><button class="opt" data-ok="1">먹이를 지나쳐 빙빙 돈다</button><button class="opt" data-ok="0">방향을 못 바꾼다</button><button class="opt" data-ok="0">빠르기가 두 배가 된다</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch07.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>이제 뱀은 S자로 흔들고, 마찰로 앞으로 가고, 원호로 굽혀 먹이를 찾아갑니다. 실전 연습장에서 일곱 가지를 섞어 문제를 풀어 봅시다.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch06.html"><small>← 앞 장</small>6장 가장 빠른 굽힘</a><a class="next" href="practice/"><small>마지막 장 →</small>실전 연습장</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>곡률</dt><dd>곡선이 얼마나 빨리 휘는지. 원이면 1 ÷ 반지름</dd><dt>호의 길이</dt><dd>반지름 × 중심각(라디안)</dd><dt>비례 제어</dt><dd>목표와의 차이에 비례하게 조종하는 방법 (b = k × 차이)</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/snake-core.js">snake-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch07.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

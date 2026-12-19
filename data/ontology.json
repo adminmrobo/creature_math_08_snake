@@ -1,0 +1,466 @@
+{
+ "series": "뱀 수학 연구실 (creature_math_08_snake)",
+ "author": "안상선",
+ "url": "https://adminmrobo.github.io/creature_math_08_snake/",
+ "language": "ko",
+ "nodes": [
+  {
+   "id": "ch01",
+   "type": "Chapter",
+   "label": "1장 S자 몸은 어떤 곡선일까 — 사인파",
+   "url": "https://adminmrobo.github.io/creature_math_08_snake/ch01.html"
+  },
+  {
+   "id": "사인 함수",
+   "type": "Concept",
+   "label": "사인 함수",
+   "definition": "한 바퀴(2π) 도는 동안 0, 1, 0, −1, 0을 매끄럽게 오가는 함수"
+  },
+  {
+   "id": "진폭",
+   "type": "Concept",
+   "label": "진폭",
+   "definition": "사인 곡선이 가운데에서 가장 멀리 벗어나는 크기 A"
+  },
+  {
+   "id": "파장",
+   "type": "Concept",
+   "label": "파장",
+   "definition": "같은 모양이 다시 시작될 때까지의 거리 λ"
+  },
+  {
+   "id": "ch02",
+   "type": "Chapter",
+   "label": "2장 물결은 왜 꼬리로 흘러갈까 — 진행파",
+   "url": "https://adminmrobo.github.io/creature_math_08_snake/ch02.html"
+  },
+  {
+   "id": "진행파",
+   "type": "Concept",
+   "label": "진행파",
+   "definition": "모양이 일정한 빠르기로 옮겨 가는 물결. 매질(마디)은 제자리에서 흔들림"
+  },
+  {
+   "id": "진동수",
+   "type": "Concept",
+   "label": "진동수",
+   "definition": "1초에 몇 번 오가는지 f. 주기 T = 1 ÷ f"
+  },
+  {
+   "id": "위상차",
+   "type": "Concept",
+   "label": "위상차",
+   "definition": "이웃한 자리가 같은 동작을 얼마나 늦게 하는지를 각도로 잰 것"
+  },
+  {
+   "id": "ch03",
+   "type": "Chapter",
+   "label": "3장 길이가 변하지 않는 몸 — 각도 더하기",
+   "url": "https://adminmrobo.github.io/creature_math_08_snake/ch03.html"
+  },
+  {
+   "id": "서펜노이드 곡선",
+   "type": "Concept",
+   "label": "서펜노이드 곡선",
+   "definition": "마디 방향이 사인으로 변하는 뱀 몸 모양. 몸 길이가 늘 일정"
+  },
+  {
+   "id": "정기구학",
+   "type": "Concept",
+   "label": "정기구학",
+   "definition": "관절 각도들로 끝점의 자리를 계산하는 방법"
+  },
+  {
+   "id": "삼각비",
+   "type": "Concept",
+   "label": "삼각비",
+   "definition": "빗변 1인 직각삼각형에서 밑변 cos θ, 높이 sin θ"
+  },
+  {
+   "id": "ch04",
+   "type": "Chapter",
+   "label": "4장 구불구불한 몸은 얼마나 길까 — 곡선의 길이",
+   "url": "https://adminmrobo.github.io/creature_math_08_snake/ch04.html"
+  },
+  {
+   "id": "곡선의 길이",
+   "type": "Concept",
+   "label": "곡선의 길이",
+   "definition": "곡선을 잘게 나눈 곧은 조각 길이의 합이 모이는 값"
+  },
+  {
+   "id": "피타고라스 정리",
+   "type": "Concept",
+   "label": "피타고라스 정리",
+   "definition": "직각삼각형에서 빗변² = 밑변² + 높이²"
+  },
+  {
+   "id": "극한",
+   "type": "Concept",
+   "label": "극한",
+   "definition": "조각을 끝없이 잘게 할 때 합이 다가가는 값"
+  },
+  {
+   "id": "ch05",
+   "type": "Chapter",
+   "label": "5장 흔들기만 하는데 왜 앞으로 갈까 — 마찰의 비대칭",
+   "url": "https://adminmrobo.github.io/creature_math_08_snake/ch05.html"
+  },
+  {
+   "id": "이방성 마찰",
+   "type": "Concept",
+   "label": "이방성 마찰",
+   "definition": "방향에 따라 크기가 다른 마찰. 뱀 비늘은 옆 마찰이 앞 마찰보다 큼"
+  },
+  {
+   "id": "벡터 분해",
+   "type": "Concept",
+   "label": "벡터 분해",
+   "definition": "화살표 하나를 서로 수직인 두 방향의 몫으로 나누기 (내적)"
+  },
+  {
+   "id": "힘의 평형",
+   "type": "Concept",
+   "label": "힘의 평형",
+   "definition": "힘의 합과 돌림힘의 합이 0 — 빠르기가 일정할 때의 조건"
+  },
+  {
+   "id": "ch06",
+   "type": "Chapter",
+   "label": "6장 얼마나 굽혀야 가장 빠를까 — 최댓값 찾기",
+   "url": "https://adminmrobo.github.io/creature_math_08_snake/ch06.html"
+  },
+  {
+   "id": "최댓값",
+   "type": "Concept",
+   "label": "최댓값",
+   "definition": "함수가 가장 큰 값. 그 자리에서 기울기가 0"
+  },
+  {
+   "id": "트레이드오프",
+   "type": "Concept",
+   "label": "트레이드오프",
+   "definition": "하나를 늘리면 다른 하나가 줄어드는 관계. 중간에 가장 좋은 점이 생김"
+  },
+  {
+   "id": "저항력 모형",
+   "type": "Concept",
+   "label": "저항력 모형",
+   "definition": "가늘고 긴 몸의 조각마다 앞·옆 저항을 따로 계산해 더하는 방법"
+  },
+  {
+   "id": "ch07",
+   "type": "Chapter",
+   "label": "7장 먹이 쪽으로 어떻게 돌까 — 곡률",
+   "url": "https://adminmrobo.github.io/creature_math_08_snake/ch07.html"
+  },
+  {
+   "id": "곡률",
+   "type": "Concept",
+   "label": "곡률",
+   "definition": "곡선이 얼마나 빨리 휘는지. 원이면 1 ÷ 반지름"
+  },
+  {
+   "id": "호의 길이",
+   "type": "Concept",
+   "label": "호의 길이",
+   "definition": "반지름 × 중심각(라디안)"
+  },
+  {
+   "id": "비례 제어",
+   "type": "Concept",
+   "label": "비례 제어",
+   "definition": "목표와의 차이에 비례하게 조종하는 방법 (b = k × 차이)"
+  }
+ ],
+ "edges": [
+  {
+   "from": "ch01",
+   "to": "사인 함수",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch01",
+   "to": "진폭",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch01",
+   "to": "파장",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch02",
+   "to": "진행파",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch02",
+   "to": "진동수",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch02",
+   "to": "위상차",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch01",
+   "to": "ch02",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "ch03",
+   "to": "서펜노이드 곡선",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch03",
+   "to": "정기구학",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch03",
+   "to": "삼각비",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch02",
+   "to": "ch03",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "ch04",
+   "to": "곡선의 길이",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch04",
+   "to": "피타고라스 정리",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch04",
+   "to": "극한",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch03",
+   "to": "ch04",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "ch05",
+   "to": "이방성 마찰",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch05",
+   "to": "벡터 분해",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch05",
+   "to": "힘의 평형",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch04",
+   "to": "ch05",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "ch06",
+   "to": "최댓값",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch06",
+   "to": "트레이드오프",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch06",
+   "to": "저항력 모형",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch05",
+   "to": "ch06",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "ch07",
+   "to": "곡률",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch07",
+   "to": "호의 길이",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch07",
+   "to": "비례 제어",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch06",
+   "to": "ch07",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "사인 함수",
+   "to": "진행파",
+   "rel": "movesAs"
+  },
+  {
+   "from": "진행파",
+   "to": "서펜노이드 곡선",
+   "rel": "drives"
+  },
+  {
+   "from": "삼각비",
+   "to": "서펜노이드 곡선",
+   "rel": "builds"
+  },
+  {
+   "from": "피타고라스 정리",
+   "to": "곡선의 길이",
+   "rel": "measures"
+  },
+  {
+   "from": "이방성 마찰",
+   "to": "힘의 평형",
+   "rel": "solvedBy"
+  },
+  {
+   "from": "이방성 마찰",
+   "to": "최댓값",
+   "rel": "tradesOffIn"
+  },
+  {
+   "from": "곡률",
+   "to": "호의 길이",
+   "rel": "definedBy"
+  },
+  {
+   "from": "비례 제어",
+   "to": "곡률",
+   "rel": "sets"
+  }
+ ],
+ "related": [
+  {
+   "title": "로피탈 교실 03 · 기울기와 미분 다시 잡기",
+   "url": "https://adminmrobo.github.io/adminmrobo-lhopital_lab/03_slope_derivative.html",
+   "note": "사인 곡선의 '가장 가파른 기울기'가 미분계수라는 것",
+   "shelf": "https://ahnboat.xyz/#/lab-server/rack05/mathematics/lhopitals-rule"
+  },
+  {
+   "title": "좌표 첫걸음 3장 · 극좌표",
+   "url": "https://adminmrobo.github.io/hello_space_lab/03_polar.html",
+   "note": "각도와 사인·코사인으로 점 찍기",
+   "shelf": "https://ahnboat.xyz/#/lab-server/rack05/mathematics/coordinate-space"
+  },
+  {
+   "title": "주판봇의 그리스 문자 특강 3부 · ι κ λ μ",
+   "url": "https://adminmrobo.github.io/greek_letters_lab/parts/part03.html",
+   "note": "파장 λ = 빠르기 ÷ 진동수",
+   "shelf": "https://ahnboat.xyz/#/lab-server/rack05/mathematics/math-basics"
+  },
+  {
+   "title": "트랜스포머 (자연어 분석)",
+   "url": "https://adminmrobo.github.io/ai-nlp-data-analysis/08-3_transformer.html",
+   "note": "자리마다 박자가 다른 사인·코사인(포지셔널 인코딩)",
+   "shelf": "https://ahnboat.xyz/#/lab-server/rack04/llm-basics/nlp"
+  },
+  {
+   "title": "좌표 첫걸음 3장 · 극좌표",
+   "url": "https://adminmrobo.github.io/hello_space_lab/03_polar.html",
+   "note": "길이와 각도 → (cos θ, sin θ)",
+   "shelf": "https://ahnboat.xyz/#/lab-server/rack05/mathematics/coordinate-space"
+  },
+  {
+   "title": "수리 도감 03장 · 벡터 연산",
+   "url": "https://adminmrobo.github.io/math_basic_for_ai_dictionary/03_vector_ops.html",
+   "note": "화살표 더하기",
+   "shelf": "https://ahnboat.xyz/#/lab-server/rack05/mathematics/math-for-ai"
+  },
+  {
+   "title": "좌표 첫걸음 3장 · 극좌표",
+   "url": "https://adminmrobo.github.io/hello_space_lab/03_polar.html",
+   "note": "호의 길이 = 반지름 × 각도",
+   "shelf": "https://ahnboat.xyz/#/lab-server/rack05/mathematics/coordinate-space"
+  },
+  {
+   "title": "구조 먼저 그리기 연구실 01 · 움직이면 주름도 움직인다",
+   "url": "https://adminmrobo.github.io/structure_first_drawing_lab_01/04_motion.html",
+   "note": "굽힘의 안팎 길이 차이 = 두께 × 굽힌 각",
+   "shelf": "https://ahnboat.xyz/#/lab-server/rack03/character-design/hall1-f-clothes"
+  },
+  {
+   "title": "벡터 분석 랩 — 네 개의 자로 읽는 화살표",
+   "url": "https://adminmrobo.github.io/vector_analysis_lab/",
+   "note": "화살표를 두 방향으로 나누기",
+   "shelf": "https://ahnboat.xyz/#/lab-server/rack05/linear-algebra/vector-calculus"
+  },
+  {
+   "title": "자와 각도기의 방 ①편",
+   "url": "https://adminmrobo.github.io/euclidean_space_lab/01_ruler_rooms.html",
+   "note": "겹침 점수(내적)와 각도",
+   "shelf": "https://ahnboat.xyz/#/lab-server/rack05/mathematics/coordinate-space"
+  },
+  {
+   "title": "제로부터 시작하는 경사하강법",
+   "url": "https://adminmrobo.github.io/gradient_descent_zero_lab/dialogue.html",
+   "note": "기울기가 0인 곳이 꼭대기·바닥",
+   "shelf": "https://ahnboat.xyz/#/lab-server/rack01/ml-models/ml-models"
+  },
+  {
+   "title": "좌표축 위의 그릇 · 3D 지도로 본 모델 최적화",
+   "url": "https://adminmrobo.github.io/optimization_3d_map/",
+   "note": "가장 좋은 값을 찾는 지도 읽기",
+   "shelf": "https://ahnboat.xyz/#/lab-server/rack05/optimization-methods/applied-math"
+  },
+  {
+   "title": "주판봇의 초파리 추적 대작전 ① 공변미분",
+   "url": "https://adminmrobo.github.io/covariant_chase_lab/",
+   "note": "곡률 — 화살표가 돌아간 정도",
+   "shelf": "https://ahnboat.xyz/#/lab-server/rack05/mathematics/calculus"
+  },
+  {
+   "title": "좌표 첫걸음 3장 · 극좌표",
+   "url": "https://adminmrobo.github.io/hello_space_lab/03_polar.html",
+   "note": "원 둘레와 라디안",
+   "shelf": "https://ahnboat.xyz/#/lab-server/rack05/mathematics/coordinate-space"
+  },
+  {
+   "title": "Article & Study",
+   "url": "https://ahnboat.xyz/articlestudy/",
+   "note": "연구실 글 모음"
+  }
+ ],
+ "bibliography": [
+  {
+   "title": "The mechanism of locomotion in snakes",
+   "note": "Gray, J. (1946), Journal of Experimental Biology 23, 101–120 — S자 운동의 고전"
+  },
+  {
+   "title": "The mechanics of slithering locomotion",
+   "note": "Hu, D. L., Nirody, J., Scott, T., Shelley, M. J. (2009), PNAS 106(25), 10081–10085 — 비늘의 방향별 마찰"
+  },
+  {
+   "title": "Biologically Inspired Robots: Snake-like Locomotors and Manipulators",
+   "note": "Hirose, S. (1993), Oxford University Press — 서펜노이드 곡선, 뱀 로봇"
+  },
+  {
+   "title": "The propulsion of sea-urchin spermatozoa",
+   "note": "Gray, J. & Hancock, G. J. (1955), Journal of Experimental Biology 32 — 저항력 이론"
+  },
+  {
+   "title": "Three.js UnrealBloomPass",
+   "note": "빛 번짐 구현, MIT License"
+  }
+ ]
+}

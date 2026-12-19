@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.svg">
+<title>뱀 놀이터 · creature_math_08_snake</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<style>
+  :root { --ink:#1b2430; --sub:#5b6878; --line:#e3e8ee; --accent:#2f7fb8; --amber:#e0952f; --coral:#e2577f; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font-family:'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; }
+  header { padding:22px 28px 10px; }
+  header h1 { margin:0; font-size:22px; letter-spacing:-0.3px; }
+  header p { margin:6px 0 0; color:var(--sub); font-size:14px; }
+  .wrap { display:grid; grid-template-columns: minmax(0,1fr) 330px; gap:22px; padding:10px 28px 28px; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+  .stage { position:relative; height:min(78vh, 860px); min-height:460px; border-radius:16px; overflow:hidden; background:#02060b; box-shadow:0 6px 24px rgba(10,30,50,.18); }
+  .stage canvas { display:block; cursor:grab; }
+  .status { margin-top:10px; font-family:'JetBrains Mono','D2Coding',ui-monospace,monospace; font-size:13px; color:var(--sub); display:flex; flex-wrap:wrap; gap:18px; }
+  .status b { color:var(--ink); font-weight:600; }
+  .status .live { color:var(--accent); }
+  .panel { border:1px solid var(--line); border-radius:14px; padding:16px 16px 10px; align-self:start; }
+  .panel h2 { font-size:15px; margin:0 0 4px; }
+  .panel h2 + p { margin:0 0 12px; font-size:12.5px; color:var(--sub); line-height:1.5; }
+  .group { border-top:1px solid var(--line); padding:10px 0 4px; }
+  .group h3 { margin:0 0 6px; font-size:12.5px; color:var(--sub); font-weight:600; }
+  .row { margin:8px 0 10px; }
+  .row label { display:flex; justify-content:space-between; font-size:13px; }
+  .row label code { font-size:11.5px; color:var(--sub); margin-left:6px; }
+  .row label span.v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .row input[type=range] { width:100%; accent-color:var(--accent); }
+  .row small.hint { display:block; font-size:11.5px; color:var(--sub); line-height:1.45; margin-top:-2px; }
+  .row small.hint a { color:var(--accent); }
+  .btns { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 8px; }
+  button { border:1px solid var(--line); background:#f7f9fb; color:var(--ink); border-radius:8px; padding:6px 10px; font:inherit; font-size:12.5px; cursor:pointer; }
+  button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  canvas#graph { width:100%; height:86px; display:block; border:1px solid var(--line); border-radius:8px; background:#fbfcfd; }
+  .hint { font-size:12px; color:var(--sub); line-height:1.5; margin:6px 0 0; }
+  footer { padding:0 28px 26px; font-size:12px; color:var(--sub); }
+  footer a { color:var(--accent); }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./js/vendor/three/build/three.module.js",
+  "three/addons/": "./js/vendor/three/addons/"
+} }
+</script>
+<link rel="icon" href="img/favicon.svg">
+</head>
+<body>
+<header>
+  <h1>뱀 놀이터 <span style="font-weight:400;color:var(--sub);font-size:15px">· 숫자와 자모로 만든 뱀</span></h1>
+  <p>끌면 돌아가고, 휠이나 두 손가락으로 가까이 가면 비늘은 숫자, 등 무늬는 자음, 눈은 모음으로 되어 있는 것이 보입니다. 몸 색은 굽은 방향(분홍과 파랑이 서로 반대쪽, 초록은 곧은 곳)이라 S자 물결이 꼬리 쪽으로 흘러가는 것이 보입니다. 값을 바꾸며(넓은 화면은 오른쪽, 폰은 아래) 수학이 움직임을 어떻게 바꾸는지 확인해 보세요.</p>
+</header>
+
+<div class="wrap">
+  <div>
+    <div class="stage" id="stage"></div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <aside class="panel">
+    <h2>값 바꿔 보기</h2>
+    <p>괄호 안 영문은 엔진(<code>js/snake-core.js</code>) 속 이름입니다.</p>
+
+    <div class="group">
+      <h3>뱀 수 · 빠르기 그래프</h3>
+      <div class="btns" id="countBtns">
+        <button data-n="1" class="on">1마리</button><button data-n="3">3마리</button><button data-n="8">8마리 마당</button>
+      </div>
+      <canvas id="graph"></canvas>
+      <small class="hint">파랑 = 실제 빠르기, 주황 점선 = 물결 빠르기 c = λ × f · <a href="ch05.html">5장</a></small>
+    </div>
+
+    <div class="group">
+      <h3>몸 · 1장 사인파 / 3장 각도 더하기</h3>
+      <div class="row"><label>최대 굽힘 A (라디안)<code>amp</code><span class="v" id="v-amp"></span></label><input type="range" id="amp" min="0" max="1.6" step="0.01"><small class="hint">0이면 곧은 막대라 제자리. 0.9 ≈ 52도 · <a href="ch03.html">3장</a></small></div>
+      <div class="row"><label>표면 글자 밀도<code>detail</code><span class="v" id="v-detail"></span></label><input type="range" id="detail" min="0.1" max="2" step="0.05"><small class="hint">몸 둘레 한 바퀴에 찍는 글자 수</small></div>
+    </div>
+
+    <div class="group">
+      <h3>물결 · 2장 진행파 / 4장 곡선의 길이</h3>
+      <div class="row"><label>몸 위 물결 수 K<code>waves</code><span class="v" id="v-waves"></span></label><input type="range" id="waves" min="0.3" max="3" step="0.05"><small class="hint">파장 λ = 몸 길이 ÷ K. 크면 잔물결 · <a href="ch02.html">2장</a></small></div>
+      <div class="row"><label>1초에 흔드는 횟수 f<code>freq</code><span class="v" id="v-freq"></span></label><input type="range" id="freq" min="0" max="2" step="0.05"><small class="hint">0이면 굳음. 두 배로 하면 빠르기도 두 배</small></div>
+    </div>
+
+    <div class="group">
+      <h3>땅 · 5장 마찰 비대칭 / 6장 가장 빠른 굽힘</h3>
+      <div class="row"><label>마찰 비 r = 옆 ÷ 앞<code>ratio</code><span class="v" id="v-ratio"></span></label><input type="range" id="ratio" min="1" max="40" step="0.5"><small class="hint">1이면 얼음판처럼 제자리에서 꿈틀. 클수록 레일 위처럼 · <a href="ch05.html">5장</a></small></div>
+    </div>
+
+    <div class="group">
+      <h3>방향 · 7장 곡률</h3>
+      <div class="row"><label>먹이 쪽으로 트는 정도 k<code>steer</code><span class="v" id="v-steer"></span></label><input type="range" id="steer" min="0" max="4" step="0.05"><small class="hint">곡률 b = k × (먹이 방향 − 가는 방향) · <a href="ch07.html">7장</a></small></div>
+      <div class="row"><label>곡률 한도<code>maxBend</code><span class="v" id="v-maxBend"></span></label><input type="range" id="maxBend" min="0" max="4" step="0.05"><small class="hint">반지름 = 1 ÷ 곡률. 한도 2면 가장 작은 원 반지름이 몸 길이의 0.5배</small></div>
+    </div>
+
+    <div class="group">
+      <h3>빛</h3>
+      <div class="row"><label>번짐 세기<code>glow</code><span class="v" id="v-glow"></span></label><input type="range" id="glow" min="0" max="3" step="0.05"><small class="hint">너무 올리면 화면이 하얗게 번짐</small></div>
+      <div class="row"><label>가장자리 빛 지수<code>fresnel</code><span class="v" id="v-fresnel"></span></label><input type="range" id="fresnel" min="0.5" max="6" step="0.1"></div>
+    </div>
+
+    <div class="group">
+      <div class="btns">
+        <button id="pause">일시정지</button>
+        <button id="zoom">글자 가까이 보기</button>
+        <button id="food">먹이 더 놓기</button>
+        <button id="phase" class="on">굽은 방향 색 켬</button>
+        <button id="reset">처음 값으로</button>
+      </div>
+      <p class="hint">초파리처럼 값을 끝까지 밀어 보세요. 마찰 비를 1로 내리면 뱀이 열심히 흔들어도 제자리입니다. 5장에서 이유를 볼 수 있어요.</p>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  creature_math_08_snake · 글 · 안상선 ((주)M-Robo 대표) · 엔진 <a href="js/snake-core.js">snake-core.js</a> · 그리기 Three.js (MIT) · <a href="index.html">처음으로</a>
+</footer>
+
+<script type="module">
+import { Pit, DEFAULTS, waveSpeed } from './js/snake-core.js';
+import { createView } from './js/snake-render.js';
+
+const Q = new URLSearchParams(location.search);
+const capture = Q.has('capture');
+const keys = ['amp', 'detail', 'waves', 'freq', 'ratio', 'steer', 'maxBend', 'glow', 'fresnel'];
+const fmt = { amp: 2, detail: 2, waves: 2, freq: 2, ratio: 1, steer: 2, maxBend: 2, glow: 2, fresnel: 1 };
+const preset = {};                                   // 주소로 값 미리 정하기: playground.html?ratio=1&amp=1.2
+for (const k of keys) if (Q.has(k) && isFinite(+Q.get(k))) preset[k] = +Q.get(k);
+const pit = new Pit(preset, { count: +(Q.get('n') || 1), food: 3 });
+document.querySelectorAll("#countBtns button").forEach(x => x.classList.toggle("on", +x.dataset.n === pit.count));
+const view = createView(document.getElementById('stage'), pit, { capture, pixelRatio: capture ? 1 : undefined });
+addEventListener('resize', view.resize);
+const hist = [];
+
+function syncUI() {
+  for (const k of keys) { document.getElementById(k).value = pit.p[k]; document.getElementById('v-' + k).textContent = (+pit.p[k]).toFixed(fmt[k]); }
+}
+for (const k of keys) document.getElementById(k).addEventListener('input', e => {
+  pit.p[k] = +e.target.value; document.getElementById('v-' + k).textContent = (+pit.p[k]).toFixed(fmt[k]);
+});
+syncUI();
+function setCount(n) {
+  pit.count = n; pit.foodCount = Math.max(3, n); pit.rebuild(); hist.length = 0;
+  document.querySelectorAll('#countBtns button').forEach(x => x.classList.toggle('on', +x.dataset.n === n));
+  view.setFollow(true, n > 1); view.zoomTo(n > 3 ? 34 : n > 1 ? 22 : 12);
+}
+document.querySelectorAll('#countBtns button').forEach(b => b.addEventListener('click', () => setCount(+b.dataset.n)));
+if (pit.count > 1) { view.setFollow(true, true); view.zoomTo(pit.count > 3 ? 34 : 22); }
+let paused = false;
+document.getElementById('pause').onclick = e => { paused = !paused; e.target.textContent = paused ? '다시 움직이기' : '일시정지'; e.target.classList.toggle('on', paused); };
+document.getElementById('zoom').onclick = () => { view.setFollow(true, false); view.zoomTo(2.4); };
+document.getElementById('food').onclick = () => { pit.foodCount = Math.min(14, pit.foodCount + 2); };
+document.getElementById('phase').onclick = e => { pit.p.phaseColor = pit.p.phaseColor ? 0 : 1; e.target.classList.toggle('on', !!pit.p.phaseColor); e.target.textContent = pit.p.phaseColor ? '굽은 방향 색 켬' : '굽은 방향 색 끔'; };
+document.getElementById('reset').onclick = () => { Object.assign(pit.p, DEFAULTS); pit.foodCount = 3; setCount(1); syncUI(); const b = document.getElementById('phase'); b.classList.add('on'); b.textContent = '굽은 방향 색 켬'; };
+
+// 빠르기 그래프 (5장): 실제 빠르기와 물결 빠르기 (단위: 1초에 몸 길이의 몇 배)
+const gc = document.getElementById('graph'), g = gc.getContext('2d');
+const waveC = () => waveSpeed(1 / pit.p.waves, pit.p.freq);
+function drawGraph() {
+  const w = gc.clientWidth, h = gc.clientHeight, dpr = devicePixelRatio || 1;
+  if (gc.width !== w * dpr) { gc.width = w * dpr; gc.height = h * dpr; }
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+  const pad = 8, top = 8, bot = h - 16, T = 30, t1 = pit.time, t0 = Math.max(0, t1 - T), vmax = Math.max(0.6, waveC() * 1.15);
+  const Y = v => bot - Math.min(1, v / vmax) * (bot - top), X = t => pad + (t - t0) / T * (w - 2 * pad);
+  g.strokeStyle = '#e3e8ee'; g.beginPath(); g.moveTo(pad, bot); g.lineTo(w - pad, bot); g.stroke();
+  g.strokeStyle = '#e0952f'; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(pad, Y(waveC())); g.lineTo(w - pad, Y(waveC())); g.stroke(); g.setLineDash([]);
+  g.strokeStyle = '#2f7fb8'; g.lineWidth = 2; g.beginPath(); let first = true;
+  for (const [t, v] of hist) { if (t < t0) continue; first ? g.moveTo(X(t), Y(v)) : g.lineTo(X(t), Y(v)); first = false; }
+  g.stroke(); g.lineWidth = 1;
+  g.fillStyle = '#5b6878'; g.font = '11px sans-serif';
+  g.fillText('세로 = 1초에 몸 길이의 몇 배 (최근 30초)', pad, h - 3);
+}
+
+const statusEl = document.getElementById('status');
+let fps = 30, last = performance.now();
+function status() {
+  const m = pit.main, v = m ? m.speed / pit.p.L : 0;
+  statusEl.innerHTML =
+    `<span>글자 <b>${pit.n.toLocaleString()}</b></span>` +
+    `<span>뱀 <b>${pit.snakes.length}</b></span>` +
+    `<span>빠르기 <b>${v.toFixed(2)}</b> 몸/초</span>` +
+    `<span>물결 빠르기 <b>${waveC().toFixed(2)}</b></span>` +
+    `<span>곡률 b <b>${m ? m.b.toFixed(2) : '-'}</b></span>` +
+    `<span>먹은 먹이 <b>${pit.eaten}</b></span>` +
+    `<span class="live">● ${paused ? '멈춤' : '움직이는 중'} · ${Math.round(fps)} fps</span>`;
+}
+const DT = 1 / 30; let acc = 0;
+function tick() { pit.step(DT); if (!hist.length || pit.time - hist[hist.length - 1][0] > 0.2) { hist.push([pit.time, pit.main.speed / pit.p.L]); if (hist.length > 400) hist.shift(); } }
+function loop(now) {
+  const real = Math.min(0.1, (now - last) / 1000); last = now;
+  fps = fps * 0.95 + (1 / Math.max(real, 1e-3)) * 0.05;
+  if (!paused) { acc += real; let k = 0; while (acc >= DT && k++ < 3) { tick(); acc -= DT; } if (k >= 3) acc = 0; }
+  view.render(real); drawGraph(); status();
+  requestAnimationFrame(loop);
+}
+view.zoomTo(pit.count > 3 ? 34 : pit.count > 1 ? 22 : 12);
+if (capture) {
+  window.SNAKE = { pit, view, step(n = 1) { for (let i = 0; i < n; i++) tick(); }, render() { view.render(DT); drawGraph(); status(); } };
+  window.SNAKE.render();
+} else requestAnimationFrame(loop);
+</script>
+</body>
+</html>

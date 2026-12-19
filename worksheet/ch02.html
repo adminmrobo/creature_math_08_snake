@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>활동지 2장 · 뱀 수학 연구실</title><link rel="icon" href="../img/favicon.svg">
+<style>
+ body { font-family:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif; color:#1b2430; max-width:760px; margin:24px auto; padding:0 18px; line-height:1.7; }
+ h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:22px 0 8px; border-bottom:1px solid #d7dee6; padding-bottom:4px; }
+ .meta { color:#5b6878; font-size:13px; } .name { display:flex; gap:24px; margin:12px 0; font-size:14px; } .name span { flex:1; border-bottom:1px solid #9aa8b6; }
+ table { width:100%; border-collapse:collapse; font-size:14px; } td, th { border:1px solid #c9d3dd; padding:8px; vertical-align:top; height:34px; } th { background:#f3f6f9; text-align:left; }
+ .blank { border-bottom:1px dashed #9aa8b6; min-height:44px; color:#5b6878; font-size:13px; } .formula { font-family:ui-monospace,monospace; background:#fffaf2; border:1px dashed #e7cfa6; padding:8px 10px; border-radius:6px; }
+ .no-print { margin:10px 0; } .teacher { break-before:page; page-break-before:always; }
+ @media print { .no-print { display:none; } body { margin:0 auto; } }
+</style></head><body>
+<div class="no-print"><button onclick="print()">인쇄하기</button> · <a href="../ch02.html">2장 해설로</a></div>
+<div class="meta">뱀 수학 연구실 · 활동지</div>
+<h1>2장 물결은 왜 꼬리로 흘러갈까 — 진행파</h1>
+<div class="name"><span>이름: </span><span>날짜: </span></div>
+<p><b>오늘의 목표</b> — 사인 괄호 속에 시간 t를 빼 주면(x ÷ λ − f·t) S자가 꼬리 쪽으로 흘러갑니다. 흐르는 빠르기는 c = λ × f입니다.</p>
+<h2>1. 식을 말로 풀기</h2>
+<div class="formula">y = A · sin(2π · (x ÷ λ − f · t))<br>괄호 속이 같으려면 x ÷ λ − f·t = 일정 → x = 일정 + λ·f·t<br>물결 빠르기 c = λ × f</div>
+<p class="blank">이 식이 하는 일을 한 문장으로: </p>
+<h2>2. 실험 기록 (해설 페이지 ④ 또는 놀이터에서)</h2>
+<table><tr><th style="width:34%">바꾼 것</th><th>보인 것</th><th style="width:30%">왜 그럴까?</th></tr><tr><td>진동수 f를 0으로</td><td></td><td></td></tr><tr><td>f를 0.8에서 1.6으로</td><td></td><td></td></tr><tr><td>&#x27;방향 거꾸로(+f·t)&#x27; 켜기</td><td></td><td></td></tr></table>
+<h2>3. 확인 질문</h2><ol><li><p>파장 λ = 0.5, 진동수 f = 2일 때 물결 빠르기 c는?</p><ol type="a"><li>0.25</li><li>1</li><li>4</li></ol><p class="blank">내 답과 이유: </p></li><li><p>y = A·sin(2π(x ÷ λ − f·t))에서 −를 +로 바꾸면 물결은?</p><ol type="a"><li>꼬리 쪽으로</li><li>머리 쪽으로</li><li>멈춤</li></ol><p class="blank">내 답과 이유: </p></li><li><p>진동수 f = 0.8일 때 한 번 흔드는 데 걸리는 시간(주기)은?</p><ol type="a"><li>0.8초</li><li>1.25초</li><li>8초</li></ol><p class="blank">내 답과 이유: </p></li></ol>
+<h2>4. AI 결과 확인 (해설 페이지 ⑦의 프롬프트)</h2>
+<table><tr><th style="width:30%">쓴 AI와 날짜</th><th>기준값 일치 (check_ai.py)</th><th>빼먹은 것·틀린 것</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>
+<div class="teacher"><h2>교사용 답</h2><ol><li>1 — 맞아요. c = λ × f = 0.5 × 2 = 1. 1초에 몸 길이만큼 물결이 흘러갑니다.</li><li>머리 쪽으로 — 맞아요. 물결이 머리 쪽으로 가면 뱀은 뒤로 기어갑니다.</li><li>1.25초 — 맞아요. T = 1 ÷ f = 1 ÷ 0.8 = 1.25초.</li></ol><p class="meta">숫자는 저장소의 python/ch02_wave.py 실행 결과와 같습니다. 글 · 안상선 ((주)M-Robo 대표)</p></div>
+</body></html>
