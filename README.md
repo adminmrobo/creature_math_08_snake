@@ -63,7 +63,11 @@ python3 -m http.server 8000
 
 ## 그림
 
-표지와 장면 그림 4장("뱀 봇 개발 및 테스트 과정")은 치비 스타일 GPT 이미지 생성 요청으로 준비되어 있습니다(요청 목록 `img/jobs/gpt_jobs_r1.jsonl`). 그림 파일(`img/cover_snake.webp`, `img/scene_0N_*.webp`)을 넣고 `python3 build/build.py`를 다시 돌리면 첫 화면에 나타납니다. 연구실 공통 수위 기준을 따랐습니다.
+`img/`의 표지와 장면 그림 4장("뱀 봇 개발 및 테스트 과정")은 치비 스타일 GPT 이미지 생성으로 만들었습니다(요청 목록 `img/jobs/gpt_jobs_r1.jsonl`, 뱀 봇 설정 시트 `img/refs/ref_snakebot_sheet.webp`). 연구실 공통 수위 기준을 따랐습니다.
+
+![연구실 식구 표지](img/cover_snake.webp)
+
+![얼음판과 홈 매트 위의 뱀 봇](img/scene_03_haru_friction.webp)
 
 ## 참고
 
