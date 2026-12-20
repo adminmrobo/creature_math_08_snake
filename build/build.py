@@ -139,7 +139,7 @@ def page(c):
   <h2>⑤ 이 숫자가 뜻하는 것</h2>
   <div class="cols"><div><h3>일상으로 치면</h3><p>{E(c['daily'])}</p></div><div><h3>현장에서는</h3><p>{E(c['field'])}</p></div></div>
   <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>{E(c['limit'])}</p>{c.get('limit_ref', '')}</div>
-  <div class="box" style="margin-top:14px"><h3>참고 학습 — 연구실의 다른 글에서 이어 보기</h3><ul>{''.join(f'<li><a href="{u}">{E(t)}</a> — {E(d)} <span class="kicker">(<a href="{sh}">ahnboat.xyz 서가</a>)</span></li>' for t, u, d, sh in REFS[c['num']])}</ul><p class="kicker" style="margin:6px 0 0">더 많은 글: <a href="https://ahnboat.xyz/articlestudy/">ahnboat.xyz · Article &amp; Study</a> · <a href="https://adminmrobo.github.io/">adminmrobo.github.io</a></p></div>
+  <div class="box" style="margin-top:14px"><h3>참고 학습 — 연구실의 다른 글에서 이어 보기</h3><ul>{''.join(f'<li><a href="{u}">{E(t)}</a> — {E(d)}</li>' for t, u, d, sh in REFS[c['num']])}</ul><p class="kicker" style="margin:6px 0 0">더 많은 글: <a href="https://ahnboat.xyz/articlestudy/">ahnboat.xyz · Article &amp; Study</a> · <a href="https://adminmrobo.github.io/">adminmrobo.github.io</a></p></div>
 </section>
 
 <section class="step" id="python">
@@ -266,7 +266,7 @@ def ontology():
         if n["id"] not in seen: seen.add(n["id"]); uniq.append(n)
     return {"series": SERIES + " (creature_math_08_snake)", "author": AUTHOR, "url": SITE, "language": "ko",
             "nodes": uniq, "edges": edges,
-            "related": [{"title": t, "url": u, "note": d, "shelf": sh} for k in sorted(REFS) for t, u, d, sh in REFS[k]] + [{"title": "Article & Study", "url": "https://ahnboat.xyz/articlestudy/", "note": "연구실 글 모음"}],
+            "related": [{"title": t, "url": u, "note": d} for k in sorted(REFS) for t, u, d, sh in REFS[k]] + [{"title": "Article & Study", "url": "https://ahnboat.xyz/articlestudy/", "note": "연구실 글 모음"}],
             "bibliography": [
                 {"title": "The mechanism of locomotion in snakes", "note": "Gray, J. (1946), Journal of Experimental Biology 23, 101–120 — S자 운동의 고전"},
                 {"title": "The mechanics of slithering locomotion", "note": "Hu, D. L., Nirody, J., Scott, T., Shelley, M. J. (2009), PNAS 106(25), 10081–10085 — 비늘의 방향별 마찰"},
@@ -321,7 +321,21 @@ def index_page():
   </div>"""
     if exists("video/shorts/short_ch1.mp4"):
         vid += '\n  <p style="font-size:14px;margin-top:12px">장별 15초 쇼츠: ' + " · ".join(f'<a href="video/shorts/short_ch{k}.mp4">{k}장</a>' for k in range(1, 8)) + ' (각 장 페이지 실험 아래에도 있습니다)</p>'
-    refs = "".join(f'<li><a href="{u}">{E(t)}</a> <span>— {E(d)} ({k}장 · <a href="{sh}">ahnboat.xyz 서가</a>)</span></li>' for k in sorted(REFS) for t, u, d, sh in REFS[k][:1])
+    seen = {}
+    for k in sorted(REFS):
+        for t, u, d, sh in REFS[k]:
+            if u in seen: seen[u][0].append(k)
+            else: seen[u] = [[k], t, d]
+    if 'hello_space_lab/03_polar' in str(seen):
+        for u in seen:
+            if 'hello_space_lab/03_polar' in u: seen[u][2] = '각도와 사인·코사인으로 점 찍기, 호의 길이 = 반지름 × 각도, 라디안'
+    refs = "".join(f'<tr><td>{"·".join(map(str, ks))}장</td><td><a href="{u}">{E(t)}</a></td><td>{E(d)}</td></tr>' for u, (ks, t, d) in sorted(seen.items(), key=lambda x: x[1][0][0]))
+    refs_sec = f'''<h2 id="more">참고 학습 — 함께 읽으면 좋은 글</h2>
+  <p style="font-size:14px;color:var(--sub);margin:0 0 8px">같은 연구실의 다른 해설 가운데, 이 편의 장과 이어지는 글을 골랐습니다(목록 기준 2026-12-19).</p>
+  <table>
+    <tr><th>장</th><th>글</th><th>이어지는 점</th></tr>{refs}
+  </table>
+  <p style="font-size:14px;margin-top:4px"><b>더 보기</b>: <a href="https://adminmrobo.github.io/">adminmrobo.github.io 전체 해설</a> · <a href="https://ahnboat.xyz/articlestudy/">ahnboat.xyz 글 모음 (Article &amp; Study)</a></p>'''
     return head + f"""</style>
 </head>
 <body>
@@ -354,12 +368,11 @@ def index_page():
   <p class="toc-lead">그림 한 장으로 미리 보는 일곱 장입니다. 카드를 누르면 그 장으로 갑니다. 큰 얼굴은 그 장에서 박사와 함께 묻고 답하는 조수입니다.</p>
   <div class="toc-grid">
     {toc}
-    <a class="more" href="practice/"><img src="img/preview_pit.webp" alt="" loading="lazy"><b>마지막 장 · 실전 연습장</b><span>뱀 로봇 구조대 · 애니메이션 스튜디오 · 바닥재 실험실에서 일곱 가지를 섞어 푸는 미션 9개</span></a>
+    <a class="more" href="practice/"><img src="img/preview_pit.webp" alt="" loading="lazy"><b>마지막 장 · 실전 연습장</b><span>뱀 로봇 구조대 · 애니메이션 스튜디오 · 물류 창고 길 찾기에서 일곱 가지를 섞어 푸는 미션 9개</span></a>
     <a class="more" href="playground.html"><img src="img/preview_one.webp" alt="" loading="lazy"><b>3D 놀이터</b><span>일곱 가지를 한꺼번에 바꿔 보기</span></a>
   </div>
   <div class="toc-more">
     <div class="more"><b>수업 자료</b><span>인쇄용 활동지 {ws} · <a href="https://github.com/{REPO}/tree/main/python/notebooks">Colab 노트북</a> · <a href="python/check_ai.py">AI 코드 검사기</a></span></div>
-    <div class="more"><b>참고 학습 — 함께 읽으면 좋은 연구실 글</b><span>adminmrobo.github.io에 실린 해설과, 같은 해설이 꽂힌 ahnboat.xyz 연구실 서가입니다. 장마다 맨 아래 ⑤에 더 있습니다.</span><ul class="refs">{refs}</ul></div>
   </div>
   {vid}
 
@@ -380,6 +393,8 @@ def index_page():
     <figure><a href="playground.html"><img src="img/preview_zoom.webp" alt="{E(PREVIEWS['zoom'][1])}" loading="lazy"></a><figcaption><b>가까이 보기</b> — 비늘은 숫자, 등 무늬는 자음, 눈은 모음입니다.</figcaption></figure>
     <figure><a href="playground.html?ratio=1"><img src="img/preview_ice.webp" alt="{E(PREVIEWS['ice'][1])}" loading="lazy"></a><figcaption><b>얼음판 (마찰 비 1)</b> — 흔들어도 제자리입니다. 5장.</figcaption></figure>
   </div>
+
+  {refs_sec}
 
   <section id="kg" style="margin-top:36px">
     <h2>지식 색인</h2>
