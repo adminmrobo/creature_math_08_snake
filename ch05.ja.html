@@ -51,6 +51,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="css/lab.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "흔들기만 하는데 왜 앞으로 갈까 — 마찰의 비대칭", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "뱀 수학 연구실"}, "teaches": ["이방성 마찰", "벡터 분해", "힘의 평형"], "url": "https://adminmrobo.github.io/creature_math_08_snake/ch05.html"}</script>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="5章 振るだけなのになぜ前に進む？ — 摩擦の非対称 · ヘビ数学研究室">
 <meta name="dc.title" content="5章 振るだけなのになぜ前に進む？ — 摩擦の非対称 · ヘビ数学研究室">
@@ -191,47 +192,47 @@ a2.set_xlabel(&quot;friction ratio r (log)&quot;); a2.set_ylabel(&quot;advance p
 plt.tight_layout(); plt.savefig(&quot;ch05_friction.png&quot;)
 </code></pre>
     <h3>実行すると出る出力</h3>
-    <div class="out">Splitting velocity (1, 0) into body and side directions: forward 0.707, side -0.707
-r =  1: forward efficiency η = (1 − 1) ÷ (1 + 1) = 0.000
-r =  2: forward efficiency η = (2 − 1) ÷ (2 + 1) = 0.333
-r =  3: forward efficiency η = (3 − 1) ÷ (3 + 1) = 0.500
-r = 10: forward efficiency η = (10 − 1) ÷ (10 + 1) = 0.818
-Engine calculation r =  1: advance per wave 0.000 body lengths
-Engine calculation r =  2: advance per wave 0.138 body lengths
-Engine calculation r =  5: advance per wave 0.362 body lengths
-Engine calculation r = 10: advance per wave 0.526 body lengths
-Engine calculation r = 50: advance per wave 0.757 body lengths</div>
+    <div class="out">速度(1, 0)を体の向きと横向きに分けると：前 0.707、横 -0.707
+r =  1：前進の割合 η = (1 − 1) ÷ (1 + 1) = 0.000
+r =  2：前進の割合 η = (2 − 1) ÷ (2 + 1) = 0.333
+r =  3：前進の割合 η = (3 − 1) ÷ (3 + 1) = 0.500
+r = 10：前進の割合 η = (10 − 1) ÷ (10 + 1) = 0.818
+エンジン計算 r =  1：波一回で体長の 0.000 倍前進
+エンジン計算 r =  2：波一回で体長の 0.138 倍前進
+エンジン計算 r =  5：波一回で体長の 0.362 倍前進
+エンジン計算 r = 10：波一回で体長の 0.526 倍前進
+エンジン計算 r = 50：波一回で体長の 0.757 倍前進</div>
   </div></details>
-  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_08_snake/blob/main/python/notebooks/ch05_friction.ipynb">Run instantly in Colab (no installation) →</a></p>
-  <figure class="result"><img src="img/py/ch05_friction.webp" alt="It just wiggles, so why does it move forward? — Python run result graph for friction asymmetry" loading="lazy"><figcaption class="kicker">python/ch05_friction.py run result</figcaption></figure>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_08_snake/blob/main/python/notebooks/ch05_friction.ipynb">Colabですぐ実行する（インストール不要）→</a></p>
+  <figure class="result"><img src="img/py/ch05_friction.webp" alt="揺らすだけなのになぜ前に進むのか — 摩擦の非対称性 Python 実行結果のグラフ" loading="lazy"><figcaption class="kicker">python/ch05_friction.py 実行結果</figcaption></figure>
 </section>
 
 <section class="step" id="prompt">
   <h2>⑦ このコードをAIに作らせるには</h2>
-  <div class="prompt"><h3>コードを作るプロンプト</h3><button class="btn copy">プロンプトをコピー</button><pre>Write a calculation in Python (numpy, matplotlib) for 'a snake moving forward due to friction asymmetry.'
-- Split velocity (1, 0) into the forward and side components of the body at 45 degrees (dot product) and print them.
-- For r = 1, 2, 3, 10, print η = (r − 1) ÷ (r + 1) to three decimal places.
-- Simulation: body length 1, 40 segments, segment direction θ = 0.8 × sin(2π(s − t)). Make the center of mass of the body points the origin.
-  Segment velocity = (Vx, Vy) + Ω × (position) + velocity from the changing body shape. Friction = −(forward component × 1 × forward direction + side component × r × side direction).
-  Solve for (Vx, Vy, Ω) as a 3×3 linear system so that the sum of two forces and one torque is zero, and move for 3 seconds in steps of 1/120 s.
-  For each r = 1, 2, 5, 10, 50, print 'distance advanced in one wave (1 second)'.
-- Two plot panels: the curve (r − 1) ÷ (r + 1), and the simulation results (log-scale r axis). Use English for graph labels.</pre></div>
-  <div class="aicheck"><h3>AIの判断コーナー — AIが出したコードでまずここを確認してください</h3><ol><li>If you get forward motion even at r = 1 — you either combined friction into one block without splitting it into forward and side, or you forgot the term for the change in body shape speed. When r = 1, the result must be exactly 0.</li><li>Check whether you dropped the torque (rotation) equation and solved only the two force equations — then the body's unwanted rotation is ignored, and at r = 10 you get a value different from 0.526.</li><li>Check whether you wrote the friction sign as + and thus increased the speed — friction is always opposite to the direction of sliding. If the snake moves backward, check the sign first.</li></ol>
-  <p class="kicker" style="margin:8px 0 0">The list above shows common mistake types when writing this kind of code. To verify, save the AI-generated code as <code>ai.py</code> and compare it against the reference values with <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch05 ai.py</code></p></div>
+  <div class="prompt"><h3>コードを作るプロンプト</h3><button class="btn copy">プロンプトをコピー</button><pre>Python（numpy、matplotlib）で「摩擦の非対称性でヘビが前に進む」計算を書いてください。
+- 速度 (1, 0) を 45 度の向きの体の前成分と横成分（内積）に分けて出力する。
+- r = 1, 2, 3, 10 について η = (r − 1) ÷ (r + 1) を小数第 3 位まで出力する。
+- シミュレーション：体長 1、節数 40、節の向き θ = 0.8 × sin(2π(s − t))。体の点は重心が原点になるようにする。
+  節の速度 = (Vx, Vy) + Ω × (位置) + 体の形が変わる速度。摩擦 = −(前成分 × 1 × 前向き + 横成分 × r × 横向き)。
+  力二つとモーメント一つの合計が 0 になるように (Vx, Vy, Ω) を 3×3 連立一次方程式で解き、1/120 秒刻みで 3 秒動かす。
+  r = 1, 2, 5, 10, 50 ごとに「波一回（1 秒）で進んだ距離」を出力する。
+- 図を二つ：(r − 1) ÷ (r + 1) の曲線、シミュレーション結果（r の対数目盛り）。グラフの文字は英語で。</pre></div>
+  <div class="aicheck"><h3>AIの判断コーナー — AIが出したコードでまずここを確認してください</h3><ol><li>r = 1 でも前進してしまうなら — 摩擦を前と横に分けずに一つの塊として計算したか、体の形が変わる速度を抜かしている可能性があります。r = 1 のときは必ず 0 になるはずです。</li><li>モーメント（回転）の式を抜いて力二つだけ解いていないか — そうすると体が勝手に回る分を無視してしまい、r = 10 で 0.526 と違う値になります。</li><li>摩擦の符号を + にして速度を増やしていないか — 摩擦は常に滑る向きの反対です。ヘビが後ろに下がるなら符号を確認してください。</li></ol>
+  <p class="kicker" style="margin:8px 0 0">上の一覧は、この種のコードを作るときによくある間違いの型です。実際に確かめるには、AI が作ったコードを <code>ai.py</code> として保存し、<a href="python/check_ai.py">check_ai.py</a> で基準値と照合してください：<code>python check_ai.py ch05 ai.py</code></p></div>
 </section>
 
 <section class="step" id="quiz">
   <h2>⑧ 確認クイズ</h2>
-  <div class="quiz" data-right="맞아요. (1 − 1) ÷ (1 + 1) = 0. 옆과 앞이 같으면 밀어 줄 &#x27;차이&#x27;가 없어 제자리입니다." data-wrong="마찰의 크기보다 &#x27;옆과 앞의 차이&#x27;가 중요해요. r = 1을 (r − 1) ÷ (r + 1)에 넣어 보세요."><b>Question 1. On an ice sheet where the side and forward friction are equal (r = 1), what happens when the snake wiggles in an S-shape?</b><div class="opts"><button class="opt" data-ok="0">It moves faster</button><button class="opt" data-ok="1">It wiggles in place</button><button class="opt" data-ok="0">It moves backward</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. (3 − 1) ÷ (3 + 1) = 2 ÷ 4 = 0.5." data-wrong="(r − 1) ÷ (r + 1)에 r = 3을 넣어 보세요."><b>Question 2. Body at 45 degrees, with r = 3. What is the forward efficiency?</b><div class="opts"><button class="opt" data-ok="0">0.333</button><button class="opt" data-ok="1">0.5</button><button class="opt" data-ok="0">0.75</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 바퀴는 앞뒤로 잘 구르고 옆으로는 안 밀려서 r이 아주 커집니다." data-wrong="바퀴가 잘 구르는 방향과 안 구르는 방향을 생각해 보세요."><b>Question 3. Why do we attach wheels to the snake robot's belly that don't roll sideways?</b><div class="opts"><button class="opt" data-ok="0">To increase forward friction</button><button class="opt" data-ok="1">To make the side friction ÷ forward friction (r) large</button><button class="opt" data-ok="0">To reduce weight</button></div><div class="fb" aria-live="polite"></div></div>
-  <p><a class="playlink" href="worksheet/ch05.html">Printable worksheet (3 questions · experiment record sheet · AI result check sheet · teacher answers) →</a></p>
-  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">Dr.</span>We found that the larger the side friction, the better it moves. Then is it better for the body to bend more? In the next chapter, we find the 'fastest bend'.</div></div></div>
+  <div class="quiz" data-right="맞아요. (1 − 1) ÷ (1 + 1) = 0. 옆과 앞이 같으면 밀어 줄 &#x27;차이&#x27;가 없어 제자리입니다." data-wrong="마찰의 크기보다 &#x27;옆과 앞의 차이&#x27;가 중요해요. r = 1을 (r − 1) ÷ (r + 1)에 넣어 보세요."><b>質問 1. 横の摩擦と前の摩擦が同じ（r = 1）氷の上で、ヘビが S 字に揺れたらどうなる？</b><div class="opts"><button class="opt" data-ok="0">より速く進む</button><button class="opt" data-ok="1">その場でのたうつ</button><button class="opt" data-ok="0">後ろに下がる</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. (3 − 1) ÷ (3 + 1) = 2 ÷ 4 = 0.5." data-wrong="(r − 1) ÷ (r + 1)에 r = 3을 넣어 보세요."><b>質問 2. 45 度に置かれた体、r = 3 のとき前に進む割合は？</b><div class="opts"><button class="opt" data-ok="0">0.333</button><button class="opt" data-ok="1">0.5</button><button class="opt" data-ok="0">0.75</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 바퀴는 앞뒤로 잘 구르고 옆으로는 안 밀려서 r이 아주 커집니다." data-wrong="바퀴가 잘 구르는 방향과 안 구르는 방향을 생각해 보세요."><b>質問 3. ヘビ型ロボットのお腹に、横には転がらないホイールを付ける理由は？</b><div class="opts"><button class="opt" data-ok="0">前の摩擦を大きくするため</button><button class="opt" data-ok="1">横の摩擦 ÷ 前の摩擦（r）を大きくするため</button><button class="opt" data-ok="0">重さを減らすため</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch05.html">印刷用ワークシート（質問 3 つ・実験記録表・AI 結果確認表・教師用の答え）→</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>横の摩擦が大きいほどよく進むことが分かりました。では体は大きく曲げるほどよいのでしょうか？ 次の章では「最も速い曲げ方」を探します。</div></div></div>
 </section>
 
-<div class="pager"><a href="ch04.html"><small>← Previous</small>Chapter 4 Length of a curve</a><a class="next" href="ch06.html"><small>Next →</small>Chapter 6 The fastest bend</a></div>
+<div class="pager"><a href="ch04.html"><small>← 前の章</small>4 章 曲線の長さ</a><a class="next" href="ch06.html"><small>次の章 →</small>6 章 最も速い曲げ方</a></div>
 
 <section id="kg" aria-label="知識索引">
   <h3>知識索引</h3>
-  <dl><dt>Anisotropic friction</dt><dd>Friction whose magnitude depends on direction. Snake scales have more side friction than forward friction</dd><dt>Vector decomposition</dt><dd>Splitting one arrow into the components along two mutually perpendicular directions (dot product)</dd><dt>Force balance</dt><dd>The sum of forces and the sum of torques are zero — the condition when the speed is constant</dd></dl>
+  <dl><dt>Anisotropic friction</dt><dd>向きによって大きさが違う摩擦。ヘビのうろこは横の摩擦が前の摩擦より大きい</dd><dt>Vector decomposition</dt><dd>一つの矢印を互いに垂直な二つの向きの成分に分ける（内積）</dd><dt>Force balance</dt><dd>力の合計とモーメントの合計が 0 — 速さが一定のときの条件</dd></dl>
   <p class="kicker">すべての章の概念と関係は<a href="index.html#export">はじめのページの束</a>から受け取れます。</p>
 </section>
 

@@ -515,7 +515,7 @@ Manzil oxiriga `?n=8` qo‘shsangiz, sakkiz ilon bilan boshlanadi. `?ratio=1` (m
 ## Manbalar
 
 - Gray, J. (1946). The mechanism of locomotion in snakes. *Journal of Experimental Biology*, 23, 101–120.
-- Gray, J., & Hancock, G. J. (1955). The propulsion of sea-urchin spermatozoa. *Journal of Experimental Biology*, 32. — qarshilik nazariyasi
+- Gray, J., & Hancock, G. J. (1955). The propulsion of sea-urchin spermatozoa. *Journal of Experimental Biology*, 32. — 저항력 이론
 - Hirose, S. (1993). *Biologically Inspired Robots: Snake-like Locomotors and Manipulators*. Oxford University Press. — serpenoid egri chiziq
 - Hu, D. L., Nirody, J., Scott, T., & Shelley, M. J. (2009). The mechanics of slithering locomotion. *PNAS*, 106(25), 10081–10085.
 - three.js — https://threejs.org (MIT)
