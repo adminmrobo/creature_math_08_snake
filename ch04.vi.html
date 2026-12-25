@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch04.html", "en": "ch04.en.html", "zh": "ch04.zh.html", "ja": "ch04.ja.html", "uz": "ch04.uz.html", "ru": "ch04.ru.html", "vi": "ch04.vi.html"}, "cur": "vi", "auto": true, "key": "creature_math_08_snake_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 4 Thân ngoằn ngoèo thì dài bao nhiêu — độ dài đường cong · Phòng thí nghiệm toán rắn</title>
+<meta name="author" content="Ahn Sangsun (Giám đốc điều hành M-Robo)">
+<meta name="description" content="Cắt đường cong thành nhiều đoạn nhỏ, đo mỗi đoạn bằng Pythagoras √(Δx² + Δy²), rồi cộng tất cả lại. Cắt càng nhỏ thì kết quả càng gần độ dài thật.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Chương 4 Thân uốn lượn dài bao nhiêu? — Độ dài đường cong">
+<meta property="og:description" content="Cắt đường cong thành nhiều đoạn nhỏ, đo mỗi đoạn bằng Pythagoras √(Δx² + Δy²), rồi cộng tất cả lại. Cắt càng nhỏ thì kết quả càng gần độ dài thật.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_08_snake/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "구불구불한 몸은 얼마나 길까 — 곡선의 길이", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "뱀 수학 연구실"}, "teaches": ["곡선의 길이", "피타고라스 정리", "극한"], "url": "https://adminmrobo.github.io/creature_math_08_snake/ch04.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Chương 4 Thân ngoằn ngoèo thì dài bao nhiêu — độ dài đường cong · Phòng thí nghiệm toán rắn">
+<meta name="dc.title" content="Chương 4 Thân ngoằn ngoèo thì dài bao nhiêu — độ dài đường cong · Phòng thí nghiệm toán rắn">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Phòng thí nghiệm toán rắn · creature_math_08_snake">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch04.html"><link rel="alternate" hreflang="en" href="ch04.en.html"><link rel="alternate" hreflang="zh-CN" href="ch04.zh.html"><link rel="alternate" hreflang="ja" href="ch04.ja.html"><link rel="alternate" hreflang="uz" href="ch04.uz.html"><link rel="alternate" hreflang="ru" href="ch04.ru.html"><link rel="alternate" hreflang="vi" href="ch04.vi.html"><link rel="alternate" hreflang="x-default" href="ch04.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Danh sách chương"><a href="index.html">Trang chủ</a><a href="ch01.html">1 Sóng sin</a><a href="ch02.html">2 Sóng lan truyền</a><a href="ch03.html">3 Cộng góc</a><a href="ch04.html" class=on>4 Độ dài đường cong</a><a href="ch05.html">5 Ma sát bất đối xứng</a><a href="ch06.html">6 Uốn nhanh nhất</a><a href="ch07.html">7 Độ cong</a><a href="practice/">Phòng luyện tập cuối</a><a href="playground.html">Sân chơi</a></nav>
+<div class="kicker">Phòng thí nghiệm toán học rắn · Chương 4</div>
+<h1>Thân ngoằn ngoèo dài bao nhiêu — Độ dài đường cong</h1>
+<figure class="hero"><img src="img/scene_02_moa_measure.webp" alt="Moa dùng thước dây đo dọc theo thân uốn cong của rô-bốt rắn, cho thấy khoảng cách thẳng từ đầu đến đuôi ngắn hơn chiều dài đó." width="1200" height="675"><figcaption>Moa dùng thước dây đo dọc theo thân uốn cong của rô-bốt rắn, cho thấy khoảng cách thẳng từ đầu đến đuôi ngắn hơn chiều dài đó.</figcaption></figure>
+
+<div class="three">
+  <h3>Dành cho người mới — chương này trong 3 dòng</h3>
+  <ol><li><b>Làm gì:</b> Cắt đường cong thành nhiều đoạn nhỏ, đo độ dài mỗi đoạn bằng Pytago √(Δx² + Δy²) rồi cộng lại. Cắt càng nhỏ thì càng gần độ dài thật.</li><li><b>Vì sao quan trọng:</b> Khi lắc mạnh một nhịp S (bước sóng 1), đường cong dài hơn. Ngược lại, với con rắn có thân dài cố định, lắc càng mạnh thì một nhịp S càng ngắn.</li><li><b>Ngoài hiện trường:</b> Đo quãng đường trên bản đồ đường quanh co, chiều dài bờ biển, tính cần mua bao nhiêu dây cáp hay ống, tính chiều dài đường may trên quần áo đều dùng cách này.</li></ol>
+  <p class="note">Không cần biết code hay công thức cũng được. Code Python nằm trong hộp gập ở cuối trang.</p>
+  <div class="map" aria-label="Bản đồ toàn bộ"><span class="">1 Sóng sin</span><i>→</i><span class="">2 Sóng lan truyền</span><i>→</i><span class="">3 Cộng góc</span><i>→</i><span class="on">4 Độ dài đường cong</span><i>→</i><span class="">5 Ma sát bất đối xứng</span><i>→</i><span class="">6 Uốn nhanh nhất</span><i>→</i><span class="">7 Độ cong</span></div>
+</div>
+<nav class="jump" aria-label="Đi tắt trong chương này"><a href="#situation">① Tình huống</a><a href="#why">② Vì sao</a><a href="#diagram">③ Hình</a><a href="#experiment">④ Thí nghiệm</a><a href="#meaning">⑤ Ý nghĩa</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Prompt</a><a href="#quiz">⑧ Câu hỏi</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Tình huống — câu hỏi hôm nay</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Sia, làm sao đo bằng thước đường núi quanh co trên bản đồ là bao nhiêu km?</div></div><div class="say "><img src="img/cast/sia.png" alt="Sia" width="52" height="52"><div class="b"><span class="who">Sia</span>Đường thẳng thì dễ… chắc cắt ngắn từng đoạn nhỏ, coi mỗi đoạn là thẳng rồi cộng lại ạ.</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Chính xác. Mỗi đoạn là cạnh huyền của tam giác vuông, nên đo bằng Pytago.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Vì sao dùng cách này</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Vì sao dùng cách này</h3>
+      <p><b>Tình huống</b> — Đường S y = A·sin(2πx ÷ λ) ở chương 1 đi ngang λ thì cũng lên xuống. Độ dài thật của đường cong đó dài hơn λ. Dài bao nhiêu?</p>
+      <p><b>Giới hạn của cách trước</b> — Công thức tính chính xác độ dài đường cong (tích phân) với đường sin không cho ra đáp số gọn gàng.</p>
+      <p><b>Cách giải</b> — Chia phương ngang thành n đoạn, cộng √(Δx² + Δy²) của từng đoạn. Tăng n lên 2, 4, 8, 16… thì giá trị hội tụ về một điểm.</p>
+      <div class="easy"><b>Nói dễ hiểu</b> Khi đi trên con đường quanh co, đếm số bước sẽ thấy đi nhiều hơn khoảng cách thẳng trên bản đồ. Bước càng nhỏ thì đếm càng sát quãng đường thật.</div>
+    </div>
+    <div class="box math">
+      <h3>Trợ lý không giỏi công thức sẽ hỏi thay</h3>
+      <div class="qa"><img src="img/cast/sia.png" alt="Sia"><div><b>Sia</b> Trong căn bậc hai có Δx² và Δy². Vì sao một đoạn nhỏ lại có độ dài như vậy ạ?</div></div>
+      <p class="school">Nhìn theo toán học ở trường: định lý Pytago (cạnh huyền² = cạnh góc vuông² + cạnh góc vuông²)</p>
+      <div class="formula">Độ dài đoạn = √(Δx² + Δy²)<br>Độ dài đường cong ≈ Σ √(Δx² + Δy²)  (cắt càng nhỏ càng chính xác)<br>Bước sóng của con rắn thân dài 1 = 1 ÷ (độ dài đường cong của sóng bước sóng 1)</div>
+      <table class="parts"><tr><th>Mảnh ghép</th><th>Cách đọc và ý nghĩa</th></tr><tr><td><b>Δx</b></td><td>Chiều ngang của một đoạn (λ ÷ n)</td></tr><tr><td><b>Δy</b></td><td>Mức lên xuống trong đoạn đó</td></tr><tr><td><b>√(Δx² + Δy²)</b></td><td>Cạnh huyền của tam giác vuông có cạnh Δx và Δy = độ dài thẳng của đoạn</td></tr><tr><td><b>n</b></td><td>Số đoạn cắt. Càng lớn càng bám sát đường cong</td></tr></table>
+      <h3 style="margin-top:12px">Thử tính bằng số</h3>
+      <ul class="calc"><li>A = 0.1, chia 1 bước sóng thành 2 đoạn → <b>1.0000</b> (các điểm đều nằm trên y = 0 nên không thấy được chỗ cong!)</li><li>4 đoạn → <b>1.0770</b>, 8 đoạn → 1.0880, 16 đoạn → 1.0913, 1000 đoạn → <b>1.0924</b></li><li>A = 0.2 thì độ dài đường cong <b>1.3207</b> → con rắn thân dài 1 lắc với A = 0.2 thì một nhịp S là 1 ÷ 1.3207 = <b>0.757</b></li><li>A = 0.05 → 0.976, A = 0.3 → <b>0.618</b>: lắc càng mạnh thì một nhịp S càng ngắn</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.png" alt="Sia"><div><b>Sia</b> Mỗi đoạn là một tam giác vuông nhỏ nhỉ. Nếu chia quá thưa như 2 đoạn thì sẽ bỏ lỡ chỗ cong.</div></div>
+    </div>
+  </div>
+  <p class="relax">Dừng ở đây một lát cũng được. Các phép tính trên sẽ xuất hiện lại với đúng các giá trị đó trong bảng thí nghiệm bên dưới và trong code Python.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Xem bằng hình</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 280" role="img" aria-label="Hình vẽ đường gấp khúc 4 đoạn chồng lên đường hình sin, rồi phóng to một đoạn để thấy tam giác vuông có cạnh ngang Δx, cạnh đứng Δy và cạnh huyền √(Δx²+Δy²)">
+<rect width="860" height="280" fill="#fff"/>
+<line x1="40" y1="150" x2="520" y2="150" stroke="#c9d3dd"/>
+<path d="M40 150 C80 150 90 60 130 60 S180 150 220 150 S270 240 310 240 S360 150 400 150 S450 60 490 60 S510 110 520 130" fill="none" stroke="#c9d3dd" stroke-width="8" stroke-linecap="round"/>
+<polyline points="40,150 130,60 220,150 310,240 400,150 490,60" fill="none" stroke="#e2577f" stroke-width="3"/>
+<g fill="#e2577f"><circle cx="40" cy="150" r="5"/><circle cx="130" cy="60" r="5"/><circle cx="220" cy="150" r="5"/><circle cx="310" cy="240" r="5"/><circle cx="400" cy="150" r="5"/><circle cx="490" cy="60" r="5"/></g>
+<text x="60" y="270" font-size="14" fill="#5b6878">Xám = đường cong thật, hồng = tổng độ dài các đoạn (hơi ngắn hơn)</text>
+<g transform="translate(590 40)"><line x1="0" y1="190" x2="200" y2="190" stroke="#2f7fb8" stroke-width="3"/><line x1="200" y1="190" x2="200" y2="30" stroke="#e0952f" stroke-width="3"/><line x1="0" y1="190" x2="200" y2="30" stroke="#e2577f" stroke-width="4"/>
+<text x="80" y="214" font-size="16" fill="#2f7fb8">Δx</text><text x="208" y="115" font-size="16" fill="#e0952f">Δy</text><text x="10" y="96" font-size="16" fill="#e2577f">√(Δx² + Δy²)</text>
+<rect x="186" y="176" width="14" height="14" fill="none" stroke="#5b6878"/></g>
+</svg><figcaption>Chia đường cong cong thành các đoạn thẳng ngắn, mỗi đoạn là cạnh huyền của một tam giác vuông.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ Tự tay thử</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Tăng số đoạn từ 2 lên. Giá trị độ dài hội tụ về đâu?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="AbaBot" width="52" height="52"><div class="b"><span class="who">AbaBot</span>Cắt càng nhiều thì độ dài càng cứ tăng mãi, không có điểm dừng! Dồn hết vào đây!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="Ruồi giấm" width="52" height="52"><div class="b"><span class="who">Ruồi giấm</span>So sánh 1000 đoạn với 2000 đoạn đi. Nó có cứ tăng mãi không?</div></div><div class="say "><img src="img/cast/sia.png" alt="Sia" width="52" height="52"><div class="b"><span class="who">Sia</span>Gần như không đổi so với 1.0924. Có tăng nhưng hội tụ về một giá trị. Đó mới là độ dài đường cong thật.</div></div></div>
+  <div id="anim" data-hint="조각 수와 진폭을 바꿔 보세요. 아래 막대는 &#x27;몸 길이 1인 뱀이면 S자 한 번이 얼마나 되나&#x27;입니다." data-alt="구불구불한 몸은 얼마나 길까 — 곡선의 길이 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?waves=2">Đổi giá trị này trên sân chơi 3D →</a>
+  <details class="fold"><summary>Xem lại bản shorts 15 giây <span class="sub">video/shorts/short_ch4.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch4.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="Shorts 15 giây chương 4: câu hỏi, màn hình thí nghiệm, ba dòng chữ số"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ Những con số này nghĩa là gì</h2>
+  <div class="cols"><div><h3>Trong đời thường</h3><p>Khi ứng dụng xe đạp nối các điểm GPS để đo quãng đường đã đi, đánh dấu càng dày thì càng sát quãng đường thật. Đường núi quanh co dài hơn nhiều so với khoảng cách thẳng trên bản đồ.</p></div><div><h3>Ngoài hiện trường</h3><p>Độ dài đường cong trong phần mềm CAD, quãng đường trên dẫn đường ô tô, số lượng dây cáp và ống cần đặt hàng, đo bờ biển đều dùng cách cắt nhỏ rồi cộng. Toán học ghi chính xác bằng tích phân.</p></div></div>
+  <div class="limit"><h3>Hạn chế của cách này — ở đây chúng ta xét đơn giản</h3><p>Tổng các đoạn luôn ngắn hơn đường cong thật một chút (vì đoạn thẳng là ngắn nhất). Còn với bờ biển, càng phóng to càng ngoằn ngoèo, độ dài có thể tăng mãi khi cắt càng nhỏ. Đường trơn như thân rắn thì hội tụ về một giá trị.</p><p class="kicker" style="margin:6px 0 0">Nghịch lý bờ biển: Mandelbrot, B. (1967) How Long Is the Coast of Britain? Science 156(3775)</p></div>
+  <div class="box" style="margin-top:14px"><h3>Học thêm — đọc tiếp các bài khác trong phòng thí nghiệm</h3><ul><li><a href="https://adminmrobo.github.io/hello_space_lab/03_polar.html">Bước đầu tọa độ · Chương 3 · Tọa độ cực</a> — độ dài cung = bán kính × góc</li><li><a href="https://adminmrobo.github.io/structure_first_drawing_lab_01/04_motion.html">Phòng thí nghiệm vẽ cấu trúc trước 01 · Khi chuyển động, nếp gấp cũng chuyển động</a> — chênh lệch độ dài trong và ngoài khi uốn = độ dày × góc uốn</li></ul><p class="kicker" style="margin:6px 0 0">Thêm bài viết: <a href="https://ahnboat.xyz/articlestudy/">ahnboat.xyz · Article &amp; Study</a> · <a href="https://adminmrobo.github.io/">adminmrobo.github.io</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Kiểm tra cùng giá trị bằng Python</h2>
+  <p>Đoạn code dưới đây chép đúng phép tính của chương này. Kết quả và hình vẽ thật khi chạy cũng được đính kèm.</p>
+  <details class="fold"><summary>Nhìn qua mã Python trong giáo án (không cần biết cũng được) <span class="sub">python/ch04_length.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Một dòng code</th><th>Ý nghĩa</th></tr><tr><td><code>np.sqrt(np.diff(x) ** 2 + np.diff(y) ** 2)</code></td><td>Cạnh huyền Pytago của từng đoạn</td></tr><tr><td><code>np.sum(...)</code></td><td>Cộng độ dài các đoạn lại (Σ)</td></tr><tr><td><code>1 / L</code></td><td>Độ dài một nhịp S khi con rắn thân dài 1 lắc với cùng A</td></tr></table>
+    <pre class="code"><code># Chương 4 Độ dài đường cong — cộng Pytago √(Δx² + Δy²) của từng đoạn đã cắt.
+# Chạy: python ch04_length.py  →  ch04_length.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+def length(A, lam=1.0, n=1000):
+    x = np.linspace(0, lam, n + 1); y = A * np.sin(2 * np.pi * x / lam)
+    return np.sum(np.sqrt(np.diff(x) ** 2 + np.diff(y) ** 2))
+print(&quot;Độ dài một nhịp S (λ = 1), A = 0.1:&quot;)
+for n in (2, 4, 8, 16, 1000):
+    print(f&quot;  cắt {n:&gt;4} đoạn thì {length(0.1, n=n):.4f}&quot;)
+for A in (0.05, 0.1, 0.2, 0.3):
+    L = length(A)
+    print(f&quot;A = {A}: độ dài đường cong {L:.4f} → bước sóng con rắn thân dài 1 tạo ra = 1 ÷ {L:.4f} = {1/L:.3f}&quot;)
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 3.8), dpi=110)
+xf = np.linspace(0, 1, 400); a1.plot(xf, 0.1 * np.sin(2 * np.pi * xf), color=&quot;#c9d3dd&quot;, lw=4, label=&quot;curve&quot;)
+for n, col in ((4, &quot;#e2577f&quot;), (8, &quot;#e0952f&quot;), (16, &quot;#2f7fb8&quot;)):
+    x = np.linspace(0, 1, n + 1); a1.plot(x, 0.1 * np.sin(2 * np.pi * x), &quot;-o&quot;, ms=3, color=col, label=f&quot;{n} pieces: {length(0.1, n=n):.4f}&quot;)
+a1.set_aspect(&quot;equal&quot;); a1.set_ylim(-0.2, 0.25); a1.legend(fontsize=8, loc=&quot;upper right&quot;); a1.set_title(&quot;More pieces, closer to the true length&quot;)
+As = np.linspace(0, 0.4, 60); a2.plot(As, [length(a) for a in As], color=&quot;#2f7fb8&quot;)
+a2.set_xlabel(&quot;amplitude A (wavelength 1)&quot;); a2.set_ylabel(&quot;length of one S&quot;); a2.set_title(&quot;Bigger swing, longer body for one S&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch04_length.png&quot;)
+</code></pre>
+    <h3>Kết quả in ra khi chạy</h3>
+    <div class="out">Độ dài của chữ S một bước sóng (λ = 1), A = 0.1:
+     chia 2 đoạn thì được 1.0000
+     chia 4 đoạn thì được 1.0770
+     chia 8 đoạn thì được 1.0880
+    chia 16 đoạn thì được 1.0913
+  chia 1000 đoạn thì được 1.0924
+A = 0.05: độ dài đường cong 1.0242 → bước sóng do con rắn dài 1 tạo ra = 1 ÷ 1.0242 = 0.976
+A = 0.1: độ dài đường cong 1.0924 → bước sóng do con rắn dài 1 tạo ra = 1 ÷ 1.0924 = 0.915
+A = 0.2: độ dài đường cong 1.3207 → bước sóng do con rắn dài 1 tạo ra = 1 ÷ 1.3207 = 0.757
+A = 0.3: độ dài đường cong 1.6186 → bước sóng do con rắn dài 1 tạo ra = 1 ÷ 1.6186 = 0.618</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_08_snake/blob/main/python/notebooks/ch04_length.ipynb">Chạy ngay trên Colab (không cần cài đặt) →</a></p>
+  <figure class="result"><img src="img/py/ch04_length.webp" alt="Thân ngoằn ngoèo dài bao nhiêu — Độ dài đường cong, đồ thị chạy Python" loading="lazy"><figcaption class="kicker">Kết quả chạy python/ch04_length.py</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ Muốn AI viết đoạn code này thì làm thế nào</h2>
+  <div class="prompt"><h3>Prompt để AI tạo code</h3><button class="btn copy">Sao chép prompt</button><pre>Hãy viết giúp tôi mã Python (numpy, matplotlib) để đo độ dài của đường hình sin.
+- y = A × sin(2πx), x chạy từ 0 đến 1 (một bước sóng). Chia trục ngang thành n đoạn rồi cộng √(Δx² + Δy²) của từng đoạn.
+- Với A = 0.1, in độ dài ứng với n = 2, 4, 8, 16, 1000, lấy bốn chữ số thập phân.
+- Với mỗi A = 0.05, 0.1, 0.2, 0.3, in độ dài đường cong (n = 1000) và &#x27;bước sóng của con rắn dài 1 = 1 ÷ độ dài đường cong&#x27;.
+- Hình có hai ô: bên trái là đường cong cùng các đường gấp khúc 4, 8, 16 đoạn; bên phải là độ dài đường cong theo A (0~0.4). Chữ trong đồ thị viết bằng tiếng Anh.</pre></div>
+  <div class="aicheck"><h3>Mục kiểm tra của AI — xem trước những điều này trong code AI đưa ra</h3><ol><li>Có quên căn bậc hai và cộng thẳng Δx² + Δy² không — khi đó đơn vị thành diện tích, ra giá trị rất nhỏ như 0.001.</li><li>Có chỉ cộng Δy (chỉ lên xuống) không — nếu với A = 0.1 mà ra 0.4 thay vì 1.0924 thì đã bỏ sót phần chia theo chiều ngang.</li><li>Có kết luận 'đường cong thẳng' chỉ vì n = 2 cho 1.0000 không — đó là trường hợp các điểm đều rơi vào y = 0 nên bỏ sót chỗ cong.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">Danh sách trên là các loại lỗi hay gặp khi viết mã kiểu này. Để kiểm tra thật, hãy lưu mã AI tạo ra thành <code>ai.py</code> và đối chiếu với giá trị chuẩn bằng <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch04 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Câu hỏi kiểm tra</h2>
+  <div class="quiz" data-right="맞아요. √(0.09 + 0.16) = √0.25 = 0.5. 3 : 4 : 5 직각삼각형입니다." data-wrong="그냥 더하면 안 돼요. 제곱해서 더한 다음 제곱근: √(0.3² + 0.4²)."><b>Câu 1. Đoạn đi ngang 0.3, lên 0.4 thì độ dài là bao nhiêu?</b><div class="opts"><button class="opt" data-ok="0">0.7</button><button class="opt" data-ok="1">0.5</button><button class="opt" data-ok="0">0.25</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. x = 0, 0.5, 1에서 sin이 모두 0이라 굽은 것을 못 봅니다. 너무 성기게 자르면 생기는 일이에요." data-wrong="x = 0, 0.5, 1에서 y 값을 계산해 보세요."><b>Câu hỏi 2. Với A = 0.1, vì sao chia 1 bước sóng thành 2 đoạn lại cho độ dài 1.0000?</b><div class="opts"><button class="opt" data-ok="0">Vì đường cong thực sự thẳng</button><button class="opt" data-ok="1">Vì các điểm chia đều ở y = 0 nên bỏ sót chỗ cong</button><button class="opt" data-ok="0">Lỗi tính toán</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 곡선이 길어지니 길이 1 안에 들어가는 S자 한 번은 짧아집니다(A = 0.3이면 0.618)." data-wrong="파장 1짜리 곡선이 1.3207로 길어진다면, 길이 1로는 S자를 얼마나 만들 수 있을까요?"><b>Câu 3. Con rắn thân dài 1 lắc mạnh hơn (tăng A) thì một nhịp S dài thêm hay ngắn đi?</b><div class="opts"><button class="opt" data-ok="0">Dài thêm</button><button class="opt" data-ok="1">Ngắn đi</button><button class="opt" data-ok="0">Giữ nguyên</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch04.html">Phiếu hoạt động in được (3 câu hỏi · bảng ghi thí nghiệm · bảng kiểm tra kết quả AI · đáp án cho giáo viên) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Chúng ta đã biết con rắn uốn thân theo hình nào. Nhưng chỉ lắc thôi thì không tiến được. Chương sau xem ma sát giữa vảy và đất đẩy con rắn tiến lên thế nào.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch03.html"><small>← Chương trước</small>3 Cộng góc</a><a class="next" href="ch05.html"><small>Chương sau →</small>5 Ma sát bất đối xứng</a></div>
+
+<section id="kg" aria-label="Chỉ mục tri thức">
+  <h3>Chỉ mục tri thức</h3>
+  <dl><dt>Độ dài đường cong</dt><dd>Giá trị hội tụ của tổng độ dài các đoạn thẳng nhỏ khi chia đường cong</dd><dt>Định lý Pytago</dt><dd>Trong tam giác vuông: cạnh huyền² = cạnh góc vuông² + cạnh góc vuông²</dd><dt>Giới hạn</dt><dd>Giá trị mà tổng tiến gần tới khi các đoạn được chia vô cùng nhỏ</dd></dl>
+  <p class="kicker">Các khái niệm và quan hệ của mọi chương có thể tải về trong <a href="index.html#export">gói trên trang đầu</a>.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch04", "nodes": [{"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm"}, "page": "ch04", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "‖w‖ = √(w₁² + w₂²)"}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch04", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch04", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/orthogonality", "type": "Concept", "label": {"ko": "직각(직교)", "en": "Orthogonality"}, "page": "ch04", "anchor": "#situation", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "겹침 점수 0."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch04", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:method/s09-01", "type": "Method", "label": {"ko": "SUM", "en": "SUM"}, "page": "ch04", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "crime", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "범위의 숫자를 더하거나 평균을 구해요."}}, {"id": "lab:concept/curvature", "type": "Concept", "label": {"ko": "곡률", "en": "Curvature", "vi": "Độ cong"}, "page": "ch04", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["geom", "math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다."}}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics"}, "page": "ch04", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch04", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch04", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/inner-product-orthogonality", "type": "Topic", "label": {"ko": "내적과 직교", "en": "Inner products and orthogonality"}, "page": "ch04", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch04", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/spreadsheets-automation", "type": "Topic", "label": {"ko": "스프레드시트 자동화", "en": "Spreadsheet automation"}, "page": "ch04", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch04", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/orthogonality", "p": "lab:broader", "o": "lab:topic/inner-product-orthogonality", "anchor": "#situation", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:method/s09-01", "p": "lab:broader", "o": "lab:topic/spreadsheets-automation", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/curvature", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#kg", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/04","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"4장 구불구불한 몸은 얼마나 길까 — 곡선의 길이 · 뱀 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"뱀 수학 연구실 · creature_math_08_snake","schema:about":[{"@id":"lab:concept/norm"},{"@id":"lab:concept/token"},{"@id":"lab:concept/prompt"},{"@id":"lab:concept/orthogonality"},{"@id":"lab:term/judgment"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"‖w‖ = √(w₁² + w₂²)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/orthogonality","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"직각(직교)","@language":"ko"},{"@value":"Orthogonality","@language":"en"}],"skos:definition":[{"@value":"겹침 점수 0.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#situation","lab:broader":[{"@id":"lab:topic/inner-product-orthogonality"}],"skos:broader":[{"@id":"lab:topic/inner-product-orthogonality"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:method/s09-01","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"SUM","@language":"ko"},{"@value":"SUM","@language":"en"}],"skos:definition":[{"@value":"범위의 숫자를 더하거나 평균을 구해요.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/spreadsheets-automation"}],"skos:broader":[{"@id":"lab:topic/spreadsheets-automation"}]},{"@id":"lab:concept/curvature","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"곡률","@language":"ko"},{"@value":"Curvature","@language":"en"}],"skos:definition":[{"@value":"닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/inner-product-orthogonality","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"내적과 직교","@language":"ko"},{"@value":"Inner products and orthogonality","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/spreadsheets-automation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"스프레드시트 자동화","@language":"ko"},{"@value":"Spreadsheet automation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Chương 4 Thân ngoằn ngoèo thì dài bao nhiêu — độ dài đường cong · Phòng thí nghiệm toán rắn", "number": "04", "series": "Phòng thí nghiệm toán rắn · creature_math_08_snake", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/norm", "lab:concept/token", "lab:concept/prompt", "lab:concept/orthogonality", "lab:term/judgment"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_08_snake/ch04.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 4장 구불구불한 몸은 얼마나 길까 — 곡선의 길이 · 뱀 수학 연구실. 뱀 수학 연구실 · creature_math_08_snake, v1.1.", "title_ko": "4장 구불구불한 몸은 얼마나 길까 — 곡선의 길이 · 뱀 수학 연구실", "series_ko": "뱀 수학 연구실 · creature_math_08_snake", "suggestedCitation_ko": "안상선 (2026). 4장 구불구불한 몸은 얼마나 길까 — 곡선의 길이 · 뱀 수학 연구실. 뱀 수학 연구실 · creature_math_08_snake, v1.1.", "language": ["vi"], "translationOf": "ch04.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Viết bởi Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">giới thiệu</a>) · Giám đốc điều hành M-Robo · Hình: GPT image · Engine <a href="js/snake-core.js">snake-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch04.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

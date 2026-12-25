@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch05.html", "en": "ch05.en.html", "zh": "ch05.zh.html", "ja": "ch05.ja.html", "uz": "ch05.uz.html", "ru": "ch05.ru.html", "vi": "ch05.vi.html"}, "cur": "ja", "auto": true, "key": "creature_math_08_snake_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5章 振るだけなのになぜ前に進む？ — 摩擦の非対称 · ヘビ数学研究室</title>
+<meta name="author" content="Ahn Sangsun（株式会社M-Robo 代表）">
+<meta name="description" content="ヘビのうろこは前後にはよく滑り、横にはあまり滑りません。横の摩擦 ÷ 前の摩擦 = r が 1 より大きいときだけ、ヘビは前に進みます。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="5章 揺らすだけなのに、なぜ前へ進むのか — 摩擦の非対称">
+<meta property="og:description" content="ヘビのうろこは前後にはよく滑り、横にはあまり滑りません。横の摩擦 ÷ 前の摩擦 = r が 1 より大きいときだけ、ヘビは前に進みます。">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_08_snake/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "흔들기만 하는데 왜 앞으로 갈까 — 마찰의 비대칭", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "뱀 수학 연구실"}, "teaches": ["이방성 마찰", "벡터 분해", "힘의 평형"], "url": "https://adminmrobo.github.io/creature_math_08_snake/ch05.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="5章 振るだけなのになぜ前に進む？ — 摩擦の非対称 · ヘビ数学研究室">
+<meta name="dc.title" content="5章 振るだけなのになぜ前に進む？ — 摩擦の非対称 · ヘビ数学研究室">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="ヘビ数学研究室 · creature_math_08_snake">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch05.html"><link rel="alternate" hreflang="en" href="ch05.en.html"><link rel="alternate" hreflang="zh-CN" href="ch05.zh.html"><link rel="alternate" hreflang="ja" href="ch05.ja.html"><link rel="alternate" hreflang="uz" href="ch05.uz.html"><link rel="alternate" hreflang="ru" href="ch05.ru.html"><link rel="alternate" hreflang="vi" href="ch05.vi.html"><link rel="alternate" hreflang="x-default" href="ch05.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章の目次"><a href="index.html">ホーム</a><a href="ch01.html">1 正弦波</a><a href="ch02.html">2 進行波</a><a href="ch03.html">3 角度の足し算</a><a href="ch04.html">4 曲線の長さ</a><a href="ch05.html" class=on>5 摩擦の非対称</a><a href="ch06.html">6 最速の曲げ</a><a href="ch07.html">7 曲率</a><a href="practice/">最後の章 練習場</a><a href="playground.html">プレイグラウンド</a></nav>
+<div class="kicker">ヘビ数学研究室 · 5章</div>
+<h1>振るだけなのになぜ前に進む？ — 摩擦の非対称</h1>
+<figure class="hero"><img src="img/scene_03_haru_friction.webp" alt="ハルの前に、なめらかな氷の板と溝のあるマットが並んでいる。氷の上のヘビボットはその場でくねくねし、マットの上のヘビボットはすーっと進む。" width="1200" height="675"><figcaption>ハルの前に、なめらかな氷の板と溝のあるマットが並んでいる。氷の上のヘビボットはその場でくねくねし、マットの上のヘビボットはすーっと進む。</figcaption></figure>
+
+<div class="three">
+  <h3>初めての方へ — この章を3行で</h3>
+  <ol><li><b>何をするか:</b> ヘビのうろこは前後にはよく滑り、横にはあまり滑りません。横の摩擦 ÷ 前の摩擦 = r が 1 より大きいときだけ、ヘビは前に進みます。</li><li><b>なぜ大切か:</b> 体が 45 度に置かれたとき、前に進む割合は (r − 1) ÷ (r + 1) です。r = 1 なら 0、r = 10 なら 0.818 — 摩擦が「同じ」ならその場にとどまります。</li><li><b>現場では:</b> スキーやスケートの刃、オール漕ぎ、そり、車輪付きのヘビ型ロボット、登りスキーの「シール」が同じ原理を使います。</li></ol>
+  <p class="note">コードも数式も知らなくて大丈夫です。Pythonのコードは一番下の折りたたみにあります。</p>
+  <div class="map" aria-label="全体マップ"><span class="">1 正弦波</span><i>→</i><span class="">2 進行波</span><i>→</i><span class="">3 角度の足し算</span><i>→</i><span class="">4 曲線の長さ</span><i>→</i><span class="on">5 摩擦の非対称</span><i>→</i><span class="">6 最速の曲げ</span><i>→</i><span class="">7 曲率</span></div>
+</div>
+<nav class="jump" aria-label="この章の中のリンク"><a href="#situation">① 状況</a><a href="#why">② なぜ</a><a href="#diagram">③ 図</a><a href="#experiment">④ 実験</a><a href="#meaning">⑤ 意味</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ プロンプト</a><a href="#quiz">⑧ 質問</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 状況 — 今日の問い</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>ハルさん、氷の上でヘビが S字にくねくねしたらどうなると思いますか？</div></div><div class="say "><img src="img/cast/haru.png" alt="ハル" width="52" height="52"><div class="b"><span class="who">ハル</span>うーん…滑ってしまって、その場でくねくねするだけだと思います。魚を地面に置いたときみたいに。</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>その通りです。振り方は同じでも地面が違います。何が違うのか、矢印を二つの方向に分けて見てみましょう。</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② なぜこの方法を使うのか</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>なぜこの方法を使うのか</h3>
+      <p><b>問題の状況</b> — 2章の波は尾の方へ流れていきますが、それだけでは体は前に進みません。氷の上では振ってもその場にとどまります。</p>
+      <p><b>前の方法の限界</b> — 「体を振ると前に進む」とだけ書くと、氷・砂・草地でなぜ速さが違うのかを説明できません。</p>
+      <p><b>解き方</b> — うろこが滑る速さを、体の方向（前）の成分と横の成分に分けます。前の成分には小さい摩擦 μt、横の成分には大きい摩擦 μn = r·μt がかかります。体全体の力と回転の力のつり合いが 0 になる速さを解きます。</p>
+      <div class="easy"><b>簡単に言えば</b> スケートの刃は前にはすーっと滑りますが、横にはあまり押し出されません。だから刃を斜めに押すと前に進みます。ヘビのうろこがスケートの刃の役割をしています。</div>
+    </div>
+    <div class="box math">
+      <h3>数式が苦手な助手が代わりに聞きます</h3>
+      <div class="qa"><img src="img/cast/haru.png" alt="ハル"><div><b>ハル</b> (r − 1) ÷ (r + 1) でなぜ r から 1 を引くのですか？ 1 はどういう意味ですか？</div></div>
+      <p class="school">学校の数学で見ると: ベクトルを二つの方向に分ける（cos, sin）、分数式</p>
+      <div class="formula">摩擦 = −(μt · 前の成分 · 前の向き + μn · 横の成分 · 横の向き),  r = μn ÷ μt<br>45 度に置かれた体: 前に進む割合 η = (r − 1) ÷ (r + 1)<br>r = 1 なら η = 0（その場にとどまる）</div>
+      <table class="parts"><tr><th>部品</th><th>読み方と意味</th></tr><tr><td><b>μt</b></td><td>体の方向（前後）に滑るときの摩擦 — 小さい</td></tr><tr><td><b>μn</b></td><td>横に滑るときの摩擦 — 大きい</td></tr><tr><td><b>r</b></td><td>横 ÷ 前。1 なら どちらも同じ氷の上、大きいほどレールの上</td></tr><tr><td><b>r − 1</b></td><td>横と前の「差」。差があるから押す力が生まれる</td></tr></table>
+      <h3 style="margin-top:12px">数字で一度やってみる</h3>
+      <ul class="calc"><li>45 度に置かれたうろこが速さ (1, 0) で滑るとき: 前の成分 <b>0.707</b>、横の成分 <b>0.707</b></li><li>r = 1 → η = 0 ÷ 2 = <b>0</b>,  r = 2 → 1 ÷ 3 = <b>0.333</b>,  r = 3 → <b>0.5</b>,  r = 10 → 9 ÷ 11 = <b>0.818</b></li><li>エンジンで正弦波の体（最大の曲げ 0.8）を回すと、波 1 回で: r = 1 → <b>0</b>、r = 2 → 0.138、r = 10 → <b>0.526</b>、r = 50 → 0.757（体の長さの倍数）</li><li>本物のヘビのうろこは、横の摩擦が前の約 <b>1.8 倍</b>（0.20 ÷ 0.11）です。だからヘビは体の一部を少し持ち上げて重さを移しながら、より上手に進みます</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="ハル"><div><b>ハル</b> 1 は「横と前が同じ」という意味なんですね。そこからどれだけずれているかが r − 1 なんですね。</div></div>
+    </div>
+  </div>
+  <p class="relax">ここで一度止まっても大丈夫です。上の計算は下の実験パネルとPythonコードで同じ値として再び出てきます。</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 図で見る</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="45 度に置かれた体の節に、滑る速さの矢印を前の成分と横の成分に分け、横の成分には大きい摩擦、前の成分には小さい摩擦がかかり、合わせた力が前を向く図。右は r = 1 の氷と r = 10 の溝マットの比較">
+<rect width="860" height="300" fill="#fff"/>
+<defs><marker id="a5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="context-stroke"/></marker></defs>
+<line x1="120" y1="240" x2="300" y2="60" stroke="#2f8f63" stroke-width="22" stroke-linecap="round" opacity=".85"/>
+<text x="250" y="52" font-size="15" fill="#2f8f63">体の節（45度）</text>
+<line x1="210" y1="150" x2="330" y2="150" stroke="#1b2430" stroke-width="3" marker-end="url(#a5)"/><text x="300" y="140" font-size="15" fill="#1b2430">滑り (1, 0)</text>
+<line x1="210" y1="150" x2="270" y2="90" stroke="#2f7fb8" stroke-width="3" marker-end="url(#a5)"/><text x="156" y="96" font-size="14" fill="#2f7fb8">前の成分 0.707</text>
+<line x1="210" y1="150" x2="270" y2="210" stroke="#e2577f" stroke-width="3" marker-end="url(#a5)"/><text x="276" y="226" font-size="14" fill="#e2577f">横の成分 0.707</text>
+<line x1="210" y1="150" x2="190" y2="170" stroke="#2f7fb8" stroke-width="5" marker-end="url(#a5)"/>
+<line x1="210" y1="150" x2="90" y2="30" stroke="#e2577f" stroke-width="5" marker-end="url(#a5)" opacity=".8"/>
+<text x="20" y="22" font-size="14" fill="#e2577f">横の摩擦（r 倍大きい）</text><text x="70" y="196" font-size="14" fill="#2f7fb8">前の摩擦（小さい）</text>
+<g transform="translate(470 40)">
+<rect x="0" y="0" width="360" height="100" rx="12" fill="#eef5fb" stroke="#c9d3dd"/><text x="14" y="26" font-size="15" fill="#2f7fb8">氷の板 r = 1 → η = 0</text>
+<path d="M40 60 c20 -25 40 25 60 0 s40 25 60 0 s40 25 60 0" fill="none" stroke="#2f8f63" stroke-width="6"/><text x="250" y="66" font-size="14" fill="#5b6878">その場でくねくね</text>
+<rect x="0" y="130" width="360" height="100" rx="12" fill="#fff6ea" stroke="#e7cfa6"/><text x="14" y="156" font-size="15" fill="#e0952f">溝マット r = 10 → η = 0.818</text>
+<g stroke="#e7cfa6"><line x1="20" y1="170" x2="20" y2="220"/><line x1="42" y1="170" x2="42" y2="220"/><line x1="64" y1="170" x2="64" y2="220"/><line x1="86" y1="170" x2="86" y2="220"/><line x1="108" y1="170" x2="108" y2="220"/><line x1="130" y1="170" x2="130" y2="220"/><line x1="152" y1="170" x2="152" y2="220"/><line x1="174" y1="170" x2="174" y2="220"/><line x1="196" y1="170" x2="196" y2="220"/><line x1="218" y1="170" x2="218" y2="220"/><line x1="240" y1="170" x2="240" y2="220"/><line x1="262" y1="170" x2="262" y2="220"/><line x1="284" y1="170" x2="284" y2="220"/><line x1="306" y1="170" x2="306" y2="220"/><line x1="328" y1="170" x2="328" y2="220"/></g>
+<path d="M40 195 c20 -25 40 25 60 0 s40 25 60 0 s40 25 60 0" fill="none" stroke="#2f8f63" stroke-width="6"/><line x1="230" y1="195" x2="320" y2="195" stroke="#2f8f63" stroke-width="3" marker-end="url(#a5)"/></g>
+</svg><figcaption>横に滑りにくいほど（r が大きいほど）、摩擦を合わせた力が体を前へ押します。</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 自分で動かしてみる</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>摩擦の比 r を 1 まで下げてみてください。ヘビが振る動きは同じなのに、何が変わりますか？</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="アバボット" width="52" height="52"><div class="b"><span class="who">アバボット</span>摩擦が小さくなれば滑るから、もっと速く進むはずです！ 氷の上は速いじゃないですか。</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="ショウジョウバエ" width="52" height="52"><div class="b"><span class="who">ショウジョウバエ</span>r = 1 にしてみて。速さの読みは何になる？</div></div><div class="say "><img src="img/cast/haru.png" alt="ハル" width="52" height="52"><div class="b"><span class="who">ハル</span>0 です！ 摩擦が「小さい」のではなく「前と横が同じ」なので、押す場所がありません。r を上げるとまた進みます。</div></div></div>
+  <div id="anim" data-hint="왼쪽은 위에서 본 뱀과 마디마다 마찰 화살표(분홍 = 옆, 파랑 = 앞), 오른쪽은 r에 따른 빠르기 그래프입니다." data-alt="흔들기만 하는데 왜 앞으로 갈까 — 마찰의 비대칭 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?ratio=1">3D プレイグラウンドでこの値を変えてみる →</a>
+  <details class="fold"><summary>15秒ショートで見直す <span class="sub">video/shorts/short_ch5.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch5.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="5章 15秒ショート: 質問、実験画面、数字の字幕の3つ"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ この数字が意味すること</h2>
+  <div class="cols"><div><h3>日常でいえば</h3><p>スケートやスキー、そりの刃、パンを切るときに前後にだけよく滑るナイフの刃、毛並みの向きがある毛皮（なでると片方だけなめらか）が「向きごとに違う摩擦」です。</p></div><div><h3>現場では</h3><p>ヘビ型ロボットは、お腹に小さな車輪を付けて横には押し出されず前後にだけ転がるようにします（r を大きくする）。山岳スキーの「シール」、医療用の内視鏡ロボット、配管点検ロボットも同じ原理です。</p></div></div>
+  <div class="limit"><h3>この方法の限界 — ここでは単純に見ました</h3><p>ここでは摩擦が滑る速さに比例すると単純化しました（粘性摩擦）。本物の地面の摩擦は速さによらずほぼ一定の方に近く、ヘビは前・後・横で摩擦が三つとも異なり、体の一部を持ち上げて重さを移します。こうした効果が速さを大きく変えます。</p><p class="kicker" style="margin:6px 0 0">ヘビのうろこの摩擦測定と S字運動のモデル: Hu, D. L., Nirody, J., Scott, T., Shelley, M. J. (2009) The mechanics of slithering locomotion, PNAS 106(25)</p></div>
+  <div class="box" style="margin-top:14px"><h3>参考学習 — 研究室の他の記事から続けて見る</h3><ul><li><a href="https://adminmrobo.github.io/vector_analysis_lab/">ベクトル解析ラボ — 四つの物差しで読む矢印</a> — 矢印を二つの方向に分ける</li><li><a href="https://adminmrobo.github.io/euclidean_space_lab/01_ruler_rooms.html">定規と分度器の部屋 ①編</a> — 重なりの点数（内積）と角度</li></ul><p class="kicker" style="margin:6px 0 0">さらに読む: <a href="https://ahnboat.xyz/articlestudy/">ahnboat.xyz · Article &amp; Study</a> · <a href="https://adminmrobo.github.io/">adminmrobo.github.io</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Pythonで同じ値を確かめる</h2>
+  <p>下のコードは、この章の計算をそのまま写したものです。実際に実行した出力と図を一緒に載せています。</p>
+  <details class="fold"><summary>教材の Python コードで見ると（知らなくても大丈夫です） <span class="sub">python/ch05_friction.py</span></summary><div class="in">
+    <table class="parts"><tr><th>コードの一行</th><th>意味</th></tr><tr><td><code>np.outer(tg, tg) + r * np.outer(nn, nn)</code></td><td>前の向きには摩擦 1、横の向きには摩擦 r をかける「摩擦の表（行列）」</td></tr><tr><td><code>np.linalg.solve(M3, b)</code></td><td>力 2 つ + 回転の力 1 つの合計が 0 になる速さ (Vx, Vy, Ω) を解く</td></tr><tr><td><code>(r - 1) / (r + 1)</code></td><td>45 度に置かれた体が前に進む割合</td></tr></table>
+    <pre class="code"><code># 第5章 摩擦の非対称 — 横の摩擦(μn)が前の摩擦(μt)より大きいと前に進む。
+# 45度に置かれた体: 前に進む割合 η = (r − 1) ÷ (r + 1),  r = μn ÷ μt
+# 実行: python ch05_friction.py  →  ch05_friction.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+v = np.array([1.0, 0.0])                                   # 地面に対して滑る速度
+t = np.array([np.cos(np.pi / 4), np.sin(np.pi / 4)])        # 体の方向(45度)
+n = np.array([-t[1], t[0]])                                # 体に垂直な方向
+print(f&quot;速度 (1, 0) を体の方向と横の方向に分けると: 前 {v@t:.3f}, 横 {v@n:.3f}&quot;)
+for r in (1, 2, 3, 10):
+    print(f&quot;r = {r:&gt;2}: 前に進む割合 η = ({r} − 1) ÷ ({r} + 1) = {(r-1)/(r+1):.3f}&quot;)
+
+# エンジンと同じ計算: 体の長さ1, 節40個, 最大曲げ0.8, 体の上の波1つ, 1秒に1回
+def shape(t, N=40, A=0.8):
+    s = (np.arange(N) + 0.5) / N; th = A * np.sin(2 * np.pi * (s - t))
+    p = -np.c_[np.cumsum(np.cos(th)), np.cumsum(np.sin(th))] / N
+    return p - p.mean(0), np.c_[np.cos(th), np.sin(th)]
+def travel(r, T=3.0, dt=1 / 120):
+    X = np.zeros(2); psi = 0.0; xs = []
+    for k in range(int(T / dt)):
+        P, Tg = shape(k * dt); P2, _ = shape(k * dt + dt); U = (P2 - P) / dt
+        M3 = np.zeros((3, 3)); b = np.zeros(3)
+        for p, tg, u in zip(P, Tg, U):
+            nn = np.array([-tg[1], tg[0]]); M = (np.outer(tg, tg) + r * np.outer(nn, nn)) / 40
+            B = np.array([[1, 0, -p[1]], [0, 1, p[0]]]); M3 += B.T @ M @ B; b -= B.T @ M @ u
+        q = np.linalg.solve(M3, b); R = np.array([[np.cos(psi), -np.sin(psi)], [np.sin(psi), np.cos(psi)]])
+        X = X + R @ q[:2] * dt; psi += q[2] * dt; xs.append(X[0])
+    return (xs[-1] - xs[len(xs) // 3]) / 2                 # 1秒(波1回)に進んだ距離
+res = {r: travel(r) for r in (1, 2, 5, 10, 50)}
+for r, d in res.items(): print(f&quot;エンジン計算 r = {r:&gt;2}: 波1回で体の長さの {abs(d) if abs(d) &lt; 5e-4 else d:.3f} 倍前進&quot;)
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 3.8), dpi=110)
+rs = np.linspace(1, 20, 200); a1.plot(rs, (rs - 1) / (rs + 1), color=&quot;#2f7fb8&quot;); a1.axhline(1, color=&quot;#c9d3dd&quot;, ls=&quot;--&quot;)
+a1.set_xlabel(&quot;friction ratio r = side / forward&quot;); a1.set_ylabel(&quot;efficiency&quot;); a1.set_title(&quot;45-degree body: (r - 1) / (r + 1)&quot;)
+a2.plot(list(res), list(res.values()), &quot;o-&quot;, color=&quot;#e2577f&quot;); a2.set_xscale(&quot;log&quot;)
+a2.set_xlabel(&quot;friction ratio r (log)&quot;); a2.set_ylabel(&quot;advance per wave (body lengths)&quot;); a2.set_title(&quot;Simulated snake (engine)&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch05_friction.png&quot;)
+</code></pre>
+    <h3>実行すると出る出力</h3>
+    <div class="out">Splitting velocity (1, 0) into body and side directions: forward 0.707, side -0.707
+r =  1: forward efficiency η = (1 − 1) ÷ (1 + 1) = 0.000
+r =  2: forward efficiency η = (2 − 1) ÷ (2 + 1) = 0.333
+r =  3: forward efficiency η = (3 − 1) ÷ (3 + 1) = 0.500
+r = 10: forward efficiency η = (10 − 1) ÷ (10 + 1) = 0.818
+Engine calculation r =  1: advance per wave 0.000 body lengths
+Engine calculation r =  2: advance per wave 0.138 body lengths
+Engine calculation r =  5: advance per wave 0.362 body lengths
+Engine calculation r = 10: advance per wave 0.526 body lengths
+Engine calculation r = 50: advance per wave 0.757 body lengths</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_08_snake/blob/main/python/notebooks/ch05_friction.ipynb">Run instantly in Colab (no installation) →</a></p>
+  <figure class="result"><img src="img/py/ch05_friction.webp" alt="It just wiggles, so why does it move forward? — Python run result graph for friction asymmetry" loading="lazy"><figcaption class="kicker">python/ch05_friction.py run result</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ このコードをAIに作らせるには</h2>
+  <div class="prompt"><h3>コードを作るプロンプト</h3><button class="btn copy">プロンプトをコピー</button><pre>Write a calculation in Python (numpy, matplotlib) for 'a snake moving forward due to friction asymmetry.'
+- Split velocity (1, 0) into the forward and side components of the body at 45 degrees (dot product) and print them.
+- For r = 1, 2, 3, 10, print η = (r − 1) ÷ (r + 1) to three decimal places.
+- Simulation: body length 1, 40 segments, segment direction θ = 0.8 × sin(2π(s − t)). Make the center of mass of the body points the origin.
+  Segment velocity = (Vx, Vy) + Ω × (position) + velocity from the changing body shape. Friction = −(forward component × 1 × forward direction + side component × r × side direction).
+  Solve for (Vx, Vy, Ω) as a 3×3 linear system so that the sum of two forces and one torque is zero, and move for 3 seconds in steps of 1/120 s.
+  For each r = 1, 2, 5, 10, 50, print 'distance advanced in one wave (1 second)'.
+- Two plot panels: the curve (r − 1) ÷ (r + 1), and the simulation results (log-scale r axis). Use English for graph labels.</pre></div>
+  <div class="aicheck"><h3>AIの判断コーナー — AIが出したコードでまずここを確認してください</h3><ol><li>If you get forward motion even at r = 1 — you either combined friction into one block without splitting it into forward and side, or you forgot the term for the change in body shape speed. When r = 1, the result must be exactly 0.</li><li>Check whether you dropped the torque (rotation) equation and solved only the two force equations — then the body's unwanted rotation is ignored, and at r = 10 you get a value different from 0.526.</li><li>Check whether you wrote the friction sign as + and thus increased the speed — friction is always opposite to the direction of sliding. If the snake moves backward, check the sign first.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">The list above shows common mistake types when writing this kind of code. To verify, save the AI-generated code as <code>ai.py</code> and compare it against the reference values with <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch05 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 確認クイズ</h2>
+  <div class="quiz" data-right="맞아요. (1 − 1) ÷ (1 + 1) = 0. 옆과 앞이 같으면 밀어 줄 &#x27;차이&#x27;가 없어 제자리입니다." data-wrong="마찰의 크기보다 &#x27;옆과 앞의 차이&#x27;가 중요해요. r = 1을 (r − 1) ÷ (r + 1)에 넣어 보세요."><b>Question 1. On an ice sheet where the side and forward friction are equal (r = 1), what happens when the snake wiggles in an S-shape?</b><div class="opts"><button class="opt" data-ok="0">It moves faster</button><button class="opt" data-ok="1">It wiggles in place</button><button class="opt" data-ok="0">It moves backward</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. (3 − 1) ÷ (3 + 1) = 2 ÷ 4 = 0.5." data-wrong="(r − 1) ÷ (r + 1)에 r = 3을 넣어 보세요."><b>Question 2. Body at 45 degrees, with r = 3. What is the forward efficiency?</b><div class="opts"><button class="opt" data-ok="0">0.333</button><button class="opt" data-ok="1">0.5</button><button class="opt" data-ok="0">0.75</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 바퀴는 앞뒤로 잘 구르고 옆으로는 안 밀려서 r이 아주 커집니다." data-wrong="바퀴가 잘 구르는 방향과 안 구르는 방향을 생각해 보세요."><b>Question 3. Why do we attach wheels to the snake robot's belly that don't roll sideways?</b><div class="opts"><button class="opt" data-ok="0">To increase forward friction</button><button class="opt" data-ok="1">To make the side friction ÷ forward friction (r) large</button><button class="opt" data-ok="0">To reduce weight</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch05.html">Printable worksheet (3 questions · experiment record sheet · AI result check sheet · teacher answers) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">Dr.</span>We found that the larger the side friction, the better it moves. Then is it better for the body to bend more? In the next chapter, we find the 'fastest bend'.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch04.html"><small>← Previous</small>Chapter 4 Length of a curve</a><a class="next" href="ch06.html"><small>Next →</small>Chapter 6 The fastest bend</a></div>
+
+<section id="kg" aria-label="知識索引">
+  <h3>知識索引</h3>
+  <dl><dt>Anisotropic friction</dt><dd>Friction whose magnitude depends on direction. Snake scales have more side friction than forward friction</dd><dt>Vector decomposition</dt><dd>Splitting one arrow into the components along two mutually perpendicular directions (dot product)</dd><dt>Force balance</dt><dd>The sum of forces and the sum of torques are zero — the condition when the speed is constant</dd></dl>
+  <p class="kicker">すべての章の概念と関係は<a href="index.html#export">はじめのページの束</a>から受け取れます。</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch05", "nodes": [{"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm"}, "page": "ch05", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "‖w‖ = √(w₁² + w₂²)"}}, {"id": "lab:concept/model-as-engine", "type": "Concept", "label": {"ko": "엔진 (모델)", "en": "Model as engine"}, "page": "ch05", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch05", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/noise-temperature", "type": "Concept", "label": {"ko": "흔들기(온도)", "en": "Noise / temperature"}, "page": "ch05", "anchor": "#situation", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "rl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "가끔 일부러 아무 숫자로 바꿔 작은 웅덩이를 빠져나오는 것."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch05", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "ch05", "anchor": "#situation", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch05", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/curvature", "type": "Concept", "label": {"ko": "곡률", "en": "Curvature", "ja": "曲率"}, "page": "ch05", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["geom", "math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다."}}, {"id": "lab:concept/vector", "type": "Concept", "label": {"ko": "벡터", "en": "Vector"}, "page": "ch05", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "숫자 한 줄. 데이터 한 행, 가중치, 임베딩"}}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics"}, "page": "ch05", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "ch05", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch05", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/exploration", "type": "Topic", "label": {"ko": "탐험과 활용", "en": "Exploration–exploitation"}, "page": "ch05", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch05", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "ch05", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch05", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch05", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vector-spaces", "type": "Topic", "label": {"ko": "벡터공간", "en": "Vector spaces"}, "page": "ch05", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}], "edges": [{"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/model-as-engine", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/noise-temperature", "p": "lab:broader", "o": "lab:topic/exploration", "anchor": "#situation", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#situation", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/curvature", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:broader", "o": "lab:topic/vector-spaces", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:hasPart", "o": "lab:concept/norm", "anchor": "#why", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/05","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"5장 흔들기만 하는데 왜 앞으로 갈까 — 마찰의 비대칭 · 뱀 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"뱀 수학 연구실 · creature_math_08_snake","schema:about":[{"@id":"lab:concept/norm"},{"@id":"lab:concept/model-as-engine"},{"@id":"lab:concept/prompt"},{"@id":"lab:concept/noise-temperature"},{"@id":"lab:term/judgment"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"‖w‖ = √(w₁² + w₂²)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:concept/model-as-engine","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"엔진 (모델)","@language":"ko"},{"@value":"Model as engine","@language":"en"}],"skos:definition":[{"@value":"판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/noise-temperature","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"흔들기(온도)","@language":"ko"},{"@value":"Noise / temperature","@language":"en"}],"skos:definition":[{"@value":"가끔 일부러 아무 숫자로 바꿔 작은 웅덩이를 빠져나오는 것.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#situation","lab:broader":[{"@id":"lab:topic/exploration"}],"skos:broader":[{"@id":"lab:topic/exploration"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#situation","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/curvature","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"곡률","@language":"ko"},{"@value":"Curvature","@language":"en"}],"skos:definition":[{"@value":"닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/vector","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"벡터","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"숫자 한 줄. 데이터 한 행, 가중치, 임베딩","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/vector-spaces"}],"skos:broader":[{"@id":"lab:topic/vector-spaces"}],"lab:hasPart":[{"@id":"lab:concept/norm"}]},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/exploration","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"탐험과 활용","@language":"ko"},{"@value":"Exploration–exploitation","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/vector-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터공간","@language":"ko"},{"@value":"Vector spaces","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "5章 振るだけなのになぜ前に進む？ — 摩擦の非対称 · ヘビ数学研究室", "number": "05", "series": "ヘビ数学研究室 · creature_math_08_snake", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/norm", "lab:concept/model-as-engine", "lab:concept/prompt", "lab:concept/noise-temperature", "lab:term/judgment"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_08_snake/ch05.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 5장 흔들기만 하는데 왜 앞으로 갈까 — 마찰의 비대칭 · 뱀 수학 연구실. 뱀 수학 연구실 · creature_math_08_snake, v1.1.", "title_ko": "5장 흔들기만 하는데 왜 앞으로 갈까 — 마찰의 비대칭 · 뱀 수학 연구실", "series_ko": "뱀 수학 연구실 · creature_math_08_snake", "suggestedCitation_ko": "안상선 (2026). 5장 흔들기만 하는데 왜 앞으로 갈까 — 마찰의 비대칭 · 뱀 수학 연구실. 뱀 수학 연구실 · creature_math_08_snake, v1.1.", "language": ["ja"], "translationOf": "ch05.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">文・Ahn Sangsun（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">紹介</a>）· 株式会社M-Robo 代表 · 絵：GPT画像 · エンジン <a href="js/snake-core.js">snake-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch05.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

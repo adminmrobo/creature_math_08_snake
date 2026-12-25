@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "vi", "auto": true, "key": "creature_math_08_snake_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương cuối · Sổ tay thực hành · Phòng thí nghiệm toán rắn</title>
+<meta name="author" content="Ahn Sangsun (Giám đốc điều hành M-Robo)">
+<meta name="description" content="Đội cứu hộ rắn robot, Studio hoạt hình, kho hàng — sổ tay để tự vận hành toán rắn trong các cơ sở kinh doanh ảo">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Sổ tay thực hành · Phòng thí nghiệm toán rắn">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_08_snake/img/og_cover.jpg">
+<link rel="icon" href="../img/favicon.svg">
+<link rel="stylesheet" href="../css/lab.css">
+<style>
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:18px 0 6px; }
+  .tabs a { text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:7px 14px; color:var(--ink); font-size:14px; }
+  .tabs a.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .sit { border:1px solid var(--line); background:var(--soft); border-radius:14px; padding:16px 18px; margin:16px 0; }
+  .sit h2 { margin:0 0 6px; font-size:19px; }
+  .ctlgrid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0; }
+  @media (max-width:760px){ .ctlgrid { grid-template-columns:1fr; } }
+  .ctlbox { border-radius:14px; padding:14px 16px; min-width:0; }
+  .ctlbox.env { background:#eef8f2; border:1px solid #cfe9da; }
+  .ctlbox.dec { background:#eef5fb; border:1px solid #d5e5f3; }
+  .ctlbox h3 { font-size:14px; margin:0 0 4px; }
+  .ctlbox label { display:flex; justify-content:space-between; font-size:13.5px; margin-top:8px; }
+  .ctlbox label .v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .ctlbox.env label .v { color:var(--ok); }
+  .ctlbox input[type=range] { width:100%; }
+  .ctlbox.env input { accent-color:var(--ok); } .ctlbox.dec input { accent-color:var(--accent); }
+  .cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:14px 0; }
+  @media (max-width:760px){ .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .card { border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-width:0; }
+  .card small { display:block; color:var(--sub); font-size:12px; line-height:1.4; }
+  .card b { font-size:20px; font-family:ui-monospace,monospace; }
+  .card.good { border-color:#bfe3cf; background:#f2faf5; } .card.good b { color:var(--ok); }
+  .card.bad { border-color:#f3d6de; background:#fdf6f8; } .card.bad b { color:#c2416b; }
+  .graphs { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:760px){ .graphs { grid-template-columns:1fr; } }
+  .graphs figure { margin:0; border:1px solid var(--line); border-radius:12px; padding:10px; min-width:0; }
+  .graphs svg { width:100%; height:auto; display:block; }
+  .graphs figcaption { font-size:12.5px; color:var(--sub); margin-top:4px; }
+  .missions { list-style:none; padding:0; margin:10px 0; }
+  .missions li { border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; display:flex; gap:10px; align-items:flex-start; }
+  .missions li .st { flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:13px; border:2px solid var(--line); color:var(--sub); }
+  .missions li.pass { border-color:#bfe3cf; background:#f2faf5; }
+  .missions li.pass .st { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .missions li small { display:block; color:var(--sub); font-size:12.5px; }
+  .back { font-size:14px; }
+  .wrapup { border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-top:56px; }
+</style>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Danh sách chương">
+  <a href="../index.html">Trang chủ</a><a href="../ch01.html">1 Sóng sin</a><a href="../ch02.html">2 Sóng chạy</a><a href="../ch03.html">3 Cộng góc</a><a href="../ch04.html">4 Độ dài đường cong</a><a href="../ch05.html">5 Ma sát bất đối xứng</a><a href="../ch06.html">6 Uốn nhanh nhất</a><a href="../ch07.html">7 Độ cong</a><a class="on" href="./">Sổ tay chương cuối</a><a href="../playground.html">Sân chơi</a>
+</nav>
+<div class="kicker">Phòng thí nghiệm toán rắn · Chương cuối</div>
+<h1>Sổ tay thực hành — vận hành cơ sở kinh doanh bằng toán rắn</h1>
+<p class="lead">Bạn sẽ dùng trực tiếp các phép tính đã học trong ba cơ sở kinh doanh ảo. Hộp xanh lá là <b>điều kiện môi trường</b> không đổi được, hộp xanh dương là <b>quyết định</b> bạn đặt ra. Nhiệm vụ chỉ được chấm sau khi bạn tự thay đổi giá trị.</p>
+
+<div class="tabs" role="tablist">
+  <a href="#rescue" data-tab="rescue">① Đội cứu hộ rắn robot</a>
+  <a href="#studio" data-tab="studio">② Studio hoạt hình</a>
+  <a href="#depot" data-tab="depot">③ Tìm đường kho hàng</a>
+</div>
+
+<div id="scene"></div>
+
+<div class="wrapup">
+  <h2>Câu hỏi chung của ba cảnh</h2>
+  <p>Ở cả ba nơi, ta đều thấy: "cứ đẩy về phía trông có vẻ tốt đến cùng thì lại gây vấn đề ở chỗ khác". Ở đội cứu hộ, uốn thân mạnh hơn lại làm chậm đi; ở studio, chỉ tăng biên độ thì trên cùng một thân có thêm nhiều chữ S và vượt làn; ở kho hàng, rẽ quá gắt thì đâm vào tường. Thói quen kiểm tra xem kết luận có còn đúng khi môi trường đổi hay không cũng chính là thứ bạn dùng để đánh giá những con số AI đưa ra.</p>
+  <p class="relax">Các con số trong sổ tay này là ví dụ phục vụ giáo dục. Không phải khuyến nghị thiết kế robot cứu hộ, sản xuất hoạt hình hay tự động hóa kho vận thực tế. Mô hình được làm đơn giản như đã nêu ở từng chương (ma sát tỉ lệ với tốc độ, thân zigzag với các góc giống nhau, mặt sàn phẳng).</p>
+</div>
+
+<footer class="foot">Viết bởi Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">giới thiệu</a>) · Giám đốc điều hành M-Robo · Ghi chép chỉ lưu trên tab này, không lưu lại.</footer>
+</main>
+
+<script type="module">
+import { MiniSnake } from '../js/anim/common.js';
+import { curveLength } from '../js/snake-core.js';
+const CAST = { doctor: ['Tiến sĩ', '../img/cast/doctor.png', 'doctor'], bot: ['AbaBot', '../img/cast/jupanbot.png', 'bot'], fly: ['Ruồi giấm', '../img/cast/fruitfly.png', 'fly'],
+  haru: ['Haru', '../img/cast/haru.png', ''], sia: ['Sia', '../img/cast/sia.png', ''], moa: ['Moa', '../img/cast/moa.png', ''] };
+const f = (x, d = 2) => (Math.abs(x) < 1e-9 ? 0 : x).toFixed(d);
+const big = x => Math.round(x).toLocaleString();
+
+// ── 작은 SVG 선 그래프 ───────────────────────────────────
+function chart({ w = 420, h = 240, xs, series, xmin, xmax, ymin, ymax, marks = [], vlines = [], bands = [], xlabel = '', ylabel = '', zero = false }) {
+  const L = 44, R = 12, T = 14, B = 34, X = x => L + (x - xmin) / (xmax - xmin) * (w - L - R), Y = y => T + (1 - (y - ymin) / (ymax - ymin)) * (h - T - B);
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Biểu đồ ${ylabel}"><rect width="${w}" height="${h}" fill="#fff"/>`;
+  for (const b of bands) s += `<rect x="${X(b[0])}" y="${T}" width="${Math.max(0, X(b[1]) - X(b[0]))}" height="${h - T - B}" fill="${b[2] || '#2e9d6a'}" opacity=".12"/>`;
+  s += `<line x1="${L}" y1="${h - B}" x2="${w - R}" y2="${h - B}" stroke="#c9d3dd"/><line x1="${L}" y1="${T}" x2="${L}" y2="${h - B}" stroke="#c9d3dd"/>`;
+  if (zero && ymin < 0 && ymax > 0) s += `<line x1="${L}" y1="${Y(0)}" x2="${w - R}" y2="${Y(0)}" stroke="#9bb7cc" stroke-dasharray="4 4"/>`;
+  for (const v of vlines) s += `<line x1="${X(v.x)}" y1="${T}" x2="${X(v.x)}" y2="${h - B}" stroke="${v.c}" stroke-dasharray="5 4"/><text x="${X(v.x) + 4}" y="${T + 12}" font-size="11" fill="${v.c}">${v.t}</text>`;
+  for (const sr of series) s += `<polyline fill="none" stroke="${sr.c}" stroke-width="2.2" points="${xs.map((x, i) => `${X(x).toFixed(1)},${Y(Math.max(ymin, Math.min(ymax, sr.y[i]))).toFixed(1)}`).join(' ')}"/>`;
+  for (const m of marks) s += `<circle cx="${X(m.x)}" cy="${Y(Math.max(ymin, Math.min(ymax, m.y)))}" r="${m.r || 6}" fill="${m.c}" stroke="#fff" stroke-width="2"/>${m.t ? `<text x="${X(m.x) > w - 90 ? X(m.x) - 8 : X(m.x) + 8}" y="${Y(Math.max(ymin, Math.min(ymax, m.y))) - 8}" font-size="11.5" fill="${m.c}" text-anchor="${X(m.x) > w - 90 ? 'end' : 'start'}">${m.t}</text>` : ''}`;
+  s += `<text x="${w - R}" y="${h - 8}" font-size="11.5" fill="#5b6878" text-anchor="end">${xlabel}</text><text x="${L}" y="${T - 2}" font-size="11.5" fill="#5b6878">${ylabel}</text>`;
+  s += `<text x="${L - 6}" y="${Y(ymax) + 10}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymax, 2)}</text><text x="${L - 6}" y="${Y(ymin)}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymin, 2)}</text>`;
+  s += `<text x="${L}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3">${f(xmin, 2)}</text><text x="${w - R}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(xmax, 2)}</text>`;
+  return s + '</svg>';
+}
+
+// ── 장면 ① 뱀 로봇 구조대 (5장·6장) ─────────────────────
+// 몸 길이 1 m 뱀 로봇. 물결 한 번에 몸이 몸 길이만큼 미끄러져 지나감 → 빠르기 = f × 1 m × v(θ, r)
+const vRatio = (deg, r) => { const t = deg * Math.PI / 180, c = Math.cos(t), s = Math.sin(t); return c * (r - 1) * s * s / (c * c + r * s * s); };
+const DIST = 30, TLIM = 120, WMAX = 3.0;          // 거리 30 m, 120초 안, 관절 각속도 한도 3 rad/s
+const RESCUE = {
+  id: 'rescue', title: '① Đội cứu hộ rắn robot', learn: [['../ch05.html', 'Ch.5 Ma sát bất đối xứng'], ['../ch06.html', 'Ch.6 Uốn nhanh nhất']],
+  situation: `Hãy đưa một con rắn robot dài 1 m vào khe hở của tòa nhà đổ nát để tới tín hiệu cầu cứu cách ${DIST} m trong vòng ${TLIM} giây. Tốc độ quay của khớp motor không được vượt quá ${WMAX} radian mỗi giây (tốc độ góc khớp = 2π × f × độ uốn). Với cài đặt hiện tại (uốn 75 độ, lắc 0,3 lần mỗi giây) thì quá chậm. Hãy chọn độ uốn và số lần lắc.`,
+  env: [{ k: 'r', label: 'Tỉ lệ ma sát r của nền (bên ÷ trước)', min: 1.5, max: 30, step: 0.5, v: 6, d: 1 },
+        { k: 'dist', label: 'Khoảng cách tới tín hiệu cứu hộ (m)', min: 15, max: 45, step: 1, v: DIST, d: 0 }],
+  dec: [{ k: 'deg', label: 'Góc uốn thân θ (độ)', min: 5, max: 85, step: 1, v: 75, d: 0 },
+        { k: 'f', label: 'Số lần lắc mỗi giây f', min: 0.05, max: 1.5, step: 0.05, v: 0.3 }],
+  compute(v) {
+    const vr = vRatio(v.deg, v.r), speed = v.f * vr, time = speed > 0 ? v.dist / speed : Infinity, w = 2 * Math.PI * v.f * v.deg * Math.PI / 180;
+    const ok = time <= TLIM && w <= WMAX;
+    const xs = [], ys = []; for (let d = 0; d <= 90; d += 1) { xs.push(d); ys.push(vRatio(d, v.r)); }
+    let best = 0, bv = 0; ys.forEach((y, i) => { if (y > bv) { bv = y; best = xs[i]; } });
+    const fx = [], ft = [], fw = []; for (let q = 0.05; q <= 1.5001; q += 0.05) { fx.push(q); ft.push(Math.min(400, v.dist / Math.max(1e-6, q * vr))); fw.push(2 * Math.PI * q * v.deg * Math.PI / 180); }
+    const fmax = WMAX / (2 * Math.PI * v.deg * Math.PI / 180);
+    return {
+      res: { ok, time, w, vr, speed },
+      cards: [
+        { l: `Thời gian đến (${TLIM} giây trở xuống)`, v: isFinite(time) ? f(time, 0) + 'G' : 'Không tới được', good: time <= TLIM },
+        { l: `Tốc độ góc khớp (dưới ${WMAX} rad/s)`, v: f(w, 2), good: w <= WMAX },
+        { l: 'Tốc độ = f × v(θ, r)', v: f(speed, 3) + ' m/s', good: ok },
+        { l: `Độ uốn nhanh nhất trên nền này`, v: best + 'độ', good: Math.abs(v.deg - best) <= 10 },
+      ],
+      g1: chart({ xs, series: [{ c: '#2f7fb8', y: ys }], xmin: 0, xmax: 90, ymin: 0, ymax: Math.max(0.3, bv * 1.2), marks: [{ x: v.deg, y: vr, c: '#e2577f', t: 'Lựa chọn của bạn' }, { x: best, y: bv, c: '#e0952f', r: 4, t: 'đỉnh ' + best + 'độ' }], xlabel: 'Góc uốn (độ)', ylabel: 'Tỉ lệ tốc độ v(θ, r)' }),
+      g1c: `Cứu hộ: công thức ở chương 6 v(θ) = cos θ·(r − 1)·sin²θ ÷ (cos²θ + r·sin²θ). Với r = ${f(v.r, 1)} thì nhanh nhất ở ${best} độ.`,
+      g2: chart({ xs: fx, series: [{ c: '#e0952f', y: ft }], xmin: 0.05, xmax: 1.5, ymin: 0, ymax: 400, bands: [[0.05, Math.min(1.5, fmax), '#2e9d6a']], vlines: [{ x: Math.min(1.5, fmax), c: '#2e9d6a', t: 'Giới hạn motor' }],
+        marks: [{ x: v.f, y: Math.min(400, time), c: '#e2577f', t: f(Math.min(999, time), 0) + 'G' }], xlabel: 'Số lần lắc mỗi giây f', ylabel: 'Thời gian đến (giây) · Xanh = vùng motor chịu được' }),
+      g2c: `Kết quả: uốn lớn thì giới hạn motor (mép xanh) dịch sang trái nên không tăng được f. Phải chọn độ uốn và số lần lắc cùng lúc.`,
+      talk: [
+        ['doctor', ok ? `Tới đích sau ${f(time, 0)} giây. Motor cũng chịu được ${f(w, 2)} rad/s.` : w > WMAX ? `Khớp phải quay ${f(w, 2)} rad/s. Giảm độ uốn thì cùng một motor có thể lắc nhiều hơn.` : `Mất ${isFinite(time) ? f(time, 0) + '초' : '끝없이'} để tới. Hãy xem độ uốn có xa đỉnh (${best} độ) quá không.`],
+        ['haru', `Báo cáo: tốc độ ${f(v.f, 2)} × ${f(vr, 3)} = ${f(speed, 3)} m/s, ${f(v.dist, 0)} m ÷ tốc độ = ${isFinite(time) ? f(time, 0) : '∞'} giây.`],
+        ['fly', v.deg >= 70 ? 'Uốn nhiều trông mạnh mẽ mà. Nhưng trên biểu đồ tỉ lệ tốc độ, điểm của bạn đang ở đâu?' : 'Cứ để motor chạy hết cỡ là được mà. Thử đặt f = 1,5 xem.'],
+        ['bot', v.r < 3 ? 'Nếu nền trơn thì cứ lắc mạnh hơn là được!' : 'Uốn 85 độ là mạnh nhất!'],
+      ],
+    };
+  },
+  missions: [
+    { t: 'Tới tín hiệu cứu hộ đúng giờ', s: `Dưới ${TLIM} giây, tốc độ góc khớp dưới ${WMAX} rad/s`, check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v, time: r.time }; return r.ok; } },
+    { t: 'Quan sát bẫy: uốn nhiều hơn thì chậm hơn', s: 'Giữ nguyên số lần lắc đã đạt, chỉ tăng độ uốn lên trên 25 độ và xem thời gian đến tăng ít nhất 1,3 lần',
+      check: (v, r, st) => !!st.m1 && Math.abs(v.f - st.m1.f) < 1e-9 && v.r === st.m1.r && v.deg >= st.m1.deg + 25 && r.time >= 1.3 * st.m1.time },
+    { t: 'Khi điều kiện đổi: làm lại trên nền trơn', s: 'Đổi tỉ lệ ma sát xuống dưới một nửa lúc thành công đầu tiên rồi lại giữ điều kiện của nhiệm vụ đầu',
+      check: (v, r, st) => !!st.m1 && v.r <= st.m1.r / 2 + 1e-9 && r.ok },
+  ],
+};
+
+// ── 장면 ② 애니메이션 스튜디오 (1·2·3·4장) ─────────────────
+// 몸 길이 1인 뱀 캐릭터를 y = A·sin(2πx ÷ λ)로 그림. 몸에 들어가는 S자 수 = 1 ÷ (λ × 곡선 길이 비)
+const LANE = 0.2, FPS = 24;
+const STUDIO = {
+  id: 'studio', title: '② Studio hoạt hình', learn: [['../ch01.html', 'Ch.1 Sóng sin'], ['../ch02.html', 'Ch.2 Sóng chạy'], ['../ch04.html', 'Ch.4 Độ dài đường cong']],
+  situation: `Nhân vật rắn trong phim hoạt hình (độ dài thân 1) bò qua lối đi hẹp trên màn hình. Yêu cầu của đạo diễn: thân phải có khoảng 1,5–2,5 chữ S, thân phải nằm trong bề rộng lối đi (${LANE}), và mỗi khung hình đỉnh sóng không được nhảy quá 1/8 bước sóng để không bị nhấp nháy. Vì độ dài thân cố định bằng 1, đổi biên độ cũng đổi số chữ S (Ch.4).`,
+  env: [{ k: 'lane', label: 'Bề rộng lối đi', min: 0.1, max: 0.4, step: 0.01, v: LANE },
+        { k: 'fps', label: 'Số khung hình mỗi giây', min: 8, max: 30, step: 1, v: FPS, d: 0 }],
+  dec: [{ k: 'A', label: 'Biên độ A', min: 0.01, max: 0.2, step: 0.005, v: 0.12, d: 3 },
+        { k: 'lam', label: 'Bước sóng λ', min: 0.15, max: 1, step: 0.01, v: 0.3 },
+        { k: 'f', label: 'Số lần lắc mỗi giây f', min: 0.2, max: 6, step: 0.1, v: 4, d: 1 }],
+  compute(v) {
+    const per = v.lam * curveLength(v.A / v.lam, 1, 400), waves = 1 / per, width = 2 * v.A, hop = v.lam * v.f / v.fps, hopLim = v.lam / 8;
+    const okW = waves >= 1.5 && waves <= 2.5, okL = width <= v.lane, okH = hop <= hopLim, ok = okW && okL && okH;
+    // 구조: 몸 그림
+    const W = 420, H = 240, X = x => 30 + x * 360 / Math.max(0.4, waves * v.lam), Y = y => 120 - y * 360;
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Nhân vật rắn có chiều dài thân bằng 1 và bề rộng đường"><rect width="${W}" height="${H}" fill="#fff"/>`;
+    svg += `<rect x="20" y="${Y(v.lane / 2)}" width="${W - 40}" height="${v.lane * 360}" fill="#f3efe4" stroke="#e7cfa6"/>`;
+    let pts = '', L = 0, px = 0, py = 0;
+    for (let i = 0; i <= 400 && L < 1; i++) { const x = i / 400 * waves * v.lam * 1.2, y = v.A * Math.sin(2 * Math.PI * x / v.lam); if (i) L += Math.hypot(x - px, y - py); px = x; py = y; if (L <= 1) pts += `${X(x).toFixed(1)},${Y(y).toFixed(1)} `; }
+    svg += `<polyline points="${pts}" fill="none" stroke="#2f8f63" stroke-width="9" stroke-linecap="round"/><circle cx="${X(0)}" cy="${Y(0)}" r="8" fill="#2f8f63"/>`;
+    svg += `<text x="24" y="20" font-size="12" fill="#5b6878">Dải màu cát = bề rộng đường ${f(v.lane, 2)} · ${f(waves, 2)} chữ S</text></svg>`;
+    const ax = [], aw = []; for (let a = 0.01; a <= 0.2001; a += 0.005) { ax.push(a); aw.push(1 / (v.lam * curveLength(a / v.lam, 1, 200))); }
+    return {
+      res: { ok, waves, width, hop },
+      cards: [
+        { l: 'Số chữ S nhìn thấy trên thân (1,5~2,5)', v: f(waves, 2) + 'lần', good: okW },
+        { l: `Bề rộng thân 2A (không quá bề rộng đường ${f(v.lane, 2)})`, v: f(width, 3), good: okL },
+        { l: `Mỗi khung hình đỉnh sóng dịch chuyển (tối đa λ ÷ 8 = ${f(hopLim, 3)})`, v: f(hop, 3), good: okH },
+        { l: 'Tốc độ sóng c = λ × f', v: f(v.lam * v.f, 2), good: ok },
+      ],
+      g1: svg, g1c: 'Cấu trúc: nhân vật có thân được vẽ với chiều dài là 1. Khi tăng biên độ, cùng một thân sẽ chứa nhiều chữ S hơn, khít hơn (chương 4).',
+      g2: chart({ xs: ax, series: [{ c: '#2f7fb8', y: aw }], xmin: 0.01, xmax: 0.2, ymin: 0, ymax: Math.max(3, ...aw.slice(0, 30)), bands: [[0.01, Math.min(0.2, v.lane / 2), '#2e9d6a']], vlines: [{ x: Math.min(0.2, v.lane / 2), c: '#2e9d6a', t: 'Kết thúc bề rộng đường' }],
+        marks: [{ x: v.A, y: waves, c: '#e2577f', t: 'Lựa chọn của bạn' }], xlabel: 'Biên độ A', ylabel: `Số chữ S (λ = ${f(v.lam, 2)}) · Xanh lá = trong đường` }),
+      g2c: `Thành tích: chiều dài thân 1 ÷ (chiều dài đường cong của một bước sóng) = số chữ S nhìn thấy. Phải nằm trong khoảng 1,5~2,5 và nằm trong vùng xanh lá.`,
+      talk: [
+        ['doctor', ok ? `${f(waves, 2)} chữ S, bề rộng ${f(width, 3)}, mỗi khung hình dịch chuyển ${f(hop, 3)}. Đã đáp ứng hết yêu cầu của giám sát.` : !okH ? `Mỗi khung hình đỉnh sóng nhảy ${f(hop, 3)} nên có thể trông như sóng đang chạy ngược. Hãy giảm c = λ × f.` : !okL ? `Bề rộng thân ${f(width, 3)} lớn hơn bề rộng đường.` : `Chỉ nhìn thấy ${f(waves, 2)} chữ S. Hãy điều chỉnh bước sóng và biên độ để đạt khoảng 1,5~2,5.`],
+        ['moa', `Báo cáo. Chiều dài đường cong của một bước sóng là ${f(per, 3)}, chiều dài thân là 1, nên có ${f(waves, 2)} chữ S.`],
+        ['fly', v.A >= 0.1 ? 'Chỉ tăng biên độ thì sẽ giống rắn hơn chứ? Vừa nhìn thẻ số chữ S vừa tăng biên độ đi.' : 'Lắc càng nhanh càng sống động đúng không? Thử kéo f lên hết cỡ.'],
+        ['bot', 'Số khung hình mỗi giây không quan trọng! Chỉ cần tốc độ sóng đúng là được!'],
+      ],
+    };
+  },
+  missions: [
+    { t: 'Đáp ứng yêu cầu của giám sát', s: '1,5~2,5 chữ S, bề rộng thân ≤ bề rộng đường, mỗi khung hình đỉnh dịch ≤ λ ÷ 8', check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v, waves: r.waves }; return r.ok; } },
+    { t: 'Quan sát bẫy: chỉ tăng biên độ thì chữ S tăng lên', s: 'Sau khi đạt, giữ nguyên bước sóng và chỉ tăng biên độ lên ít nhất 1,5 lần, rồi quan sát số chữ S nhìn thấy giảm (thân không đủ dài) và rắn vượt ra khỏi đường.',
+      check: (v, r, st) => !!st.m1 && Math.abs(v.lam - st.m1.lam) < 1e-9 && v.A >= 1.5 * st.m1.A && r.waves < st.m1.waves && r.width > v.lane },
+    { t: 'Ngay cả khi điều kiện thay đổi: 12 khung hình mỗi giây', s: 'Đổi số khung hình vẽ mỗi giây xuống 12 hoặc thấp hơn, rồi đạt lại ba điều kiện', check: (v, r) => v.fps <= 12 && r.ok },
+  ],
+};
+
+// ── 장면 ③ 물류 창고 길 찾기 (7장·5장) ───────────────────
+// L자 통로: 곧은 길 → 반지름 Rc인 왼쪽 굽은 길 → 곧은 길. 앞 0.8 m 지점을 따라가며 곡률 b = k × 방향 차이
+function pathPoint(s, Rc) {   // 중심선의 길이 s 지점
+  const A = 5, Q = Math.PI * Rc / 2;
+  if (s <= A) return [s - 1, 0, 0];
+  if (s <= A + Q) { const a = (s - A) / Rc; return [4 + Rc * Math.sin(a), Rc - Rc * Math.cos(a), a]; }
+  return [4 + Rc, Rc + (s - A - Q), Math.PI / 2];
+}
+function nearestS(x, y, Rc, s0) { let bs = s0, bd = 1e9; for (let s = Math.max(0, s0 - 0.5); s <= s0 + 1.5; s += 0.02) { const [px, py] = pathPoint(s, Rc), d = Math.hypot(px - x, py - y); if (d < bd) { bd = d; bs = s; } } return [bs, bd]; }
+function simDepot(v) {
+  const sn = new MiniSnake({ freq: 1, ratio: v.r, steer: v.k, maxBend: v.maxB, amp: 0.8 });
+  sn.reset(-0.6, 0, 0);
+  const total = 5 + Math.PI * v.Rc / 2 + 4, dt = 1 / 15; let s = 0, maxDev = 0, t = 0; const path = [];
+  for (; t < 80; t += dt) {
+    const [ns, d] = nearestS(sn.w.x[0], sn.w.y[0], v.Rc, s); s = ns; if (t > 1) maxDev = Math.max(maxDev, d);
+    const [tx, ty] = pathPoint(Math.min(total + 2, s + 0.8), v.Rc); sn.target = { x: tx, y: ty };
+    sn.step(dt, 3); if (path.length < 2000 && Math.round(t / dt) % 2 === 0) path.push([sn.w.x[0], sn.w.y[0]]);
+    if (s >= total) break;
+  }
+  return { time: t, maxDev, done: s >= total, path, total };
+}
+const DEPOT = {
+  id: 'depot', title: '③ Tìm đường trong kho hàng', learn: [['../ch07.html', 'Chương 7 độ cong'], ['../ch05.html', 'Ch.5 Ma sát bất đối xứng']],
+  situation: 'Robot rắn (chiều dài thân 1 m) kéo hàng đi qua lối đi hình chữ L giữa các kệ kho. Nó nhìn điểm trên đường tâm cách 0,8 m phía trước, rẽ theo độ cong b = k × (chênh lệch hướng), và độ cong có giới hạn. Hiện tại nó không vào được góc và đâm vào kệ. Hãy làm sao để đầu robot lệch khỏi tâm lối đi nhỏ hơn một nửa bề rộng lối và đến cuối lối trong 40 giây.',
+  env: [{ k: 'Rc', label: 'Bán kính góc rẽ (m)', min: 0.6, max: 3, step: 0.1, v: 1.2, d: 1 },
+        { k: 'wid', label: 'Bề rộng lối đi (m)', min: 0.8, max: 2.5, step: 0.1, v: 1.0, d: 1 },
+        { k: 'r', label: 'Tỉ số ma sát nền r', min: 3, max: 30, step: 1, v: 12, d: 0 }],
+  dec: [{ k: 'k', label: 'Mức độ rẽ k', min: 0, max: 5, step: 0.1, v: 0.6, d: 1 },
+        { k: 'maxB', label: 'Giới hạn độ cong (1 ÷ m)', min: 0.1, max: 4, step: 0.1, v: 0.5, d: 1 }],
+  compute(v) {
+    const R = simDepot(v), ok = R.done && R.time <= 40 && R.maxDev <= v.wid / 2;
+    const W = 420, H = 240, Sx = 26, X = x => 40 + (x + 1) * Sx, Y = y => 220 - y * Sx;
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Lối đi chữ L và đường đi của đầu robot rắn"><rect width="${W}" height="${H}" fill="#fff"/>`;
+    let mid = ''; for (let s = 0; s <= R.total; s += 0.1) { const [px, py] = pathPoint(s, v.Rc); mid += `${X(px).toFixed(1)},${Y(py).toFixed(1)} `; }
+    svg += `<polyline points="${mid}" fill="none" stroke="#f3efe4" stroke-width="${v.wid * Sx}" stroke-linejoin="round"/><polyline points="${mid}" fill="none" stroke="#c9d3dd" stroke-dasharray="4 4"/>`;
+    svg += `<polyline points="${R.path.map(q => `${X(q[0]).toFixed(1)},${Y(q[1]).toFixed(1)}`).join(' ')}" fill="none" stroke="${ok ? '#2e9d6a' : '#e2577f'}" stroke-width="2"/>`;
+    svg += `<text x="230" y="40" font-size="12" fill="#5b6878">Màu cát = lối đi, đường = đường đầu đã đi</text><text x="230" y="58" font-size="12" fill="#5b6878">Bán kính góc ${f(v.Rc, 1)} → độ cong cần ${f(1 / v.Rc, 2)}</text></svg>`;
+    const kx = [], kd = []; for (let k = 0.2; k <= 5.01; k += 0.4) { const q = simDepot({ ...v, k }); kx.push(k); kd.push(Math.min(3, q.done ? q.maxDev : 3)); }
+    return {
+      res: { ok, ...R },
+      cards: [
+        { l: 'Đến cuối lối (trong 40 giây)', v: R.done ? f(R.time, 1) + 'G' : 'Không tới được', good: R.done && R.time <= 40 },
+        { l: `Lệch xa nhất khỏi tâm (≤ ${f(v.wid / 2, 2)} m)`, v: f(R.maxDev, 2) + ' m', good: R.maxDev <= v.wid / 2 },
+        { l: 'Độ cong cần ở góc 1 ÷ Rc', v: f(1 / v.Rc, 2), good: v.maxB >= 1 / v.Rc },
+        { l: 'Bán kính vòng nhỏ nhất 1 ÷ giới hạn', v: f(1 / v.maxB, 2) + ' m', good: 1 / v.maxB <= v.Rc },
+      ],
+      g1: svg, g1c: 'Cấu trúc: đường đầu robot đã đi qua. Nếu giới hạn độ cong nhỏ hơn 1 ÷ bán kính góc, robot sẽ bị đẩy ra ngoài ở góc.',
+      g2: chart({ xs: kx, series: [{ c: '#e0952f', y: kd }], xmin: 0.2, xmax: 5, ymin: 0, ymax: 3, bands: [], vlines: [], marks: [{ x: v.k, y: Math.min(3, R.done ? R.maxDev : 3), c: '#e2577f', t: 'Lựa chọn của bạn' }, { x: 0.2, y: v.wid / 2, c: '#2e9d6a', r: 4, t: 'Tới tường: ' + f(v.wid / 2, 2) }],
+        xlabel: 'Mức độ rẽ k', ylabel: 'Lệch xa nhất khỏi tâm (m, nếu không đi tới được thì 3)' }),
+      g2c: 'Thành tích: nếu k quá nhỏ, robot rẽ góc quá rộng; nếu quá lớn, nó lắc trái phải như vồ mồi quá đà (chương 7). Phải nằm dưới khoảng cách tới tường (chấm xanh lá).',
+      talk: [
+        ['doctor', ok ? `Đến nơi sau ${f(R.time, 1)} giây, lệch xa nhất ${f(R.maxDev, 2)} m. Rẽ bên trong lối đi rất tốt.` : v.maxB < 1 / v.Rc ? `Với giới hạn độ cong ${f(v.maxB, 1)} thì không thể rẽ với bán kính ${f(1 / v.maxB, 2)} m. Góc là ${f(v.Rc, 1)} m.` : `Khoảng lệch xa nhất là ${f(R.maxDev, 2)} m. Hãy nhìn hình đường đi để xem lệch ở đâu.`],
+        ['sia', `Báo cáo. Độ cong cần là 1 ÷ ${f(v.Rc, 1)} = ${f(1 / v.Rc, 2)}, giới hạn ${f(v.maxB, 1)}, k = ${f(v.k, 1)}.`],
+        ['fly', v.k >= 3.5 ? 'Giật mạnh thì đi nhanh hơn đúng không? Nhưng trên đoạn thẳng đầu robot chuyển động thế nào?' : 'Nếu kéo giới hạn độ cong lên hết và k cũng tối đa thì xong chứ gì?'],
+        ['bot', 'Độ cong càng lớn càng tốt! Bán kính càng nhỏ càng nhanh!'],
+      ],
+    };
+  },
+  missions: [
+    { t: 'Rẽ góc và đi đến cuối lối', s: 'Trong 40 giây, lệch khỏi tâm ≤ bề rộng lối ÷ 2', check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v, dev: r.maxDev }; return r.ok; } },
+    { t: 'Quan sát bẫy: rẽ quá gắt thì lắc', s: 'Sau khi đạt, chỉ nâng k lên ít nhất 4,5 và quan sát khoảng lệch tăng so với ban đầu',
+      check: (v, r, st) => !!st.m1 && v.k >= 4.5 && Math.abs(v.maxB - st.m1.maxB) < 1e-9 && v.Rc === st.m1.Rc && (r.maxDev > st.m1.dev * 1.2 || !r.done) },
+    { t: 'Ngay cả khi điều kiện thay đổi: góc hẹp hơn', s: 'Đổi bán kính góc xuống 2/3 hoặc thấp hơn so với lần thành công đầu, rồi đạt lại điều kiện nhiệm vụ đầu tiên',
+      check: (v, r, st) => !!st.m1 && v.Rc <= st.m1.Rc * 2 / 3 + 1e-9 && r.ok },
+  ],
+};
+
+// ── 공통 틀 ─────────────────────────────────────────────
+const SCENES = { rescue: RESCUE, studio: STUDIO, depot: DEPOT };
+const MEM = {};                                    // 탭마다 값·미션 기록 (이 탭에만)
+const root = document.getElementById('scene');
+function render(id) {
+  const S = SCENES[id] || RESCUE;
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === S.id));
+  const M = MEM[S.id] ||= { vals: Object.fromEntries([...S.env, ...S.dec].map(s => [s.k, s.v])), touched: false, pass: S.missions.map(() => false), st: {} };
+  const slider = (s, cls) => `<label for="${S.id}-${s.k}">${s.label}<span class="v" id="${S.id}-${s.k}-v"></span></label><input id="${S.id}-${s.k}" data-k="${s.k}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${M.vals[s.k]}">`;
+  root.innerHTML = `
+  <div class="sit"><h2>${S.title}</h2><p style="margin:0">${S.situation}</p></div>
+  <div class="ctlgrid"><div class="ctlbox env"><h3>Điều kiện môi trường (xanh lá)</h3>${S.env.map(s => slider(s)).join('')}</div><div class="ctlbox dec"><h3>Quyết định của tôi (xanh dương)</h3>${S.dec.map(s => slider(s)).join('')}</div></div>
+  <div class="cards" id="cards"></div>
+  <div class="graphs"><figure><div id="g1"></div><figcaption id="g1c"></figcaption></figure><figure><div id="g2"></div><figcaption id="g2c"></figcaption></figure></div>
+  <div class="talk" id="talk"></div>
+  <h2 style="margin-top:28px">Nhiệm vụ</h2><ul class="missions" id="ms"></ul>
+  <p class="back">Xem lại nơi đã học: ${S.learn.map(([h, t]) => `<a href="${h}">${t}</a>`).join(' · ')}</p>`;
+  const all = [...S.env, ...S.dec];
+  let pending = false;
+  const update = () => {
+    for (const s of all) document.getElementById(`${S.id}-${s.k}-v`).textContent = (+M.vals[s.k]).toFixed(s.d ?? 2);
+    const out = S.compute(M.vals);
+    document.getElementById('cards').innerHTML = out.cards.map(c => `<div class="card ${c.good ? 'good' : 'bad'}"><small>${c.l}</small><b>${c.v}</b></div>`).join('');
+    document.getElementById('g1').innerHTML = out.g1; document.getElementById('g1c').textContent = out.g1c;
+    document.getElementById('g2').innerHTML = out.g2; document.getElementById('g2c').textContent = out.g2c;
+    document.getElementById('talk').innerHTML = out.talk.map(([k, t]) => `<div class="say ${CAST[k][2]}"><img src="${CAST[k][1]}" alt="${CAST[k][0]}" width="52" height="52"><div class="b"><span class="who">${CAST[k][0]}</span>${t}</div></div>`).join('');
+    S.missions.forEach((m, i) => { if (M.touched && !M.pass[i] && m.check(M.vals, out.res, M.st)) M.pass[i] = true; });
+    document.getElementById('ms').innerHTML = S.missions.map((m, i) => `<li class="${M.pass[i] ? 'pass' : ''}" data-i="${i}"><span class="st">${M.pass[i] ? '✓' : i + 1}</span><div><b>${m.t}</b><small>${m.s}</small></div></li>`).join('')
+      + (M.touched ? '' : '<li><span class="st">!</span><div><small>Phán định bắt đầu khi bạn trực tiếp di chuyển giá trị.</small></div></li>');
+    window.__practice = { id: S.id, vals: M.vals, res: out.res, pass: M.pass.slice() };
+  };
+  root.querySelectorAll('input[type=range]').forEach(inp => inp.addEventListener('input', () => {
+    M.vals[inp.dataset.k] = +inp.value; M.touched = true;
+    if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; update(); }); }
+  }));
+  update();
+}
+const fromHash = () => render(location.hash.slice(1));
+addEventListener('hashchange', fromHash); fromHash();
+// 검사용: 값을 넣고 즉시 다시 계산
+window.__setPractice = (vals) => { const id = (location.hash.slice(1) || 'rescue'); const S = SCENES[id] || RESCUE, M = MEM[S.id]; Object.assign(M.vals, vals); M.touched = true;
+  for (const [k, v] of Object.entries(vals)) { const el = document.getElementById(`${S.id}-${k}`); if (el) el.value = v; } el_dispatch(S); };
+function el_dispatch(S) { const el = root.querySelector('input[type=range]'); el.dispatchEvent(new Event('input')); }
+</script>
+</body>
+</html>

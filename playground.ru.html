@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "playground.html", "en": "playground.en.html", "zh": "playground.zh.html", "ja": "playground.ja.html", "uz": "playground.uz.html", "ru": "playground.ru.html", "vi": "playground.vi.html"}, "cur": "ru", "auto": true, "key": "creature_math_08_snake_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.svg">
+<title>Площадка змеи · creature_math_08_snake</title>
+<meta name="author" content="Ан Сангсун (генеральный директор M-Robo)">
+<style>
+  :root { --ink:#1b2430; --sub:#5b6878; --line:#e3e8ee; --accent:#2f7fb8; --amber:#e0952f; --coral:#e2577f; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font-family:'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; }
+  header { padding:22px 28px 10px; }
+  header h1 { margin:0; font-size:22px; letter-spacing:-0.3px; }
+  header p { margin:6px 0 0; color:var(--sub); font-size:14px; }
+  .wrap { display:grid; grid-template-columns: minmax(0,1fr) 330px; gap:22px; padding:10px 28px 28px; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+  .stage { position:relative; height:min(78vh, 860px); min-height:460px; border-radius:16px; overflow:hidden; background:#02060b; box-shadow:0 6px 24px rgba(10,30,50,.18); }
+  .stage canvas { display:block; cursor:grab; }
+  .status { margin-top:10px; font-family:'JetBrains Mono','D2Coding',ui-monospace,monospace; font-size:13px; color:var(--sub); display:flex; flex-wrap:wrap; gap:18px; }
+  .status b { color:var(--ink); font-weight:600; }
+  .status .live { color:var(--accent); }
+  .panel { border:1px solid var(--line); border-radius:14px; padding:16px 16px 10px; align-self:start; }
+  .panel h2 { font-size:15px; margin:0 0 4px; }
+  .panel h2 + p { margin:0 0 12px; font-size:12.5px; color:var(--sub); line-height:1.5; }
+  .group { border-top:1px solid var(--line); padding:10px 0 4px; }
+  .group h3 { margin:0 0 6px; font-size:12.5px; color:var(--sub); font-weight:600; }
+  .row { margin:8px 0 10px; }
+  .row label { display:flex; justify-content:space-between; font-size:13px; }
+  .row label code { font-size:11.5px; color:var(--sub); margin-left:6px; }
+  .row label span.v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .row input[type=range] { width:100%; accent-color:var(--accent); }
+  .row small.hint { display:block; font-size:11.5px; color:var(--sub); line-height:1.45; margin-top:-2px; }
+  .row small.hint a { color:var(--accent); }
+  .btns { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 8px; }
+  button { border:1px solid var(--line); background:#f7f9fb; color:var(--ink); border-radius:8px; padding:6px 10px; font:inherit; font-size:12.5px; cursor:pointer; }
+  button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  canvas#graph { width:100%; height:86px; display:block; border:1px solid var(--line); border-radius:8px; background:#fbfcfd; }
+  .hint { font-size:12px; color:var(--sub); line-height:1.5; margin:6px 0 0; }
+  footer { padding:0 28px 26px; font-size:12px; color:var(--sub); }
+  footer a { color:var(--accent); }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./js/vendor/three/build/three.module.js",
+  "three/addons/": "./js/vendor/three/addons/"
+} }
+</script>
+<link rel="icon" href="img/favicon.svg">
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Площадка змеи · creature_math_08_snake">
+<meta name="dc.title" content="Площадка змеи · creature_math_08_snake">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Лаборатория математики змеи · creature_math_08_snake">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="playground.html"><link rel="alternate" hreflang="en" href="playground.en.html"><link rel="alternate" hreflang="zh-CN" href="playground.zh.html"><link rel="alternate" hreflang="ja" href="playground.ja.html"><link rel="alternate" hreflang="uz" href="playground.uz.html"><link rel="alternate" hreflang="ru" href="playground.ru.html"><link rel="alternate" hreflang="vi" href="playground.vi.html"><link rel="alternate" hreflang="x-default" href="playground.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header>
+  <h1>Площадка змеи <span style="font-weight:400;color:var(--sub);font-size:15px">· змея из цифр и букв</span></h1>
+  <p>Тяните — и она поворачивается; колёсиком или двумя пальцами приблизьте — и вы увидите, что чешуя это цифры, узор на спине — согласные, а глаза — гласные. Цвет тела зависит от направления изгиба (розовый и синий — в противоположные стороны, зелёный — прямые участки), поэтому видно, как S-волна бежит к хвосту. Меняйте значения (на широком экране — справа, на телефоне — снизу) и смотрите, как математика меняет движение.</p>
+</header>
+
+<div class="wrap">
+  <div>
+    <div class="stage" id="stage"></div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <aside class="panel">
+    <h2>Меняем значения</h2>
+    <p>Англоязычные названия в скобках — имена из движка (<code>js/snake-core.js</code>).</p>
+
+    <div class="group">
+      <h3>Количество змей · график скорости</h3>
+      <div class="btns" id="countBtns">
+        <button data-n="1" class="on">1 змея</button><button data-n="3">3 змеи</button><button data-n="8">8 змей во дворе</button>
+      </div>
+      <canvas id="graph"></canvas>
+      <small class="hint">Синий = реальная скорость, оранжевый пунктир = скорость волны c = λ × f · <a href="ch05.html">гл. 5</a></small>
+    </div>
+
+    <div class="group">
+      <h3>Тело · гл. 1 синусоида / гл. 3 сложение углов</h3>
+      <div class="row"><label>Максимальный изгиб A (радианы)<code>amp</code><span class="v" id="v-amp"></span></label><input type="range" id="amp" min="0" max="1.6" step="0.01"><small class="hint">При 0 — прямая палка, стоит на месте. 0.9 ≈ 52° · <a href="ch03.html">гл. 3</a></small></div>
+      <div class="row"><label>Плотность символов на поверхности<code>detail</code><span class="v" id="v-detail"></span></label><input type="range" id="detail" min="0.1" max="2" step="0.05"><small class="hint">Сколько символов ставится на один оборот по окружности тела</small></div>
+    </div>
+
+    <div class="group">
+      <h3>Волны · гл. 2 бегущая волна / гл. 4 длина кривой</h3>
+      <div class="row"><label>Число волн на теле K<code>waves</code><span class="v" id="v-waves"></span></label><input type="range" id="waves" min="0.3" max="3" step="0.05"><small class="hint">Длина волны λ = длина тела ÷ K. Чем больше — тем мельче рябь · <a href="ch02.html">гл. 2</a></small></div>
+      <div class="row"><label>Взмахов в секунду f<code>freq</code><span class="v" id="v-freq"></span></label><input type="range" id="freq" min="0" max="2" step="0.05"><small class="hint">При 0 — застывшая. Вдвое больше — вдвое быстрее</small></div>
+    </div>
+
+    <div class="group">
+      <h3>Почва · гл. 5 асимметрия трения / гл. 6 самый быстрый изгиб</h3>
+      <div class="row"><label>Отношение трения r = боковое ÷ переднее<code>ratio</code><span class="v" id="v-ratio"></span></label><input type="range" id="ratio" min="1" max="40" step="0.5"><small class="hint">При 1 — как на льду: дёргается на месте. Чем больше — тем лучше, как по рельсам · <a href="ch05.html">гл. 5</a></small></div>
+    </div>
+
+    <div class="group">
+      <h3>Направление · гл. 7 кривизна</h3>
+      <div class="row"><label>Степень поворота к добыче k<code>steer</code><span class="v" id="v-steer"></span></label><input type="range" id="steer" min="0" max="4" step="0.05"><small class="hint">Кривизна b = k × (направление на добычу − направление движения) · <a href="ch07.html">гл. 7</a></small></div>
+      <div class="row"><label>Предел кривизны<code>maxBend</code><span class="v" id="v-maxBend"></span></label><input type="range" id="maxBend" min="0" max="4" step="0.05"><small class="hint">Радиус = 1 ÷ кривизна. При пределе 2 минимальный радиус поворота — 0.5 длины тела</small></div>
+    </div>
+
+    <div class="group">
+      <h3>Свет</h3>
+      <div class="row"><label>Сила свечения<code>glow</code><span class="v" id="v-glow"></span></label><input type="range" id="glow" min="0" max="3" step="0.05"><small class="hint">Если поднять слишком высоко, экран засветится белым</small></div>
+      <div class="row"><label>Показатель края свечения<code>fresnel</code><span class="v" id="v-fresnel"></span></label><input type="range" id="fresnel" min="0.5" max="6" step="0.1"></div>
+    </div>
+
+    <div class="group">
+      <div class="btns">
+        <button id="pause">Пауза</button>
+        <button id="zoom">Приблизить символы</button>
+        <button id="food">Добавить добычи</button>
+        <button id="phase" class="on">Цвет изгиба выкл.</button>
+        <button id="reset">Вернуть исходные значения</button>
+      </div>
+      <p class="hint">Как фруктовая мушка — выкрутите значения до конца. Если коэффициент трения сделать равным 1, змея будет изо всех сил трястись, но останется на месте. Почему — покажет глава 5.</p>
+    </div>
+  </aside>
+</div>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "playground", "nodes": [{"id": "lab:concept/curvature", "type": "Concept", "label": {"ko": "곡률", "en": "Curvature", "ru": "Кривизна"}, "page": "playground", "anchor": "#countBtns", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["geom", "math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다."}}, {"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm"}, "page": "playground", "anchor": "#countBtns", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "‖w‖ = √(w₁² + w₂²)"}}, {"id": "lab:concept/model-as-engine", "type": "Concept", "label": {"ko": "엔진 (모델)", "en": "Model as engine"}, "page": "playground", "anchor": "#status", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종."}}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "playground", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics"}, "page": "playground", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "playground", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/curvature", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#countBtns", "confidence": "medium"}, {"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#countBtns", "confidence": "medium"}, {"s": "lab:concept/model-as-engine", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#status", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/09","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"뱀 놀이터 · creature_math_08_snake","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"뱀 수학 연구실 · creature_math_08_snake","schema:about":[{"@id":"lab:concept/curvature"},{"@id":"lab:concept/norm"},{"@id":"lab:concept/model-as-engine"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/curvature","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"곡률","@language":"ko"},{"@value":"Curvature","@language":"en"}],"skos:definition":[{"@value":"닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"playground","lab:anchor":"#countBtns","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"‖w‖ = √(w₁² + w₂²)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"playground","lab:anchor":"#countBtns","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:concept/model-as-engine","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"엔진 (모델)","@language":"ko"},{"@value":"Model as engine","@language":"en"}],"skos:definition":[{"@value":"판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"playground","lab:anchor":"#status","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}]},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"playground","lab:anchor":"#kg"},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"playground","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"playground","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Площадка змеи · creature_math_08_snake", "number": "09", "series": "Лаборатория математики змеи · creature_math_08_snake", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/curvature", "lab:concept/norm", "lab:concept/model-as-engine"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_08_snake/playground.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 뱀 놀이터 · creature_math_08_snake. 뱀 수학 연구실 · creature_math_08_snake, v1.1.", "title_ko": "뱀 놀이터 · creature_math_08_snake", "series_ko": "뱀 수학 연구실 · creature_math_08_snake", "suggestedCitation_ko": "안상선 (2026). 뱀 놀이터 · creature_math_08_snake. 뱀 수학 연구실 · creature_math_08_snake, v1.1.", "language": ["ru"], "translationOf": "playground.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  creature_math_08_snake · текст Ан Сансун (генеральный директор M-Robo) · движок <a href="js/snake-core.js">snake-core.js</a> · отрисовка Three.js (MIT) · <a href="index.html">на главную</a>
+</footer>
+
+<script type="module">
+import { Pit, DEFAULTS, waveSpeed } from './js/snake-core.js';
+import { createView } from './js/snake-render.js';
+
+const Q = new URLSearchParams(location.search);
+const capture = Q.has('capture');
+const keys = ['amp', 'detail', 'waves', 'freq', 'ratio', 'steer', 'maxBend', 'glow', 'fresnel'];
+const fmt = { amp: 2, detail: 2, waves: 2, freq: 2, ratio: 1, steer: 2, maxBend: 2, glow: 2, fresnel: 1 };
+const preset = {};                                   // 주소로 값 미리 정하기: playground.html?ratio=1&amp=1.2
+for (const k of keys) if (Q.has(k) && isFinite(+Q.get(k))) preset[k] = +Q.get(k);
+const pit = new Pit(preset, { count: +(Q.get('n') || 1), food: 3 });
+document.querySelectorAll("#countBtns button").forEach(x => x.classList.toggle("on", +x.dataset.n === pit.count));
+const view = createView(document.getElementById('stage'), pit, { capture, pixelRatio: capture ? 1 : undefined });
+addEventListener('resize', view.resize);
+const hist = [];
+
+function syncUI() {
+  for (const k of keys) { document.getElementById(k).value = pit.p[k]; document.getElementById('v-' + k).textContent = (+pit.p[k]).toFixed(fmt[k]); }
+}
+for (const k of keys) document.getElementById(k).addEventListener('input', e => {
+  pit.p[k] = +e.target.value; document.getElementById('v-' + k).textContent = (+pit.p[k]).toFixed(fmt[k]);
+});
+syncUI();
+function setCount(n) {
+  pit.count = n; pit.foodCount = Math.max(3, n); pit.rebuild(); hist.length = 0;
+  document.querySelectorAll('#countBtns button').forEach(x => x.classList.toggle('on', +x.dataset.n === n));
+  view.setFollow(true, n > 1); view.zoomTo(n > 3 ? 34 : n > 1 ? 22 : 12);
+}
+document.querySelectorAll('#countBtns button').forEach(b => b.addEventListener('click', () => setCount(+b.dataset.n)));
+if (pit.count > 1) { view.setFollow(true, true); view.zoomTo(pit.count > 3 ? 34 : 22); }
+let paused = false;
+document.getElementById('pause').onclick = e => { paused = !paused; e.target.textContent = paused ? 'Продолжить' : 'Пауза'; e.target.classList.toggle('on', paused); };
+document.getElementById('zoom').onclick = () => { view.setFollow(true, false); view.zoomTo(2.4); };
+document.getElementById('food').onclick = () => { pit.foodCount = Math.min(14, pit.foodCount + 2); };
+document.getElementById('phase').onclick = e => { pit.p.phaseColor = pit.p.phaseColor ? 0 : 1; e.target.classList.toggle('on', !!pit.p.phaseColor); e.target.textContent = pit.p.phaseColor ? 'Цвет изгиба выкл.' : 'Цвет изгиба вкл.'; };
+document.getElementById('reset').onclick = () => { Object.assign(pit.p, DEFAULTS); pit.foodCount = 3; setCount(1); syncUI(); const b = document.getElementById('phase'); b.classList.add('on'); b.textContent = 'Цвет изгиба выкл.'; };
+
+// 빠르기 그래프 (5장): 실제 빠르기와 물결 빠르기 (단위: 1초에 몸 길이의 몇 배)
+const gc = document.getElementById('graph'), g = gc.getContext('2d');
+const waveC = () => waveSpeed(1 / pit.p.waves, pit.p.freq);
+function drawGraph() {
+  const w = gc.clientWidth, h = gc.clientHeight, dpr = devicePixelRatio || 1;
+  if (gc.width !== w * dpr) { gc.width = w * dpr; gc.height = h * dpr; }
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+  const pad = 8, top = 8, bot = h - 16, T = 30, t1 = pit.time, t0 = Math.max(0, t1 - T), vmax = Math.max(0.6, waveC() * 1.15);
+  const Y = v => bot - Math.min(1, v / vmax) * (bot - top), X = t => pad + (t - t0) / T * (w - 2 * pad);
+  g.strokeStyle = '#e3e8ee'; g.beginPath(); g.moveTo(pad, bot); g.lineTo(w - pad, bot); g.stroke();
+  g.strokeStyle = '#e0952f'; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(pad, Y(waveC())); g.lineTo(w - pad, Y(waveC())); g.stroke(); g.setLineDash([]);
+  g.strokeStyle = '#2f7fb8'; g.lineWidth = 2; g.beginPath(); let first = true;
+  for (const [t, v] of hist) { if (t < t0) continue; first ? g.moveTo(X(t), Y(v)) : g.lineTo(X(t), Y(v)); first = false; }
+  g.stroke(); g.lineWidth = 1;
+  g.fillStyle = '#5b6878'; g.font = '11px sans-serif';
+  g.fillText('Вертикаль = сколько длин тела в секунду (за последние 30 с)', pad, h - 3);
+}
+
+const statusEl = document.getElementById('status');
+let fps = 30, last = performance.now();
+function status() {
+  const m = pit.main, v = m ? m.speed / pit.p.L : 0;
+  statusEl.innerHTML =
+    `<span>Символы <b>${pit.n.toLocaleString()}</b></span>` +
+    `<span>Змей <b>${pit.snakes.length}</b></span>` +
+    `<span>Скорость <b>${v.toFixed(2)}</b> тела/с</span>` +
+    `<span>Скорость волны <b>${waveC().toFixed(2)}</b></span>` +
+    `<span>Кривизна b <b>${m ? m.b.toFixed(2) : '-'}</b></span>` +
+    `<span>Съедено добычи <b>${pit.eaten}</b></span>` +
+    `<span class="live">● ${paused ? '멈춤' : '움직이는 중'} · ${Math.round(fps)} fps</span>`;
+}
+const DT = 1 / 30; let acc = 0;
+function tick() { pit.step(DT); if (!hist.length || pit.time - hist[hist.length - 1][0] > 0.2) { hist.push([pit.time, pit.main.speed / pit.p.L]); if (hist.length > 400) hist.shift(); } }
+function loop(now) {
+  const real = Math.min(0.1, (now - last) / 1000); last = now;
+  fps = fps * 0.95 + (1 / Math.max(real, 1e-3)) * 0.05;
+  if (!paused) { acc += real; let k = 0; while (acc >= DT && k++ < 3) { tick(); acc -= DT; } if (k >= 3) acc = 0; }
+  view.render(real); drawGraph(); status();
+  requestAnimationFrame(loop);
+}
+view.zoomTo(pit.count > 3 ? 34 : pit.count > 1 ? 22 : 12);
+if (capture) {
+  window.SNAKE = { pit, view, step(n = 1) { for (let i = 0; i < n; i++) tick(); }, render() { view.render(DT); drawGraph(); status(); } };
+  window.SNAKE.render();
+} else requestAnimationFrame(loop);
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

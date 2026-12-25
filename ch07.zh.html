@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch07.html", "en": "ch07.en.html", "zh": "ch07.zh.html", "ja": "ch07.ja.html", "uz": "ch07.uz.html", "ru": "ch07.ru.html", "vi": "ch07.vi.html"}, "cur": "zh", "auto": true, "key": "creature_math_08_snake_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 7 章 怎样转向食物——曲率 · 蛇的数学实验室</title>
+<meta name="author" content="安尚善（(株)M-Robo 代表）">
+<meta name="description" content="把 b·s 加到每个关节角上，整个身体就会弯成圆弧。b 称为曲率，该圆的半径为 1 ÷ b。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="第7章 如何朝猎物方向转弯？ — 曲率">
+<meta property="og:description" content="把 b·s 加到每个关节角上，整个身体就会弯成圆弧。b 称为曲率，该圆的半径为 1 ÷ b。">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_08_snake/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "먹이 쪽으로 어떻게 돌까 — 곡률", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "뱀 수학 연구실"}, "teaches": ["곡률", "호의 길이", "비례 제어"], "url": "https://adminmrobo.github.io/creature_math_08_snake/ch07.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="第 7 章 怎样转向食物——曲率 · 蛇的数学实验室">
+<meta name="dc.title" content="第 7 章 怎样转向食物——曲率 · 蛇的数学实验室">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="蛇的数学实验室 · creature_math_08_snake">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch07.html"><link rel="alternate" hreflang="en" href="ch07.en.html"><link rel="alternate" hreflang="zh-CN" href="ch07.zh.html"><link rel="alternate" hreflang="ja" href="ch07.ja.html"><link rel="alternate" hreflang="uz" href="ch07.uz.html"><link rel="alternate" hreflang="ru" href="ch07.ru.html"><link rel="alternate" hreflang="vi" href="ch07.vi.html"><link rel="alternate" hreflang="x-default" href="ch07.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章节目录"><a href="index.html">首页</a><a href="ch01.html">1 正弦波</a><a href="ch02.html">2 行进波</a><a href="ch03.html">3 角度相加</a><a href="ch04.html">4 曲线长度</a><a href="ch05.html">5 摩擦不对称</a><a href="ch06.html">6 最快弯曲</a><a href="ch07.html" class=on>7 曲率</a><a href="practice/">最后一章练习场</a><a href="playground.html">游乐场</a></nav>
+<div class="kicker">蛇的数学实验室 · 第 7 章</div>
+<h1>怎样转向食物——曲率</h1>
+<figure class="hero"><img src="img/scene_04_turning.webp" alt="蛇机器人把身体弯成圆形，朝发光的食物转向；博士画圆示范；算盘宝数角度；果蝇研究员在蛇机器人头上逃跑。" width="1200" height="675"><figcaption>蛇机器人把身体弯成圆形，朝发光的食物转向；博士画圆示范；算盘宝数角度；果蝇研究员在蛇机器人头上逃跑。</figcaption></figure>
+
+<div class="three">
+  <h3>写给初次来访的你——这一章用三句话概括</h3>
+  <ol><li><b>是什么：</b>把 b·s 加到每个关节角上，整个身体就会弯成圆弧。b 称为曲率，该圆的半径为 1 ÷ b。</li><li><b>为什么重要：</b>若给出 b = 食物方向与前进方向的差 × k，蛇就会自动朝食物弯曲。同时设定一个上限，防止转得过猛。</li><li><b>实际应用：</b>汽车方向盘与道路设计（曲线半径）、骑自行车、扫地机器人与无人机的路径跟踪，都用到同一个“曲率 = 1 ÷ 半径”。</li></ol>
+  <p class="note">不需要懂代码和公式。Python 代码在最下面的折叠框里。</p>
+  <div class="map" aria-label="整体地图"><span class="">1 正弦波</span><i>→</i><span class="">2 行进波</span><i>→</i><span class="">3 角度相加</span><i>→</i><span class="">4 曲线长度</span><i>→</i><span class="">5 摩擦不对称</span><i>→</i><span class="">6 最快弯曲</span><i>→</i><span class="on">7 曲率</span></div>
+</div>
+<nav class="jump" aria-label="本章快速导航"><a href="#situation">① 情境</a><a href="#why">② 为什么</a><a href="#diagram">③ 图</a><a href="#experiment">④ 实验</a><a href="#meaning">⑤ 含义</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ 提示词</a><a href="#quiz">⑧ 问题</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 情境——今天的问题</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>小晴，骑自行车时如果把车把打得很大，会画出什么样的圆？</div></div><div class="say "><img src="img/cast/haru.png" alt="小夏" width="52" height="52"><div class="b"><span class="who">小晴</span>小圆！稍微打一点就会画出大圆。</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>把“打了多少”用数字表示，就是曲率。蛇不用车把，而是把整个身体轻轻向一侧弯曲。</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 为什么要用这种方法</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>为什么要用这种方法</h3>
+      <p><b>问题情境</b>——到目前为止，蛇只能直行。如果食物在旁边或身后，就必须改变方向。</p>
+      <p><b>前一方法的局限</b>——整体转动身体（原地旋转）看起来不像真正的蛇，也和第 5 章的摩擦计算对不上。</p>
+      <p><b>解决办法</b>——在 S 形角度上加上 b·(s − ½)。身体会向一侧轻轻卷起，沿圆弧前进，摩擦计算自然带动身体转向。b = k × (食物方向 − 前进方向)，上限 ±2。</p>
+      <div class="easy"><b>简单说</b>把跳绳放在地上，朝一侧轻轻卷起就会形成圆的一部分。卷得越多，圆越小。</div>
+    </div>
+    <div class="box math">
+      <h3>数学公式让助手感到吃力，于是它代为发问</h3>
+      <div class="qa"><img src="img/cast/haru.png" alt="小夏"><div><b>小晴</b>曲率 b 为 1 时半径是 1，为 2 时半径是 0.5？为什么是反过来的？</div></div>
+      <p class="school">用学校数学来看：弧长 = 半径 × 圆心角（弧度），成反比</p>
+      <div class="formula">θᵢ = A · sin(…) + b · (sᵢ − ½)<br>曲率 b = 1 ÷ 半径 R   （长度为 1 的身体所对的角 = b 弧度）<br>朝食物：b = k × (食物方向 − 前进方向),  |b| ≤ 2</div>
+      <table class="parts"><tr><th>片段</th><th>读法与含义</th></tr><tr><td><b>b（曲率）</b></td><td>身体长度为 1 时，方向转过多少弧度</td></tr><tr><td><b>R = 1 ÷ b</b></td><td>相同长度下转得越多（b 越大），圆越小——成反比</td></tr><tr><td><b>弧长 = R × 角度</b></td><td>身体长度 1 = R × b，因此 R = 1 ÷ b</td></tr><tr><td><b>k</b></td><td>把方向差转换为曲率的比例。越大转得越猛，越小转得越慢</td></tr></table>
+      <h3 style="margin-top:12px">用数字算一次</h3>
+      <ul class="calc"><li>b = 0.5 → R = <b>2</b>，身体所转的角 28.6 度，整圈周长 2πR = 12.566</li><li>b = 1 → R = <b>1</b>，57.3 度，周长 <b>6.283</b>（前进身体长度的 6.3 倍即可转一圈）</li><li>b = 2 → R = <b>0.5</b>，114.6 度，周长 3.142</li><li>k = 1.5，食物在 45 度侧面 → b = 1.5 × 0.785 = <b>1.178</b>；在 120 度侧面 → 3.142 → 上限 <b>2</b></li><li>引擎中 b = 1 运行 6 秒，转过 231 度，移动 3.08 → 实际路径的曲率 <b>1.31</b>（S 形摆动叠加后转得稍多）</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="小夏"><div><b>小晴</b>相同长度转得越多，圆就越小，所以是反比关系。</div></div>
+    </div>
+  </div>
+  <p class="relax">这里停一下也没关系。上面的计算，与下面实验面板和 Python 代码中的数值完全一致。</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 用图来看</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 290" role="img" aria-label="三个长度相同的身体分别以曲率 0.5、1、2 弯曲，形成半径为 2、1、0.5 的圆弧。右侧图示则以食物方向与前进方向的夹角决定曲率">
+<rect width="860" height="290" fill="#fff"/>
+<g fill="none" stroke-dasharray="4 5" stroke="#c9d3dd"><circle cx="100" cy="250" r="200"/><circle cx="100" cy="150" r="100"/><circle cx="100" cy="100" r="50"/></g>
+<path d="M100 50.0 A 200.0 200.0 0 0 1 195.9 74.5" fill="none" stroke="#7bd389" stroke-width="10" stroke-linecap="round"/><path d="M100 50.0 A 100.0 100.0 0 0 1 184.1 96.0" fill="none" stroke="#2f7fb8" stroke-width="10" stroke-linecap="round"/><path d="M100 50.0 A 50.0 50.0 0 0 1 145.5 120.8" fill="none" stroke="#e2577f" stroke-width="10" stroke-linecap="round"/>
+<text x="300" y="80" font-size="15" fill="#2f8f63">b = 0.5 → R = 2</text><text x="200" y="150" font-size="15" fill="#2f7fb8">b = 1 → R = 1</text><text x="160" y="40" font-size="15" fill="#e2577f">b = 2 → R = 0.5</text>
+<text x="30" y="280" font-size="14" fill="#5b6878">三个身体长度相同（身体长度 1 = 100）</text>
+<g transform="translate(540 40)"><defs><marker id="a7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="context-stroke"/></marker></defs>
+<circle cx="40" cy="190" r="12" fill="#2f8f63"/><line x1="40" y1="190" x2="250" y2="190" stroke="#2f7fb8" stroke-width="3" marker-end="url(#a7)"/><text x="150" y="214" font-size="14" fill="#2f7fb8">前进方向</text>
+<line x1="40" y1="190" x2="190" y2="40" stroke="#e0952f" stroke-width="3" marker-end="url(#a7)"/><circle cx="200" cy="30" r="10" fill="#e2577f"/><text x="212" y="34" font-size="14" fill="#e2577f">食物</text>
+<path d="M120 190 A80 80 0 0 0 97 133" fill="none" stroke="#5b6878" stroke-width="2"/><text x="112" y="160" font-size="14" fill="#5b6878">45°</text>
+<text x="0" y="244" font-size="15" fill="#1b2430">b = 1.5 × 0.785 = 1.178</text></g>
+</svg><figcaption>即使身体长度相同，曲率越大圆越小。食物在旁边时，身体弯得越多。</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 亲自动手试试</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>调节转向系数 k 和曲率上限，看看什么时候会冲过食物、绕圈打转？</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="算盘宝" width="52" height="52"><div class="b"><span class="who">算盘宝</span>把 k 调到最大，就能最快朝食物转过去，吃得最快！</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="果蝇" width="52" height="52"><div class="b"><span class="who">果蝇研究员</span>把 k 设为 4，上限也设为 4 试试。食物附近你在干什么？</div></div><div class="say "><img src="img/cast/haru.png" alt="小夏" width="52" height="52"><div class="b"><span class="who">小晴</span>转得太猛，冲过了食物，又要转回来，结果绕圈。要有合适的 k 和上限，才能直奔目标。</div></div></div>
+  <div id="anim" data-hint="캔버스를 누르면 먹이가 그 자리로 옮겨집니다. 주황 화살표가 먹이 방향, 초록이 가는 방향, 점선 원이 지금 곡률의 원입니다." data-alt="먹이 쪽으로 어떻게 돌까 — 곡률 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?steer=2.5&maxBend=3">在 3D 游乐场中改变这些数值 →</a>
+  <details class="fold"><summary>用 15 秒短视频再看一遍 <span class="sub">video/shorts/short_ch7.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch7.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="第 7 章 15 秒短视频：问题、实验画面、数字字幕三段"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 这些数字意味着什么</h2>
+  <div class="cols"><div><h3>用日常来比喻</h3><p>道路上的“急弯”标志设在曲线半径较小的地方。骑车慢时打很大的方向盘就能转小圈，快时则会转大圈。</p></div><div><h3>在现场</h3><p>道路和铁路设计依法规定曲线半径（= 1 ÷ 曲率）。自动驾驶汽车根据前方路径的曲率决定方向盘角度；蛇形机器人则通过在身体角度上加入曲率来改变方向（Hirose 的方法）。</p></div></div>
+  <div class="limit"><h3>这种方法的局限——这里只做了简单处理</h3><p>这里只看了头部方向，并给整个身体加上了同一曲率。真正的蛇从头部开始弯曲，弯曲再传到尾部，并用舌头闻气味来判断食物方向（本游乐场中的舌头仅作装饰）。另外，S 形摆动与曲率叠加，实际路径转得比 1 ÷ b 略小。</p><p class="kicker" style="margin:6px 0 0">蛇形机器人转向：Hirose, S. (1993) Biologically Inspired Robots, Oxford University Press · 曲率与路径跟踪：Coulter, R. C. (1992) Implementation of the Pure Pursuit Path Tracking Algorithm, CMU-RI-TR-92-01</p></div>
+  <div class="box" style="margin-top:14px"><h3>延伸学习——从研究室的其他文章接着看</h3><ul><li><a href="https://adminmrobo.github.io/covariant_chase_lab/">算盘宝的果蝇追踪大作战 ① 协变微分</a> — 曲率 — 箭头转过的角度</li><li><a href="https://adminmrobo.github.io/hello_space_lab/03_polar.html">坐标入门第 3 章 · 极坐标</a> — 圆周与弧度</li></ul><p class="kicker" style="margin:6px 0 0">更多文章：<a href="https://ahnboat.xyz/articlestudy/">ahnboat.xyz · Article &amp; Study</a> · <a href="https://adminmrobo.github.io/">adminmrobo.github.io</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 用 Python 确认同样的数值</h2>
+  <p>下面的代码就是把本章的计算原样搬过来。我们把真正运行后的输出和图像一并附上。</p>
+  <details class="fold"><summary>从教案的 Python 代码来看（不懂也没关系） <span class="sub">python/ch07_turn.py</span></summary><div class="in">
+    <table class="parts"><tr><th>代码一行</th><th>含义</th></tr><tr><td><code>A * np.sin(2 * np.pi * (s - t)) + b * (s - 0.5)</code></td><td>在 S 形角度上均匀加入曲率 b 的弯曲</td></tr><tr><td><code>np.clip(k * np.radians(err), -2, 2)</code></td><td>方向差 × k，上限 ±2</td></tr><tr><td><code>abs(psi) / dist</code></td><td>实际转过的角度 ÷ 行进距离 = 实际路径的曲率</td></tr></table>
+    <pre class="code"><code># 第 7 章 转向 — 在角度上加 b·s，身体就会弯成圆弧。曲率 b = 1 ÷ 半径 R。
+# 运行: python ch07_turn.py  →  ch07_turn.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+for b in (0.5, 1.0, 2.0):
+    R = 1 / b
+    print(f&quot;曲率 b = {b}: 半径 R = 1 ÷ {b} = {R:.2f}, 体长 1 卷过的角度 = {np.degrees(b):.1f}度, 绕一圈的周长 2πR = {2*np.pi*R:.3f}&quot;)
+# 朝食物转向: b = k × (方向差), 上限 ±2
+k = 1.5
+for err in (10, 45, 120):
+    b = np.clip(k * np.radians(err), -2, 2); print(f&quot;食物在侧面 {err}度: b = {k} × {np.radians(err):.3f} = {k*np.radians(err):.3f} → 应用上限后 {b:.3f}&quot;)
+
+def shape(t, b, A=0.8, N=40):
+    s = (np.arange(N) + 0.5) / N; th = A * np.sin(2 * np.pi * (s - t)) + b * (s - 0.5)
+    p = -np.c_[np.cumsum(np.cos(th)), np.cumsum(np.sin(th))] / N
+    return p - p.mean(0), np.c_[np.cos(th), np.sin(th)]
+def path(b, r=10, T=6.0, dt=1 / 60):
+    X = np.zeros(2); psi = 0.0; out = []
+    for k in range(int(T / dt)):
+        P, Tg = shape(k * dt, b); P2, _ = shape(k * dt + dt, b); U = (P2 - P) / dt
+        M3 = np.zeros((3, 3)); bb = np.zeros(3)
+        for p, tg, u in zip(P, Tg, U):
+            nn = np.array([-tg[1], tg[0]]); M = (np.outer(tg, tg) + r * np.outer(nn, nn)) / 40
+            B = np.array([[1, 0, -p[1]], [0, 1, p[0]]]); M3 += B.T @ M @ B; bb -= B.T @ M @ u
+        q = np.linalg.solve(M3, bb); R = np.array([[np.cos(psi), -np.sin(psi)], [np.sin(psi), np.cos(psi)]])
+        X = X + R @ q[:2] * dt; psi += q[2] * dt; out.append(X.copy())
+    return np.array(out), psi
+res = {}
+for b in (0.0, 1.0, 2.0):
+    p, psi = path(b); dist = np.sum(np.linalg.norm(np.diff(p, axis=0), axis=1)); res[b] = p
+    print(f&quot;引擎 b = {b}: 6秒内转了 {abs(np.degrees(psi)):.0f}度, 移动 {dist:.2f} → 实际路径的曲率 {abs(psi)/dist:.2f}&quot;)
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 3.8), dpi=110)
+for b, col in ((0.5, &quot;#7bd389&quot;), (1.0, &quot;#2f7fb8&quot;), (2.0, &quot;#e2577f&quot;)):
+    s = np.linspace(0, 1, 100); a1.plot(np.sin(b * s) / b, (1 - np.cos(b * s)) / b, color=col, lw=3, label=f&quot;b = {b}, R = {1/b:.1f}&quot;)
+a1.set_aspect(&quot;equal&quot;); a1.legend(fontsize=8); a1.set_title(&quot;Body of length 1 bent with curvature b&quot;)
+for b, col in ((0.0, &quot;#5b6878&quot;), (1.0, &quot;#2f7fb8&quot;), (2.0, &quot;#e2577f&quot;)):
+    a2.plot(res[b][:, 0], res[b][:, 1], color=col, label=f&quot;b = {b}&quot;)
+a2.set_aspect(&quot;equal&quot;); a2.legend(fontsize=8); a2.set_title(&quot;Engine paths in 6 s&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch07_turn.png&quot;)
+</code></pre>
+    <h3>运行后输出的结果</h3>
+    <div class="out">曲率 b = 0.5：半径 R = 1 ÷ 0.5 = 2.00，身体长度 1 所对的角 = 28.6 度，整圈周长 2πR = 12.566
+曲率 b = 1.0：半径 R = 1 ÷ 1.0 = 1.00，身体长度 1 所对的角 = 57.3 度，整圈周长 2πR = 6.283
+曲率 b = 2.0：半径 R = 1 ÷ 2.0 = 0.50，身体长度 1 所对的角 = 114.6 度，整圈周长 2πR = 3.142
+食物在侧面 10 度: b = 1.5 × 0.175 = 0.262 → 应用上限后 0.262
+食物在侧面 45 度: b = 1.5 × 0.785 = 1.178 → 应用上限后 1.178
+食物在侧面 120 度: b = 1.5 × 2.094 = 3.142 → 应用上限后 2.000
+引擎 b = 0.0: 6 秒内转过 0 度, 移动 3.17 → 实际路径曲率 0.00
+引擎 b = 1.0: 6 秒内转过 231 度, 移动 3.08 → 实际路径曲率 1.31
+引擎 b = 2.0: 6 秒内转过 488 度, 移动 2.74 → 实际路径曲率 3.10</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_08_snake/blob/main/python/notebooks/ch07_turn.ipynb">在 Colab 中直接运行（无需安装） →</a></p>
+  <figure class="result"><img src="img/py/ch07_turn.webp" alt="怎样转向食物——曲率 Python 运行结果图" loading="lazy"><figcaption class="kicker">python/ch07_turn.py 运行结果</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 想让 AI 来写这段代码的话</h2>
+  <div class="prompt"><h3>生成代码的提示词</h3><button class="btn copy">复制提示词</button><pre>使用 Python（numpy、matplotlib）编写“用曲率转向”的代码。
+- 对曲率 b = 0.5、1、2，计算半径 R = 1 ÷ b、长度为 1 的身体所对的角（度）以及整圈周长 2πR，保留三位小数输出。
+- 取 k = 1.5，食物在 10、45、120 度侧面时，计算 b = k × (弧度差)，并截断到 ±2 后输出。
+- 模拟：沿用第 5 章的摩擦计算（r = 10，40 个关节），关节方向 θ = 0.8 × sin(2π(s − t)) + b × (s − 0.5)。
+  对 b = 0、1、2，输出 6 秒内转过的角度（度）、移动距离，以及“转过角度 ÷ 距离”。
+- 两幅图：曲率 b 弯曲的三段长度为 1 的圆弧；三条模拟路径。纵横比保持相等。图中文字用英文。</pre></div>
+  <div class="aicheck"><h3>AI 判断角——拿到 AI 写的代码，先确认这几点</h3><ol><li>是否把半径写成了 b（而不是 1 ÷ b）？如果 b = 2 时得到 R = 2 而非 0.5，就是漏掉了反比关系。</li><li>给角度加曲率时，如果只写 b × s 而没有用 (s − 0.5) 使中心对齐，整个身体会从一开始就向一侧转。结果相似，但起始方向会偏。</li><li>是否漏掉了上限（±2）？食物在身后时 b 会变成 3.142 这样的大值，身体会卷成环形。</li></ol>
+  <p class="kicker" style="margin:8px 0 0">以上列表是编写此类代码时常见的错误类型。若要实际验证，请把 AI 生成的代码保存为 <code>ai.py</code>，再用 <a href="python/check_ai.py">check_ai.py</a> 与基准值比对：<code>python check_ai.py ch07 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 确认问题</h2>
+  <div class="quiz" data-right="맞아요. R = 1 ÷ b = 1 ÷ 4 = 0.25. 많이 굽힐수록 작은 원입니다." data-wrong="곡률과 반지름은 반비례예요. R = 1 ÷ b를 계산해 보세요."><b>问题 1. 曲率 b = 4 弯曲的身体所跟随的圆，半径是多少？</b><div class="opts"><button class="opt" data-ok="0">4</button><button class="opt" data-ok="1">0.25</button><button class="opt" data-ok="0">2</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. R = 1이라 둘레 2πR = 6.283." data-wrong="반지름 R = 1 ÷ b = 1인 원의 둘레를 구해 보세요."><b>问题 2. 曲率 b = 1 弯曲的身体要绕圆一圈，需要前进身体长度的几倍？</b><div class="opts"><button class="opt" data-ok="0">1 倍</button><button class="opt" data-ok="1">约 6.28 倍</button><button class="opt" data-ok="0">3.14 倍</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 홱 틀어 지나치고 다시 홱 돌아오기를 반복합니다. 그래서 한도와 알맞은 k가 필요해요." data-wrong="놀이터에서 k와 한도를 4로 올려 먹이 근처를 지켜보세요."><b>问题 3. 若转向系数 k 太大，会出现什么情况？</b><div class="opts"><button class="opt" data-ok="1">冲过食物，绕圈打转</button><button class="opt" data-ok="0">无法改变方向</button><button class="opt" data-ok="0">速度变为两倍</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch07.html">可打印活动单（3 个问题 · 实验记录表 · AI 结果核对表 · 教师答案）→</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>现在蛇能够 S 形摆动、借摩擦前进、弯成圆弧去寻找食物了。到练习场里综合运用这七种方法，解决一些问题吧。</div></div></div>
+</section>
+
+<div class="pager"><a href="ch06.html"><small>← 上一章</small>第 6 章 最快弯曲</a><a class="next" href="practice/"><small>最后一章 →</small>实战练习场</a></div>
+
+<section id="kg" aria-label="知识索引">
+  <h3>知识索引</h3>
+  <dl><dt>曲率</dt><dd>曲线弯曲的快慢。若为圆，则为 1 ÷ 半径</dd><dt>弧长</dt><dd>半径 × 圆心角（弧度）</dd><dt>比例控制</dt><dd>按照与目标的差值成比例地进行调节的方法（b = k × 差值）</dd></dl>
+  <p class="kicker">所有章节的概念与关系，可以从<a href="index.html#export">首页的资料包</a>中获取。</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch07", "nodes": [{"id": "lab:concept/curvature", "type": "Concept", "label": {"ko": "곡률", "en": "Curvature", "zh": "曲率"}, "page": "ch07", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["geom", "math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다."}}, {"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm"}, "page": "ch07", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "‖w‖ = √(w₁² + w₂²)"}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch07", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/model-as-engine", "type": "Concept", "label": {"ko": "엔진 (모델)", "en": "Model as engine"}, "page": "ch07", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch07", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/arc-length", "type": "Concept", "label": {"ko": "호의 길이", "en": "Arc length", "zh": "弧长"}, "page": "ch07", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "반지름 × 각도(라디안). 각도 눈금 한 걸음의 실제 길이."}}, {"id": "lab:concept/multi-head", "type": "Concept", "label": {"ko": "머리 (멀티헤드)", "en": "Multi-head attention"}, "page": "ch07", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch07", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/radian", "type": "Concept", "label": {"ko": "라디안", "en": "Radian"}, "page": "ch07", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "호의 길이로 잰 각도."}}, {"id": "lab:concept/practice-room", "type": "Concept", "label": {"ko": "실전 연습장", "en": "Practice room"}, "page": "ch07", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ml", "biz", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "드론 속도계 공장, 복리 은행, AI 채점실이라는 세 사업장에서 극한을 직접 시뮬레이션해 보는 마지막 장이다."}}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics"}, "page": "ch07", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/distance-angle", "type": "Topic", "label": {"ko": "거리와 각", "en": "Distance and angle"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/multi-head-attention", "type": "Topic", "label": {"ko": "멀티헤드 어텐션", "en": "Multi-head attention"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/curvature", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/model-as-engine", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#why", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/arc-length", "p": "lab:broader", "o": "lab:topic/distance-angle", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/multi-head", "p": "lab:broader", "o": "lab:topic/multi-head-attention", "anchor": "#meaning", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/radian", "p": "lab:broader", "o": "lab:topic/distance-angle", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/practice-room", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/radian", "p": "lab:prerequisiteOf", "o": "lab:concept/arc-length", "anchor": "#why", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/07","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"7장 먹이 쪽으로 어떻게 돌까 — 곡률 · 뱀 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"뱀 수학 연구실 · creature_math_08_snake","schema:about":[{"@id":"lab:concept/curvature"},{"@id":"lab:concept/norm"},{"@id":"lab:concept/prompt"},{"@id":"lab:concept/model-as-engine"},{"@id":"lab:term/judgment"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/curvature","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"곡률","@language":"ko"},{"@value":"Curvature","@language":"en"}],"skos:definition":[{"@value":"닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"‖w‖ = √(w₁² + w₂²)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/model-as-engine","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"엔진 (모델)","@language":"ko"},{"@value":"Model as engine","@language":"en"}],"skos:definition":[{"@value":"판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/arc-length","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"호의 길이","@language":"ko"},{"@value":"Arc length","@language":"en"}],"skos:definition":[{"@value":"반지름 × 각도(라디안). 각도 눈금 한 걸음의 실제 길이.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/distance-angle"}],"skos:broader":[{"@id":"lab:topic/distance-angle"}]},{"@id":"lab:concept/multi-head","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"머리 (멀티헤드)","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"skos:definition":[{"@value":"셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/multi-head-attention"}],"skos:broader":[{"@id":"lab:topic/multi-head-attention"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/radian","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"라디안","@language":"ko"},{"@value":"Radian","@language":"en"}],"skos:definition":[{"@value":"호의 길이로 잰 각도.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/distance-angle"}],"skos:broader":[{"@id":"lab:topic/distance-angle"}],"lab:prerequisiteOf":[{"@id":"lab:concept/arc-length"}]},{"@id":"lab:concept/practice-room","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"실전 연습장","@language":"ko"},{"@value":"Practice room","@language":"en"}],"skos:definition":[{"@value":"드론 속도계 공장, 복리 은행, AI 채점실이라는 세 사업장에서 극한을 직접 시뮬레이션해 보는 마지막 장이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/distance-angle","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"거리와 각","@language":"ko"},{"@value":"Distance and angle","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/multi-head-attention","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"멀티헤드 어텐션","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "第 7 章 怎样转向食物——曲率 · 蛇的数学实验室", "number": "07", "series": "蛇的数学实验室 · creature_math_08_snake", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/curvature", "lab:concept/norm", "lab:concept/prompt", "lab:concept/model-as-engine", "lab:term/judgment"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_08_snake/ch07.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 7장 먹이 쪽으로 어떻게 돌까 — 곡률 · 뱀 수학 연구실. 뱀 수학 연구실 · creature_math_08_snake, v1.1.", "title_ko": "7장 먹이 쪽으로 어떻게 돌까 — 곡률 · 뱀 수학 연구실", "series_ko": "뱀 수학 연구실 · creature_math_08_snake", "suggestedCitation_ko": "안상선 (2026). 7장 먹이 쪽으로 어떻게 돌까 — 곡률 · 뱀 수학 연구실. 뱀 수학 연구실 · creature_math_08_snake, v1.1.", "language": ["zh"], "translationOf": "ch07.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">撰稿 · 安尚善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">简介</a>）· (株)M-Robo 代表 · 插图：GPT 图像 · 引擎 <a href="js/snake-core.js">snake-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch07.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

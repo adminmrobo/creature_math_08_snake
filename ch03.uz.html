@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch03.html", "en": "ch03.en.html", "zh": "ch03.zh.html", "ja": "ch03.ja.html", "uz": "ch03.uz.html", "ru": "ch03.ru.html", "vi": "ch03.vi.html"}, "cur": "uz", "auto": true, "key": "creature_math_08_snake_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3-bob uzunligi oʻzgarmaydigan tana — burchaklarni qoʻshish · ilon matematikasi laboratoriyasi</title>
+<meta name="author" content="Ahn Sangsun (M-Robo kompaniyasi rahbari)">
+<meta name="description" content="Tanani bir xil uzunlikdagi bir nechta boʻgʻinga boʻlamiz va har bir boʻgʻin yoʻnalishini (burchagini) sinus bilan belgilaymiz. Boʻgʻinlarni (cos θ, sin θ) tarzida ketma-ket ulasak, tana hosil boʻladi.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="3-bob uzunligi o‘zgarmaydigan tana — burchaklarni qo‘shish">
+<meta property="og:description" content="Tanani bir xil uzunlikdagi bir nechta boʻgʻinga boʻlamiz va har bir boʻgʻin yoʻnalishini (burchagini) sinus bilan belgilaymiz. Boʻgʻinlarni (cos θ, sin θ) tarzida ketma-ket ulasak, tana hosil boʻladi.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_08_snake/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "길이가 변하지 않는 몸 — 각도 더하기", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "뱀 수학 연구실"}, "teaches": ["서펜노이드 곡선", "정기구학", "삼각비"], "url": "https://adminmrobo.github.io/creature_math_08_snake/ch03.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="3-bob uzunligi oʻzgarmaydigan tana — burchaklarni qoʻshish · ilon matematikasi laboratoriyasi">
+<meta name="dc.title" content="3-bob uzunligi oʻzgarmaydigan tana — burchaklarni qoʻshish · ilon matematikasi laboratoriyasi">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Ilon matematikasi laboratoriyasi · creature_math_08_snake">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch03.html"><link rel="alternate" hreflang="en" href="ch03.en.html"><link rel="alternate" hreflang="zh-CN" href="ch03.zh.html"><link rel="alternate" hreflang="ja" href="ch03.ja.html"><link rel="alternate" hreflang="uz" href="ch03.uz.html"><link rel="alternate" hreflang="ru" href="ch03.ru.html"><link rel="alternate" hreflang="vi" href="ch03.vi.html"><link rel="alternate" hreflang="x-default" href="ch03.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Bob ro‘yxati"><a href="index.html">Bosh sahifa</a><a href="ch01.html">1 sinus toʻlqini</a><a href="ch02.html">2 yurувchi toʻlqin</a><a href="ch03.html" class=on>3 burchaklarni qoʻshish</a><a href="ch04.html">4 egri chiziq uzunligi</a><a href="ch05.html">5 ishqalanish nosimmetrikligi</a><a href="ch06.html">6 eng tez egilish</a><a href="ch07.html">7 egrilik</a><a href="practice/">Oxirgi bob mashqxonasi</a><a href="playground.html">Oʻyin maydoni</a></nav>
+<div class="kicker">Ilon matematikasi laboratoriyasi · 3-bob</div>
+<h1>Uzunligi oʻzgarmaydigan tana — burchaklarni qoʻshish</h1>
+<figure class="hero"><img src="img/scene_02_moa_measure.webp" alt="Moa oʻlchov lentasini ilon-bot egilgan tanasi boʻylab qoʻyib uzunligini oʻlchaydi va boshdan dumgacha toʻgʻri masofa undan qisqaroq ekanini koʻrsatadi." width="1200" height="675"><figcaption>Moa oʻlchov lentasini ilon-bot egilgan tanasi boʻylab qoʻyib uzunligini oʻlchaydi va boshdan dumgacha toʻgʻri masofa undan qisqaroq ekanini koʻrsatadi.</figcaption></figure>
+
+<div class="three">
+  <h3>Birinchi marta kelganlar uchun — bu bobni 3 qatorda</h3>
+  <ol><li><b>Nima qilamiz:</b> tanani bir xil uzunlikdagi bir nechta boʻgʻinga boʻlamiz va har bir boʻgʻin yoʻnalishini (burchagini) sinus bilan belgilaymiz. Boʻgʻinlarni (cos θ, sin θ) tarzida ketma-ket ulasak, tana hosil boʻladi.</li><li><b>Nega muhim:</b> y = A·sin(…) koʻrinishida A ni oshirsak tana choʻziladi. Burchak bilan belgilasak, qanchalik egsak ham tana uzunligi oʻzgarmaydi, faqat boshdan dumgacha masofa qisqaradi.</li><li><b>Amaliyotda:</b> robot qoʻlining boʻgʻin burchaklari bilan barmoq uchining oʻrnini topish (toʻgʻri kinematika), toshbaqa grafikasi, vagonlarni ulash va ilon-robotning “serpenoid egri chizigʻi” — bularning hammasi shu hisob.</li></ol>
+  <p class="note">Kod yoki formulani bilmasangiz ham bo‘ladi. Python kodi pastdagi yig‘ma qutida.</p>
+  <div class="map" aria-label="Umumiy xarita"><span class="">1 sinus toʻlqini</span><i>→</i><span class="">2 yurувchi toʻlqin</span><i>→</i><span class="on">3 burchaklarni qoʻshish</span><i>→</i><span class="">4 egri chiziq uzunligi</span><i>→</i><span class="">5 ishqalanish nosimmetrikligi</span><i>→</i><span class="">6 eng tez egilish</span><i>→</i><span class="">7 egrilik</span></div>
+</div>
+<nav class="jump" aria-label="Bu bob ichida tezkor o‘tish"><a href="#situation">① Vaziyat</a><a href="#why">② Nega</a><a href="#diagram">③ Rasm</a><a href="#experiment">④ Tajriba</a><a href="#meaning">⑤ Ma’no</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Prompt</a><a href="#quiz">⑧ Savol</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Vaziyat — bugungi savol</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>Moa, poyezd egri relsda yursa, vagon uzunligi choʻziladimi?</div></div><div class="say "><img src="img/cast/moa.png" alt="Moa" width="52" height="52"><div class="b"><span class="who">Moa</span>Yoʻq! Har bir vagon uzunligi oʻsha-oʻsha, faqat vagonlar qiyshayadi xolos.</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>Ilon ham shunday. Shuning uchun dvigatel “necha santimetr yonga” emas, “har bir boʻgʻin necha gradus” deb sinus bilan belgilaydi.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Nega bu usul?</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Nega bu usul?</h3>
+      <p><b>Muammo</b> — y = A·sin(2πx ÷ λ) bilan chizilgan tana A ni oshirsak egri chiziq uzayadi. Uzunligi 1 boʻlgan ilon faqat tebransa-yu, 1.3 boʻlib qolsa — bu notoʻgʻri.</p>
+      <p><b>Oldingi usulning chegarasi</b> — uzayganicha λ ni kamaytirib tenglash mumkin, lekin A oʻzgarganda hisobni qaytadan qilish kerak va bosh bilan dum qayerga borishini bilish qiyin.</p>
+      <p><b>Yechim</b> — boʻgʻin uzunligi Δs ni oʻzgarmas qoldirib, faqat yoʻnalishni θᵢ = A·sin(2π(sᵢ ÷ λ − f·t)) bilan belgilaymiz. Boʻgʻin uchi = oldingi uch + Δs·(cos θᵢ, sin θᵢ).</p>
+      <div class="easy"><b>Oddiy qilib aytganda</b> — “bir qadam oldinga, chapga 30 gradus burilib yana bir qadam…” deb yursangiz, qadam uzunligi bir xil, faqat yoʻnalish oʻzgaradi. Bosib oʻtilgan masofa qadamlar soni × qadam uzunligi boʻladi.</div>
+    </div>
+    <div class="box math">
+      <h3>Matematik formulalardan qiynalgan yordamchi o‘rniga so‘rab beradi</h3>
+      <div class="qa"><img src="img/cast/moa.png" alt="Moa"><div><b>Moa</b> cos θ bilan sin θ ni nega birga ishlatamiz? Bitta burchakdan ikkitasi chiqadimi?</div></div>
+      <p class="school">Maktab matematikasi bilan: trigonometrik nisbatlar (gipotenuzasi 1 boʻlgan toʻgʻri burchakli uchburchakda tagi cos θ, balandligi sin θ), vektorlarni qoʻshish</p>
+      <div class="formula">θᵢ = A · sin(2π · (sᵢ ÷ λ − f·t))<br>(xᵢ₊₁, yᵢ₊₁) = (xᵢ, yᵢ) + Δs · (cos θᵢ, sin θᵢ)<br>Tana uzunligi = boʻgʻinlar soni × Δs (A ga bogʻliq emas, doimiy)</div>
+      <table class="parts"><tr><th>Bo‘lak</th><th>O‘qish va ma’nosi</th></tr><tr><td><b>θᵢ</b></td><td>i-boʻgʻin yoʻnalgan burchak (radian)</td></tr><tr><td><b>cos θ</b></td><td>Uzunligi 1 boʻlgan boʻgʻinning oldinga (gorizontal) ulushi</td></tr><tr><td><b>sin θ</b></td><td>Oʻsha boʻgʻinning yonga (vertikal) ulushi. cos² + sin² = 1 boʻlgani uchun boʻgʻin uzunligi doim 1</td></tr><tr><td><b>Σ (ketma-ket ulash)</b></td><td>Uchlarni ketma-ket qoʻshib, butun tananing shaklini olamiz</td></tr></table>
+      <h3 style="margin-top:12px">Sonlar bilan bir marta ko‘rib chiqing</h3>
+      <ul class="calc"><li>Uzunligi 1 boʻlgan 4 ta boʻgʻin, burchaklar 0°, 30°, 0°, −30°</li><li>1-uch (1, 0) → 2-uch (1 + 0.866, 0.5) = <b>(1.866, 0.5)</b> → 3-uch (2.866, 0.5) → 4-uch <b>(3.732, 0)</b></li><li>Tana uzunligi 4 boʻlib qoladi, lekin boshdan dumgacha toʻgʻri masofa <b>3.732</b></li><li>Tana uzunligi 1, 48 ta boʻgʻin: eng katta egilish A = 0.3 → toʻgʻri masofa <b>0.978</b>, A = 0.9 → <b>0.808</b>, A = 1.4 → <b>0.567</b> (tana uzunligi uchalasida 1.000)</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/moa.png" alt="Moa"><div><b>Moa</b> demak, bitta burchak “oldinga qancha, yonga qancha” ikkalasini birdan belgilar ekan. Shuning uchun ikkalasini birga ishlatamiz.</div></div>
+    </div>
+  </div>
+  <p class="relax">Shu yerda bir to‘xtasangiz ham bo‘ladi. Yuqoridagi hisoblar pastdagi tajriba paneli va Python kodida xuddi shu qiymatlar bilan qayta chiqadi.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Rasmda ko‘rish</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 280" role="img" aria-label="Uzunligi 1 boʻlgan toʻrtta boʻgʻinni 0°, 30°, 0°, −30° burchaklar bilan ketma-ket ulab, uchlari (1,0), (1.866,0.5), (2.866,0.5), (3.732,0) boʻlgani va bitta boʻgʻinning cos θ (gorizontal) va sin θ (vertikal) qismlarini toʻgʻri burchakli uchburchak sifatida koʻrsatuvchi rasm">
+<rect width="860" height="280" fill="#fff"/>
+<g stroke="#2f8f63" stroke-width="10" stroke-linecap="round"><line x1="60" y1="200" x2="200" y2="200"/><line x1="200" y1="200" x2="321" y2="130"/><line x1="321" y1="130" x2="461" y2="130"/><line x1="461" y1="130" x2="582" y2="200"/></g>
+<g fill="#e0952f"><circle cx="60" cy="200" r="7"/><circle cx="200" cy="200" r="7"/><circle cx="321" cy="130" r="7"/><circle cx="461" cy="130" r="7"/><circle cx="582" cy="200" r="7"/></g>
+<text x="185" y="228" font-size="14" fill="#5b6878">(1, 0)</text><text x="280" y="115" font-size="14" fill="#5b6878">(1.866, 0.5)</text><text x="430" y="115" font-size="14" fill="#5b6878">(2.866, 0.5)</text><text x="560" y="228" font-size="14" fill="#5b6878">(3.732, 0)</text>
+<text x="110" y="190" font-size="14" fill="#2f8f63">0°</text><text x="236" y="178" font-size="14" fill="#2f8f63">30°</text><text x="380" y="122" font-size="14" fill="#2f8f63">0°</text><text x="530" y="158" font-size="14" fill="#2f8f63">−30°</text>
+<line x1="60" y1="250" x2="582" y2="250" stroke="#e2577f" stroke-dasharray="5 4"/><text x="250" y="270" font-size="14" fill="#e2577f">Toʻgʻri masofa 3.732 &lt; tana uzunligi 4</text>
+<g transform="translate(650 60)"><line x1="0" y1="140" x2="160" y2="140" stroke="#2f7fb8" stroke-width="3"/><line x1="160" y1="140" x2="160" y2="48" stroke="#e2577f" stroke-width="3"/><line x1="0" y1="140" x2="160" y2="48" stroke="#2f8f63" stroke-width="6" stroke-linecap="round"/>
+<text x="40" y="162" font-size="15" fill="#2f7fb8">cos θ (oldinga)</text><text x="166" y="100" font-size="15" fill="#e2577f">sin θ</text><text x="40" y="84" font-size="15" fill="#2f8f63">uzunligi 1</text><text x="20" y="132" font-size="14" fill="#5b6878">θ</text></g>
+</svg><figcaption>Har bir boʻgʻin uchun faqat yoʻnalishni belgilab ketma-ket ulaymiz. Tana uzunligi boʻgʻinlar soniga teng qoladi, lekin toʻgʻri masofa qisqaradi.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ O‘zingiz harakatlantirib ko‘ring</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>Eng katta egilish A ni 0 dan 1.6 gacha suring. Tana uzunligi va boshdan dumgacha masofa qanday oʻzgaradi?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="AbaBot" width="52" height="52"><div class="b"><span class="who">AbaBot</span>Qancha egilsa, tana shunchalik uzayadi! S harfi kattalashadi-ku.</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="Pashsha" width="52" height="52"><div class="b"><span class="who">Pashsha tadqiqotchisi</span>“y = A·sin bilan chizish”ni yoqib, yana qarab chiq. Uzayadigan oʻsha ekan.</div></div><div class="say "><img src="img/cast/moa.png" alt="Moa" width="52" height="52"><div class="b"><span class="who">Moa</span>Burchak bilan chizsak, tana uzunligi doim 1.000 boʻlib qoladi. Faqat toʻgʻri masofa 0.808, 0.567 ga qisqaradi — xuddi vagonlar kabi.</div></div></div>
+  <div id="anim" data-hint="초록이 각도로 그린 몸(길이 고정), 회색 점선이 y = A·sin으로 그린 몸입니다. 읽기 줄의 두 길이를 비교해 보세요." data-alt="길이가 변하지 않는 몸 — 각도 더하기 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?amp=1.4">3D oʻyin maydonida bu qiymatni oʻzgartirib koʻring →</a>
+  <details class="fold"><summary>15 soniyali shortsda qayta koʻring <span class="sub">video/shorts/short_ch3.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch3.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="3-bob 15 soniyali shorts: savol, tajriba ekrani va raqamli subtitrlar"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ Bu sonlar nimani anglatadi</h2>
+  <div class="cols"><div><h3>Kundalik hayotda</h3><p>Bir xil qadam bilan yurib yoʻnalishni oʻzgartirish, qiyshiq relsda yuradigan poyezd va munchoqli zanjirni burab qoʻyish — hammasi “uzunlik oʻzgarmaydi, faqat yoʻnalish oʻzgaradi” degani.</p></div><div><h3>Amaliyotda</h3><p>Robot qoʻli burchaklarini bilsak, barmoq uchining oʻrnini shu usul bilan (toʻgʻri kinematika) hisoblaydi. Ilon-robot tadqiqotlarida burchaklari sinusga teng oʻzgaradigan bu tana shakli “serpenoid egri chizigʻi” deb ataladi.</p></div></div>
+  <div class="limit"><h3>Bu usulning chegarasi — bu yerda soddalashtirildi</h3><p>Tanani 48 boʻgʻinga boʻlganimiz uchun juda yaqindan qarasangiz, u sinib tushgan chiziq boʻladi. Boʻgʻinlarni koʻpaytirsak silliqlashadi, lekin hisob ham koʻpayadi. Haqiqiy ilonda umurtqalar 200–400 ta boʻlgani uchun ancha silliq. Bu yerdagi tana esa faqat tekislikda, yuqoriga koʻtarilmaydi.</p><p class="kicker" style="margin:6px 0 0">Serpenoid egri chizigʻi: Hirose, S. (1993) Biologically Inspired Robots, Oxford University Press — burchaklari sinus boʻyicha oʻzgaradigan ilon tanasi</p></div>
+  <div class="box" style="margin-top:14px"><h3>Qo‘shimcha o‘qish — laboratoriyaning boshqa maqolalaridan davom eting</h3><ul><li><a href="https://adminmrobo.github.io/hello_space_lab/03_polar.html">Koordinatalar birinchi qadam, 3-bob · qutb koordinatalari</a> — uzunlik va burchak → (cos θ, sin θ)</li><li><a href="https://adminmrobo.github.io/math_basic_for_ai_dictionary/03_vector_ops.html">Matematika lugʻati, 3-bob · vektor amallari</a> — strelkalarni qoʻshish</li></ul><p class="kicker" style="margin:6px 0 0">Ko‘proq maqolalar: <a href="https://ahnboat.xyz/articlestudy/">ahnboat.xyz · Article &amp; Study</a> · <a href="https://adminmrobo.github.io/">adminmrobo.github.io</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Python bilan xuddi shu qiymatlarni tekshirish</h2>
+  <p>Quyidagi kod shu bobdagi hisob-kitobning aynan o‘zi. Haqiqatan bajarilgan chiqish va grafik ham qo‘shib berilgan.</p>
+  <details class="fold"><summary>Darsning Python kodiga qarab (bilmasangiz ham boʻladi) <span class="sub">python/ch03_angles.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Kod qatori</th><th>Ma’nosi</th></tr><tr><td><code>th = A * np.sin(2 * np.pi * (K * s / L - f * t))</code></td><td>har bir boʻgʻin yoʻnalishi θ (yurувchi toʻlqin burchakka joylangan)</td></tr><tr><td><code>np.cumsum(np.cos(th) * ds)</code></td><td>Gorizontal ulushlarni ketma-ket qoʻshib x koordinata (Σ)</td></tr><tr><td><code>np.hypot(np.diff(px), np.diff(py))</code></td><td>Boʻgʻin uzunligini qayta oʻlchash → yigʻindi 1.000 ekanini tekshirish</td></tr></table>
+    <pre class="code"><code># 3-bob burchaklarni qoʻshib tana yasash — har bir boʻgʻin uchun burchak θ = A·sin(2π(s ÷ λ − f·t)) ni belgilab, (cos θ, sin θ) ni ketma-ket ulaymiz.
+# Ishga tushirish: python ch03_angles.py  →  ch03_angles.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+# Kichik misol: uzunligi 1 boʻlgan 4 ta boʻgʻin, burchaklar 0°, 30°, 0°, −30°
+x = y = 0.0
+for k, deg in enumerate((0, 30, 0, -30), 1):
+    th = np.radians(deg); x += np.cos(th); y += np.sin(th)
+    print(f&quot;Boʻgʻin {k} (burchak {deg:&gt;3}°): uchi = ({x:.3f}, {y:.3f})&quot;)
+
+def body(A, N=48, L=1.0, K=1.0, t=0.0, f=0.8):
+    s = (np.arange(N) + 0.5) / N * L; ds = L / N
+    th = A * np.sin(2 * np.pi * (K * s / L - f * t))
+    px = np.concatenate([[0], np.cumsum(np.cos(th) * ds)]); py = np.concatenate([[0], np.cumsum(np.sin(th) * ds)])
+    return px, py
+for A in (0.3, 0.9, 1.4):
+    px, py = body(A)
+    length = np.sum(np.hypot(np.diff(px), np.diff(py)))
+    print(f&quot;Eng katta egilish A = {A} (taxminan {np.degrees(A):.0f}°): tana uzunligi {length:.3f}, boshdan dumgacha toʻgʻri masofa {px[-1]:.3f}&quot;)
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 3.8), dpi=110)
+xs = np.cumsum([0, *np.cos(np.radians([0, 30, 0, -30]))]); ys = np.cumsum([0, *np.sin(np.radians([0, 30, 0, -30]))])
+a1.plot(xs, ys, &quot;-o&quot;, color=&quot;#2f7fb8&quot;); a1.set_aspect(&quot;equal&quot;); a1.set_title(&quot;4 links: angles 0, 30, 0, -30 deg&quot;)
+for A, col in ((0.3, &quot;#7bd389&quot;), (0.9, &quot;#2f7fb8&quot;), (1.4, &quot;#e2577f&quot;)):
+    px, py = body(A); a2.plot(px, py, color=col, lw=2, label=f&quot;A = {A} rad&quot;)
+a2.set_aspect(&quot;equal&quot;); a2.legend(fontsize=8); a2.set_title(&quot;Same length 1, different bending A&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch03_angles.png&quot;)
+</code></pre>
+    <h3>Ishga tushirganda chiqadigan natija</h3>
+    <div class="out">Boʻgʻin 1 (burchak   0°): uchi = (1.000, 0.000)
+Boʻgʻin 2 (burchak  30°): uchi = (1.866, 0.500)
+Boʻgʻin 3 (burchak   0°): uchi = (2.866, 0.500)
+Boʻgʻin 4 (burchak -30°): uchi = (3.732, 0.000)
+Eng katta egilish A = 0.3 (taxminan 17°): tana uzunligi 1.000, boshdan dumgacha toʻgʻri masofa 0.978
+Eng katta egilish A = 0.9 (taxminan 52°): tana uzunligi 1.000, boshdan dumgacha toʻgʻri masofa 0.808
+Eng katta egilish A = 1.4 (taxminan 80°): tana uzunligi 1.000, boshdan dumgacha toʻgʻri masofa 0.567</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_08_snake/blob/main/python/notebooks/ch03_angles.ipynb">Colab’da darhol ishga tushirish (oʻrnatmasdan) →</a></p>
+  <figure class="result"><img src="img/py/ch03_angles.webp" alt="Uzunligi oʻzgarmaydigan tana — burchaklarni qoʻshish Python natijasi grafigi" loading="lazy"><figcaption class="kicker">python/ch03_angles.py ishga tushirish natijasi</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ Bu kodni AI yozib berishi uchun</h2>
+  <div class="prompt"><h3>Kod yozish uchun prompt</h3><button class="btn copy">Promptni nusxalash</button><pre>Python (numpy, matplotlib) yordamida “burchaklarni qoʻshib ilon tanasi yasash” kodini yozing.
+- Avval uzunligi 1 boʻlgan 4 ta boʻgʻinni 0, 30, 0, −30 gradus burchaklar bilan ketma-ket ulang va har bir boʻgʻin uchini uchinchi oʻnlik raqamgacha chiqaring.
+- Tana uzunligi 1 ni 48 boʻgʻinga boʻling. Boʻgʻin oʻrtasidagi oʻrin s da yoʻnalish θ = A × sin(2π × s). (cos θ, sin θ) × boʻgʻin uzunligini ketma-ket qoʻshib tana nuqtalarini hosil qiling.
+- A = 0.3, 0.9, 1.4 uchun “boʻgʻin uzunliklari yigʻindisi (tana uzunligi)” va “boshdan dumgacha toʻgʻri masofa” ni chiqaring.
+- Ikki grafik: chapda 4 boʻgʻinli misol, oʻngda A ning uch xil tana shakli. Oʻqlar nisbati teng boʻlsin. Grafik yozuvlari inglizcha boʻlsin.</pre></div>
+  <div class="aicheck"><h3>AI hukm bo‘limi — AI bergan kodda avval shularni tekshiring</h3><ol><li>Burchaklarni qoʻshmasdan, har bir boʻgʻinga toʻgʻridan-toʻgʻri y = sin(…) yozmaganmisiz — aks holda 1-bobdagidek tana uzunligi 1 dan uzun chiqadi. Chiqarilgan tana uzunligi A ga bogʻliq emas, 1.000 ekanini koʻring.</li><li>np.sin ga gradusni (°) toʻgʻridan-toʻgʻri qoʻymaganmisiz — 30 qoʻysangiz 30 radian boʻladi va uch (1.866, 0.5) emas, notoʻgʻri chiqadi. np.radians orqali oʻtkazish kerak.</li><li>cos va sin ni almashtirib yozmaganmisiz — burchagi 0 boʻlgan boʻgʻin yonga (vertikal) ketsa, demak almashgan.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">Yuqoridagi roʻyxat bunday kodni yozishda koʻp uchraydigan xatolar turi. Tekshirish uchun AI yozgan kodni <code>ai.py</code> nomi bilan saqlang va <a href="python/check_ai.py">check_ai.py</a> bilan etalon qiymatlarga solishtiring: <code>python check_ai.py ch03 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Tekshiruv savollari</h2>
+  <div class="quiz" data-right="맞아요. cos 60° = 0.5. 옆으로는 sin 60° = 0.866만큼 갑니다." data-wrong="앞으로 가는 몫은 cos θ예요. 60도면 많이 기울어 앞으로는 절반만 갑니다."><b>1-savol. Uzunligi 1 boʻlgan boʻgʻinni 60 gradus yoʻnalishga qoʻysak, oldinga (gorizontal) qancha yuradi?</b><div class="opts"><button class="opt" data-ok="1">0.5</button><button class="opt" data-ok="0">0.866</button><button class="opt" data-ok="0">1</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. A = 0.3 → 0.978, 0.9 → 0.808, 1.4 → 0.567. 몸 길이는 늘 1입니다." data-wrong="마디 길이를 고정했으니 몸 길이는 변하지 않아요. 무엇이 줄어들까요?"><b>2-savol. Burchaklar bilan tana yasaganda eng katta egilish A ni oshirsak nima boʻladi?</b><div class="opts"><button class="opt" data-ok="0">tana uzunligi uzayadi</button><button class="opt" data-ok="1">tana uzunligi oʻzgarmaydi, boshdan dumgacha masofa qisqaradi</button><button class="opt" data-ok="0">ikkalasi ham oʻzgarmaydi</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. (1, 0) + (cos 90°, sin 90°) = (1, 0) + (0, 1) = (1, 1)." data-wrong="두 번째 마디는 90도라 옆(위)으로만 1 갑니다."><b>3-savol. Uzunligi 1 boʻlgan ikki boʻgʻinni 0 va 90 gradusda ulasak, uchi qayerda boʻladi?</b><div class="opts"><button class="opt" data-ok="0">(2, 0)</button><button class="opt" data-ok="1">(1, 1)</button><button class="opt" data-ok="0">(1.414, 0)</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch03.html">Chop etiladigan ish varaqasi (3 ta savol · tajriba yozuv jadvali · AI natijalarini tekshirish jadvali · oʻqituvchi javoblari) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>Tana uzunligini saqladik, lekin “egilgan tana haqiqatda qancha uzun” degan savol qoldi. Keyingi bobda egri chiziqning uzunligini Pifagor bilan oʻlchaymiz.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch02.html"><small>← oldingi bob</small>2-bob yurувchi toʻlqin</a><a class="next" href="ch04.html"><small>keyingi bob →</small>4-bob egri chiziq uzunligi</a></div>
+
+<section id="kg" aria-label="Bilimlar indeksi">
+  <h3>Bilimlar indeksi</h3>
+  <dl><dt>Serpenoid egri chizigʻi</dt><dd>Boʻgʻin yoʻnalishi sinus boʻyicha oʻzgaradigan ilon tanasi shakli. Tana uzunligi doim bir xil</dd><dt>Toʻgʻri kinematika</dt><dd>Boʻgʻin burchaklari bilan uch nuqtaning oʻrnini hisoblash usuli</dd><dt>Trigonometrik nisbatlar</dt><dd>Gipotenuzasi 1 boʻlgan toʻgʻri burchakli uchburchakda tagi cos θ, balandligi sin θ</dd></dl>
+  <p class="kicker">Barcha boblarning tushuncha va bog‘lanishlarini <a href="index.html#export">bosh sahifadagi to‘plamdan</a> olishingiz mumkin.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch03", "nodes": [{"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm"}, "page": "ch03", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "‖w‖ = √(w₁² + w₂²)"}}, {"id": "lab:concept/multi-head", "type": "Concept", "label": {"ko": "머리 (멀티헤드)", "en": "Multi-head attention"}, "page": "ch03", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch03", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch03", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch03", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/curvature", "type": "Concept", "label": {"ko": "곡률", "en": "Curvature", "uz": "Egrilik"}, "page": "ch03", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["geom", "math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다."}}, {"id": "lab:concept/vector", "type": "Concept", "label": {"ko": "벡터", "en": "Vector"}, "page": "ch03", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "숫자 한 줄. 데이터 한 행, 가중치, 임베딩"}}, {"id": "lab:concept/model-as-engine", "type": "Concept", "label": {"ko": "엔진 (모델)", "en": "Model as engine"}, "page": "ch03", "anchor": "#situation", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종."}}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics"}, "page": "ch03", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/multi-head-attention", "type": "Topic", "label": {"ko": "멀티헤드 어텐션", "en": "Multi-head attention"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch03", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vector-spaces", "type": "Topic", "label": {"ko": "벡터공간", "en": "Vector spaces"}, "page": "ch03", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "ch03", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/multi-head", "p": "lab:broader", "o": "lab:topic/multi-head-attention", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/curvature", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:broader", "o": "lab:topic/vector-spaces", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/model-as-engine", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#situation", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:hasPart", "o": "lab:concept/norm", "anchor": "#why", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/03","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"3장 길이가 변하지 않는 몸 — 각도 더하기 · 뱀 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"뱀 수학 연구실 · creature_math_08_snake","schema:about":[{"@id":"lab:concept/norm"},{"@id":"lab:concept/multi-head"},{"@id":"lab:concept/prompt"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/token"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"‖w‖ = √(w₁² + w₂²)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:concept/multi-head","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"머리 (멀티헤드)","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"skos:definition":[{"@value":"셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/multi-head-attention"}],"skos:broader":[{"@id":"lab:topic/multi-head-attention"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/curvature","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"곡률","@language":"ko"},{"@value":"Curvature","@language":"en"}],"skos:definition":[{"@value":"닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/vector","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"벡터","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"숫자 한 줄. 데이터 한 행, 가중치, 임베딩","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/vector-spaces"}],"skos:broader":[{"@id":"lab:topic/vector-spaces"}],"lab:hasPart":[{"@id":"lab:concept/norm"}]},{"@id":"lab:concept/model-as-engine","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"엔진 (모델)","@language":"ko"},{"@value":"Model as engine","@language":"en"}],"skos:definition":[{"@value":"판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#situation","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}]},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/multi-head-attention","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"멀티헤드 어텐션","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/vector-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터공간","@language":"ko"},{"@value":"Vector spaces","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "3-bob uzunligi oʻzgarmaydigan tana — burchaklarni qoʻshish · ilon matematikasi laboratoriyasi", "number": "03", "series": "Ilon matematikasi laboratoriyasi · creature_math_08_snake", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/norm", "lab:concept/multi-head", "lab:concept/prompt", "lab:term/judgment", "lab:concept/token"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_08_snake/ch03.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 3장 길이가 변하지 않는 몸 — 각도 더하기 · 뱀 수학 연구실. 뱀 수학 연구실 · creature_math_08_snake, v1.1.", "title_ko": "3장 길이가 변하지 않는 몸 — 각도 더하기 · 뱀 수학 연구실", "series_ko": "뱀 수학 연구실 · creature_math_08_snake", "suggestedCitation_ko": "안상선 (2026). 3장 길이가 변하지 않는 몸 — 각도 더하기 · 뱀 수학 연구실. 뱀 수학 연구실 · creature_math_08_snake, v1.1.", "language": ["uz"], "translationOf": "ch03.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Matn · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">tanishtiruv</a>) · M-Robo kompaniyasi rahbari · Rasm: GPT image · Dvigatel <a href="js/snake-core.js">snake-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch03.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

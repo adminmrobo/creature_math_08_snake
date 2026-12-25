@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ja", "auto": true, "key": "creature_math_08_snake_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>最終章 · 実戦演習室 · 蛇数学研究室</title>
+<meta name="author" content="Ahn Sangsun（株式会社M-Robo 代表）">
+<meta name="description" content="蛇型ロボット救助隊、アニメーションスタジオ、物流倉庫 — 蛇の数学を仮想の仕事場で直接運営してみる演習室">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="実戦演習室 · 蛇数学研究室">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_08_snake/img/og_cover.jpg">
+<link rel="icon" href="../img/favicon.svg">
+<link rel="stylesheet" href="../css/lab.css">
+<style>
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:18px 0 6px; }
+  .tabs a { text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:7px 14px; color:var(--ink); font-size:14px; }
+  .tabs a.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .sit { border:1px solid var(--line); background:var(--soft); border-radius:14px; padding:16px 18px; margin:16px 0; }
+  .sit h2 { margin:0 0 6px; font-size:19px; }
+  .ctlgrid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0; }
+  @media (max-width:760px){ .ctlgrid { grid-template-columns:1fr; } }
+  .ctlbox { border-radius:14px; padding:14px 16px; min-width:0; }
+  .ctlbox.env { background:#eef8f2; border:1px solid #cfe9da; }
+  .ctlbox.dec { background:#eef5fb; border:1px solid #d5e5f3; }
+  .ctlbox h3 { font-size:14px; margin:0 0 4px; }
+  .ctlbox label { display:flex; justify-content:space-between; font-size:13.5px; margin-top:8px; }
+  .ctlbox label .v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .ctlbox.env label .v { color:var(--ok); }
+  .ctlbox input[type=range] { width:100%; }
+  .ctlbox.env input { accent-color:var(--ok); } .ctlbox.dec input { accent-color:var(--accent); }
+  .cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:14px 0; }
+  @media (max-width:760px){ .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .card { border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-width:0; }
+  .card small { display:block; color:var(--sub); font-size:12px; line-height:1.4; }
+  .card b { font-size:20px; font-family:ui-monospace,monospace; }
+  .card.good { border-color:#bfe3cf; background:#f2faf5; } .card.good b { color:var(--ok); }
+  .card.bad { border-color:#f3d6de; background:#fdf6f8; } .card.bad b { color:#c2416b; }
+  .graphs { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:760px){ .graphs { grid-template-columns:1fr; } }
+  .graphs figure { margin:0; border:1px solid var(--line); border-radius:12px; padding:10px; min-width:0; }
+  .graphs svg { width:100%; height:auto; display:block; }
+  .graphs figcaption { font-size:12.5px; color:var(--sub); margin-top:4px; }
+  .missions { list-style:none; padding:0; margin:10px 0; }
+  .missions li { border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; display:flex; gap:10px; align-items:flex-start; }
+  .missions li .st { flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:13px; border:2px solid var(--line); color:var(--sub); }
+  .missions li.pass { border-color:#bfe3cf; background:#f2faf5; }
+  .missions li.pass .st { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .missions li small { display:block; color:var(--sub); font-size:12.5px; }
+  .back { font-size:14px; }
+  .wrapup { border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-top:56px; }
+</style>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章の目次">
+  <a href="../index.html">トップ</a><a href="../ch01.html">1 正弦波</a><a href="../ch02.html">2 進行波</a><a href="../ch03.html">3 角度の足し算</a><a href="../ch04.html">4 曲線の長さ</a><a href="../ch05.html">5 摩擦の非対称</a><a href="../ch06.html">6 最も速い曲げ</a><a href="../ch07.html">7 曲率</a><a class="on" href="./">最終章 演習室</a><a href="../playground.html">遊び場</a>
+</nav>
+<div class="kicker">蛇数学研究室 · 最終章</div>
+<h1>実戦演習室 — 蛇の数学で仕事場を運営してみる</h1>
+<p class="lead">学んだ計算を仮想の仕事場三か所で直接使います。緑の箱は変えられない<b>環境の条件</b>、青の箱は自分が決める<b>決定</b>です。ミッションは自分で値を動かした後にだけ判定します。</p>
+
+<div class="tabs" role="tablist">
+  <a href="#rescue" data-tab="rescue">① 蛇型ロボット救助隊</a>
+  <a href="#studio" data-tab="studio">② アニメーションスタジオ</a>
+  <a href="#depot" data-tab="depot">③ 物流倉庫のルート探し</a>
+</div>
+
+<div id="scene"></div>
+
+<div class="wrapup">
+  <h2>三つの場面が一緒に問うこと</h2>
+  <p>三か所とも「よさそうな方へ最後まで押すと、別の所で問題が起きる」ことを確かめました。救助隊では体を大きく曲げても逆に遅くなり、スタジオでは振幅だけ上げると同じ体にS字が多く入ってレーンを越え、倉庫では急に曲がりすぎると壁にぶつかりました。環境が変わっても結論が保たれるか確かめる習慣が、AIの出した数字を判断するときにもそのまま使われます。</p>
+  <p class="relax">この演習室の数字は教育用の例です。実際の救助ロボットの設計、アニメーション制作、物流自動化の助言ではありません。模型は各章で明かしたとおり単純に作ってあります（速さに比例する摩擦、同じ角度で置かれたジグザグの体、平らな床）。</p>
+</div>
+
+<footer class="foot">文 · アン・サンソン（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">紹介</a>）· M-Robo株式会社 代表 · 記録はこのタブにだけ残り、保存しません。</footer>
+</main>
+
+<script type="module">
+import { MiniSnake } from '../js/anim/common.js';
+import { curveLength } from '../js/snake-core.js';
+const CAST = { doctor: ['博士', '../img/cast/doctor.png', 'doctor'], bot: ['アバボット', '../img/cast/jupanbot.png', 'bot'], fly: ['ショウジョウバエ', '../img/cast/fruitfly.png', 'fly'],
+  haru: ['ハル', '../img/cast/haru.png', ''], sia: ['シア', '../img/cast/sia.png', ''], moa: ['モア', '../img/cast/moa.png', ''] };
+const f = (x, d = 2) => (Math.abs(x) < 1e-9 ? 0 : x).toFixed(d);
+const big = x => Math.round(x).toLocaleString();
+
+// ── 작은 SVG 선 그래프 ───────────────────────────────────
+function chart({ w = 420, h = 240, xs, series, xmin, xmax, ymin, ymax, marks = [], vlines = [], bands = [], xlabel = '', ylabel = '', zero = false }) {
+  const L = 44, R = 12, T = 14, B = 34, X = x => L + (x - xmin) / (xmax - xmin) * (w - L - R), Y = y => T + (1 - (y - ymin) / (ymax - ymin)) * (h - T - B);
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${ylabel} グラフ"><rect width="${w}" height="${h}" fill="#fff"/>`;
+  for (const b of bands) s += `<rect x="${X(b[0])}" y="${T}" width="${Math.max(0, X(b[1]) - X(b[0]))}" height="${h - T - B}" fill="${b[2] || '#2e9d6a'}" opacity=".12"/>`;
+  s += `<line x1="${L}" y1="${h - B}" x2="${w - R}" y2="${h - B}" stroke="#c9d3dd"/><line x1="${L}" y1="${T}" x2="${L}" y2="${h - B}" stroke="#c9d3dd"/>`;
+  if (zero && ymin < 0 && ymax > 0) s += `<line x1="${L}" y1="${Y(0)}" x2="${w - R}" y2="${Y(0)}" stroke="#9bb7cc" stroke-dasharray="4 4"/>`;
+  for (const v of vlines) s += `<line x1="${X(v.x)}" y1="${T}" x2="${X(v.x)}" y2="${h - B}" stroke="${v.c}" stroke-dasharray="5 4"/><text x="${X(v.x) + 4}" y="${T + 12}" font-size="11" fill="${v.c}">${v.t}</text>`;
+  for (const sr of series) s += `<polyline fill="none" stroke="${sr.c}" stroke-width="2.2" points="${xs.map((x, i) => `${X(x).toFixed(1)},${Y(Math.max(ymin, Math.min(ymax, sr.y[i]))).toFixed(1)}`).join(' ')}"/>`;
+  for (const m of marks) s += `<circle cx="${X(m.x)}" cy="${Y(Math.max(ymin, Math.min(ymax, m.y)))}" r="${m.r || 6}" fill="${m.c}" stroke="#fff" stroke-width="2"/>${m.t ? `<text x="${X(m.x) > w - 90 ? X(m.x) - 8 : X(m.x) + 8}" y="${Y(Math.max(ymin, Math.min(ymax, m.y))) - 8}" font-size="11.5" fill="${m.c}" text-anchor="${X(m.x) > w - 90 ? 'end' : 'start'}">${m.t}</text>` : ''}`;
+  s += `<text x="${w - R}" y="${h - 8}" font-size="11.5" fill="#5b6878" text-anchor="end">${xlabel}</text><text x="${L}" y="${T - 2}" font-size="11.5" fill="#5b6878">${ylabel}</text>`;
+  s += `<text x="${L - 6}" y="${Y(ymax) + 10}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymax, 2)}</text><text x="${L - 6}" y="${Y(ymin)}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymin, 2)}</text>`;
+  s += `<text x="${L}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3">${f(xmin, 2)}</text><text x="${w - R}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(xmax, 2)}</text>`;
+  return s + '</svg>';
+}
+
+// ── 장면 ① 뱀 로봇 구조대 (5장·6장) ─────────────────────
+// 몸 길이 1 m 뱀 로봇. 물결 한 번에 몸이 몸 길이만큼 미끄러져 지나감 → 빠르기 = f × 1 m × v(θ, r)
+const vRatio = (deg, r) => { const t = deg * Math.PI / 180, c = Math.cos(t), s = Math.sin(t); return c * (r - 1) * s * s / (c * c + r * s * s); };
+const DIST = 30, TLIM = 120, WMAX = 3.0;          // 거리 30 m, 120초 안, 관절 각속도 한도 3 rad/s
+const RESCUE = {
+  id: 'rescue', title: '① 蛇型ロボット救助隊', learn: [['../ch05.html', '5章 摩擦の非対称'], ['../ch06.html', '6章 最も速い曲げ']],
+  situation: `崩れた建物のすき間に体長1 mの蛇型ロボットを送り、${DIST} m 先の救助要請信号まで ${TLIM}秒以内に到達させてください。関節モーターは1秒に ${WMAX} ラジアンより速く回せません（関節の角速度 = 2π × f × 曲げ）。今の設定（曲げ75度、1秒に0.3回）では遅すぎます。曲げと振る回数を決めてください。`,
+  env: [{ k: 'r', label: '床の摩擦比 r（横 ÷ 前）', min: 1.5, max: 30, step: 0.5, v: 6, d: 1 },
+        { k: 'dist', label: '救助信号までの距離（m）', min: 15, max: 45, step: 1, v: DIST, d: 0 }],
+  dec: [{ k: 'deg', label: '体の曲げ角 θ（度）', min: 5, max: 85, step: 1, v: 75, d: 0 },
+        { k: 'f', label: '1秒に振る回数 f', min: 0.05, max: 1.5, step: 0.05, v: 0.3 }],
+  compute(v) {
+    const vr = vRatio(v.deg, v.r), speed = v.f * vr, time = speed > 0 ? v.dist / speed : Infinity, w = 2 * Math.PI * v.f * v.deg * Math.PI / 180;
+    const ok = time <= TLIM && w <= WMAX;
+    const xs = [], ys = []; for (let d = 0; d <= 90; d += 1) { xs.push(d); ys.push(vRatio(d, v.r)); }
+    let best = 0, bv = 0; ys.forEach((y, i) => { if (y > bv) { bv = y; best = xs[i]; } });
+    const fx = [], ft = [], fw = []; for (let q = 0.05; q <= 1.5001; q += 0.05) { fx.push(q); ft.push(Math.min(400, v.dist / Math.max(1e-6, q * vr))); fw.push(2 * Math.PI * q * v.deg * Math.PI / 180); }
+    const fmax = WMAX / (2 * Math.PI * v.deg * Math.PI / 180);
+    return {
+      res: { ok, time, w, vr, speed },
+      cards: [
+        { l: `到着時間（${TLIM}秒以内）`, v: isFinite(time) ? f(time, 0) + '蝿' : '届かない', good: time <= TLIM },
+        { l: `関節の角速度（${WMAX} rad/s 以下）`, v: f(w, 2), good: w <= WMAX },
+        { l: '速さ = f × v(θ, r)', v: f(speed, 3) + ' m/s', good: ok },
+        { l: `この床での最も速い曲げ`, v: best + '度', good: Math.abs(v.deg - best) <= 10 },
+      ],
+      g1: chart({ xs, series: [{ c: '#2f7fb8', y: ys }], xmin: 0, xmax: 90, ymin: 0, ymax: Math.max(0.3, bv * 1.2), marks: [{ x: v.deg, y: vr, c: '#e2577f', t: '自分の選択' }, { x: best, y: bv, c: '#e0952f', r: 4, t: '頂上 ' + best + '度' }], xlabel: '曲げ角（度）', ylabel: '速さの比 v(θ, r)' }),
+      g1c: `救助: 6章の式 v(θ) = cos θ·(r − 1)·sin²θ ÷ (cos²θ + r·sin²θ)。r = ${f(v.r, 1)}なら ${best} 度で最も速いです。`,
+      g2: chart({ xs: fx, series: [{ c: '#e0952f', y: ft }], xmin: 0.05, xmax: 1.5, ymin: 0, ymax: 400, bands: [[0.05, Math.min(1.5, fmax), '#2e9d6a']], vlines: [{ x: Math.min(1.5, fmax), c: '#2e9d6a', t: 'モーターの上限' }],
+        marks: [{ x: v.f, y: Math.min(400, time), c: '#e2577f', t: f(Math.min(999, time), 0) + '蝿' }], xlabel: '1秒に振る回数 f', ylabel: '到着時間（秒）· 緑 = モーターが耐える区間' }),
+      g2c: `成果: 曲げを大きくすると、モーターの上限（緑の端）が左に寄り、fを上げられなくなります。曲げと回数は一緒に決める必要があります。`,
+      talk: [
+        ['doctor', ok ? `${f(time, 0)}秒で到着します。モーターも ${f(w, 2)} rad/s で耐えます。` : w > WMAX ? `関節が ${f(w, 2)} rad/s で回る必要があります。曲げを減らせば、同じモーターでより頻繁に振れます。` : `到着まで ${isFinite(time) ? f(time, 0) + '초' : '끝없이'} かかります。曲げが頂上（${best} 度）から遠くないか見てください。`],
+        ['haru', `報告します。速さ ${f(v.f, 2)} × ${f(vr, 3)} = ${f(speed, 3)} m/s、${f(v.dist, 0)} m ÷ 速さ = ${isFinite(time) ? f(time, 0) : '∞'}秒です。`],
+        ['fly', v.deg >= 70 ? '大きく曲げれば力強く見えるよ。でも速さの比のグラフで、僕の点はどこにある？' : 'モーターを端まで回せばいいじゃないか。fを1.5にしてみて。'],
+        ['bot', v.r < 3 ? '床が滑るなら、もっと強く振ればいいんです！' : '曲げ85度が最も強力です！'],
+      ],
+    };
+  },
+  missions: [
+    { t: '時間内に救助信号へ到達', s: `${TLIM}秒以内、関節の角速度 ${WMAX} rad/s 以下`, check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v, time: r.time }; return r.ok; } },
+    { t: '罠の観察: 曲げすぎると遅くなる', s: '成功後の振る回数はそのままにして、曲げだけ25度以上大きくし、到着時間が1.3倍以上長くなるのを見る',
+      check: (v, r, st) => !!st.m1 && Math.abs(v.f - st.m1.f) < 1e-9 && v.r === st.m1.r && v.deg >= st.m1.deg + 25 && r.time >= 1.3 * st.m1.time },
+    { t: '条件が変わっても: 滑りやすい床でもう一度', s: '摩擦比を最初の成功時の半分以下に変え、最初のミッションの条件をもう一度守る',
+      check: (v, r, st) => !!st.m1 && v.r <= st.m1.r / 2 + 1e-9 && r.ok },
+  ],
+};
+
+// ── 장면 ② 애니메이션 스튜디오 (1·2·3·4장) ─────────────────
+// 몸 길이 1인 뱀 캐릭터를 y = A·sin(2πx ÷ λ)로 그림. 몸에 들어가는 S자 수 = 1 ÷ (λ × 곡선 길이 비)
+const LANE = 0.2, FPS = 24;
+const STUDIO = {
+  id: 'studio', title: '② アニメーションスタジオ', learn: [['../ch01.html', '1章 正弦波'], ['../ch02.html', '2章 進行波'], ['../ch04.html', '4章 曲線の長さ']],
+  situation: `漫画の中の蛇のキャラクター（体長1）が画面の狭い道をはっていきます。監督の注文: 体にS字が1.5〜2.5回見え、体が道幅（${LANE}）に収まり、コマごとに山が波長の1/8より多く飛ばないこと（でないとちらつきます）。体長は1に決まっているので、振幅を変えるとS字の数も変わります（4章）。`,
+  env: [{ k: 'lane', label: '道幅', min: 0.1, max: 0.4, step: 0.01, v: LANE },
+        { k: 'fps', label: '1秒に描くコマ数', min: 8, max: 30, step: 1, v: FPS, d: 0 }],
+  dec: [{ k: 'A', label: '振幅 A', min: 0.01, max: 0.2, step: 0.005, v: 0.12, d: 3 },
+        { k: 'lam', label: '波長 λ', min: 0.15, max: 1, step: 0.01, v: 0.3 },
+        { k: 'f', label: '1秒に振る回数 f', min: 0.2, max: 6, step: 0.1, v: 4, d: 1 }],
+  compute(v) {
+    const per = v.lam * curveLength(v.A / v.lam, 1, 400), waves = 1 / per, width = 2 * v.A, hop = v.lam * v.f / v.fps, hopLim = v.lam / 8;
+    const okW = waves >= 1.5 && waves <= 2.5, okL = width <= v.lane, okH = hop <= hopLim, ok = okW && okL && okH;
+    // 구조: 몸 그림
+    const W = 420, H = 240, X = x => 30 + x * 360 / Math.max(0.4, waves * v.lam), Y = y => 120 - y * 360;
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="体長1のヘビキャラクターと道幅"><rect width="${W}" height="${H}" fill="#fff"/>`;
+    svg += `<rect x="20" y="${Y(v.lane / 2)}" width="${W - 40}" height="${v.lane * 360}" fill="#f3efe4" stroke="#e7cfa6"/>`;
+    let pts = '', L = 0, px = 0, py = 0;
+    for (let i = 0; i <= 400 && L < 1; i++) { const x = i / 400 * waves * v.lam * 1.2, y = v.A * Math.sin(2 * Math.PI * x / v.lam); if (i) L += Math.hypot(x - px, y - py); px = x; py = y; if (L <= 1) pts += `${X(x).toFixed(1)},${Y(y).toFixed(1)} `; }
+    svg += `<polyline points="${pts}" fill="none" stroke="#2f8f63" stroke-width="9" stroke-linecap="round"/><circle cx="${X(0)}" cy="${Y(0)}" r="8" fill="#2f8f63"/>`;
+    svg += `<text x="24" y="20" font-size="12" fill="#5b6878">砂色の帯 = 道幅 ${f(v.lane, 2)} · S字 ${f(waves, 2)}回</text></svg>`;
+    const ax = [], aw = []; for (let a = 0.01; a <= 0.2001; a += 0.005) { ax.push(a); aw.push(1 / (v.lam * curveLength(a / v.lam, 1, 200))); }
+    return {
+      res: { ok, waves, width, hop },
+      cards: [
+        { l: '体に見えるS字の数 (1.5〜2.5)', v: f(waves, 2) + '回', good: okW },
+        { l: `体の幅 2A (道幅 ${f(v.lane, 2)} 以下)`, v: f(width, 3), good: okL },
+        { l: `1コマごとの山の移動 (λ ÷ 8 = ${f(hopLim, 3)} 以下)`, v: f(hop, 3), good: okH },
+        { l: '波の速さ c = λ × f', v: f(v.lam * v.f, 2), good: ok },
+      ],
+      g1: svg, g1c: '構造：体長を1に揃えて描いたキャラクター。振幅を大きくすると、同じ体にS字がより詰まって入ります（4章）。',
+      g2: chart({ xs: ax, series: [{ c: '#2f7fb8', y: aw }], xmin: 0.01, xmax: 0.2, ymin: 0, ymax: Math.max(3, ...aw.slice(0, 30)), bands: [[0.01, Math.min(0.2, v.lane / 2), '#2e9d6a']], vlines: [{ x: Math.min(0.2, v.lane / 2), c: '#2e9d6a', t: '道幅の端' }],
+        marks: [{ x: v.A, y: waves, c: '#e2577f', t: '自分の選択' }], xlabel: '振幅 A', ylabel: `S字の数 (λ = ${f(v.lam, 2)}) · 緑 = 道の中` }),
+      g2c: `成果：体長1 ÷ （波長ひとつ分の曲線の長さ）＝見えるS字の数。1.5〜2.5の間で、かつ緑の区間にある必要があります。`,
+      talk: [
+        ['doctor', ok ? `S字 ${f(waves, 2)}回、幅 ${f(width, 3)}、1コマごとに ${f(hop, 3)} 動きます。監督の注文をすべて満たしました。` : !okH ? `1コマごとに山が ${f(hop, 3)} ずつ飛ぶので、波が逆回りに見えるかもしれません。c = λ × f を下げてみてください。` : !okL ? `体の幅 ${f(width, 3)} が道幅より広いです。` : `S字が ${f(waves, 2)} 回見えています。波長と振幅で 1.5〜2.5 に合わせてください。`],
+        ['moa', `報告します。波長ひとつ分の曲線の長さは ${f(per, 3)}、体長は1なので S字は ${f(waves, 2)} 回です。`],
+        ['fly', v.A >= 0.1 ? '振幅だけ上げればもっとヘビらしいじゃん。S字の数カードを見ながら振幅だけ上げてみて。' : '速く揺らすほど生き生きしてるでしょ？ fを最後まで上げてみて。'],
+        ['bot', '1秒に描くコマ数は関係ありません！ 波の速ささえ合えば大丈夫です！'],
+      ],
+    };
+  },
+  missions: [
+    { t: '監督の注文を満たす', s: 'S字 1.5〜2.5回、体の幅 ≤ 道幅、1コマごとの山の移動 ≤ λ ÷ 8', check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v, waves: r.waves }; return r.ok; } },
+    { t: '罠の観察：振幅だけ上げるとS字が増える', s: '満たした後、波長はそのままで振幅だけ1.5倍以上上げ、見えるS字の数が減る（体が足りない）ことと、道を越えることを確認してください。',
+      check: (v, r, st) => !!st.m1 && Math.abs(v.lam - st.m1.lam) < 1e-9 && v.A >= 1.5 * st.m1.A && r.waves < st.m1.waves && r.width > v.lane },
+    { t: '条件が変わっても：1秒に12コマ', s: '1秒に描くコマ数を12以下に変えて、また3つの条件を満たしてください。', check: (v, r) => v.fps <= 12 && r.ok },
+  ],
+};
+
+// ── 장면 ③ 물류 창고 길 찾기 (7장·5장) ───────────────────
+// L자 통로: 곧은 길 → 반지름 Rc인 왼쪽 굽은 길 → 곧은 길. 앞 0.8 m 지점을 따라가며 곡률 b = k × 방향 차이
+function pathPoint(s, Rc) {   // 중심선의 길이 s 지점
+  const A = 5, Q = Math.PI * Rc / 2;
+  if (s <= A) return [s - 1, 0, 0];
+  if (s <= A + Q) { const a = (s - A) / Rc; return [4 + Rc * Math.sin(a), Rc - Rc * Math.cos(a), a]; }
+  return [4 + Rc, Rc + (s - A - Q), Math.PI / 2];
+}
+function nearestS(x, y, Rc, s0) { let bs = s0, bd = 1e9; for (let s = Math.max(0, s0 - 0.5); s <= s0 + 1.5; s += 0.02) { const [px, py] = pathPoint(s, Rc), d = Math.hypot(px - x, py - y); if (d < bd) { bd = d; bs = s; } } return [bs, bd]; }
+function simDepot(v) {
+  const sn = new MiniSnake({ freq: 1, ratio: v.r, steer: v.k, maxBend: v.maxB, amp: 0.8 });
+  sn.reset(-0.6, 0, 0);
+  const total = 5 + Math.PI * v.Rc / 2 + 4, dt = 1 / 15; let s = 0, maxDev = 0, t = 0; const path = [];
+  for (; t < 80; t += dt) {
+    const [ns, d] = nearestS(sn.w.x[0], sn.w.y[0], v.Rc, s); s = ns; if (t > 1) maxDev = Math.max(maxDev, d);
+    const [tx, ty] = pathPoint(Math.min(total + 2, s + 0.8), v.Rc); sn.target = { x: tx, y: ty };
+    sn.step(dt, 3); if (path.length < 2000 && Math.round(t / dt) % 2 === 0) path.push([sn.w.x[0], sn.w.y[0]]);
+    if (s >= total) break;
+  }
+  return { time: t, maxDev, done: s >= total, path, total };
+}
+const DEPOT = {
+  id: 'depot', title: '③ 物流倉庫の道探し', learn: [['../ch07.html', '7章 曲率'], ['../ch05.html', '5章 摩擦の非対称']],
+  situation: '倉庫の棚の間にあるL字の通路で、ヘビ型ロボット（体長1 m）が荷物を引っ張って進みます。ロボットは前方0.8 mの中心線上の点を見て、曲率 b = k × (方向の差) で曲がりますが、曲率には上限があります。今は角を曲がれず棚にぶつかります。頭が通路の中心から外れる距離を通路幅の半分より小さく、40秒以内に通路の端まで行けるようにしてください。',
+  env: [{ k: 'Rc', label: '角の半径 (m)', min: 0.6, max: 3, step: 0.1, v: 1.2, d: 1 },
+        { k: 'wid', label: '通路の幅 (m)', min: 0.8, max: 2.5, step: 0.1, v: 1.0, d: 1 },
+        { k: 'r', label: '床の摩擦比 r', min: 3, max: 30, step: 1, v: 12, d: 0 }],
+  dec: [{ k: 'k', label: '曲がる度合い k', min: 0, max: 5, step: 0.1, v: 0.6, d: 1 },
+        { k: 'maxB', label: '曲率の上限 (1 ÷ m)', min: 0.1, max: 4, step: 0.1, v: 0.5, d: 1 }],
+  compute(v) {
+    const R = simDepot(v), ok = R.done && R.time <= 40 && R.maxDev <= v.wid / 2;
+    const W = 420, H = 240, Sx = 26, X = x => 40 + (x + 1) * Sx, Y = y => 220 - y * Sx;
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="L字の通路とヘビ型ロボットの頭の経路"><rect width="${W}" height="${H}" fill="#fff"/>`;
+    let mid = ''; for (let s = 0; s <= R.total; s += 0.1) { const [px, py] = pathPoint(s, v.Rc); mid += `${X(px).toFixed(1)},${Y(py).toFixed(1)} `; }
+    svg += `<polyline points="${mid}" fill="none" stroke="#f3efe4" stroke-width="${v.wid * Sx}" stroke-linejoin="round"/><polyline points="${mid}" fill="none" stroke="#c9d3dd" stroke-dasharray="4 4"/>`;
+    svg += `<polyline points="${R.path.map(q => `${X(q[0]).toFixed(1)},${Y(q[1]).toFixed(1)}`).join(' ')}" fill="none" stroke="${ok ? '#2e9d6a' : '#e2577f'}" stroke-width="2"/>`;
+    svg += `<text x="230" y="40" font-size="12" fill="#5b6878">砂色 = 通路、線 = 頭が通った道</text><text x="230" y="58" font-size="12" fill="#5b6878">角の半径 ${f(v.Rc, 1)} → 必要な曲率 ${f(1 / v.Rc, 2)}</text></svg>`;
+    const kx = [], kd = []; for (let k = 0.2; k <= 5.01; k += 0.4) { const q = simDepot({ ...v, k }); kx.push(k); kd.push(Math.min(3, q.done ? q.maxDev : 3)); }
+    return {
+      res: { ok, ...R },
+      cards: [
+        { l: '通路の端に到着 (40秒以内)', v: R.done ? f(R.time, 1) + '蝿' : '届かない', good: R.done && R.time <= 40 },
+        { l: `中心から最も外れた距離 (≤ ${f(v.wid / 2, 2)} m)`, v: f(R.maxDev, 2) + ' m', good: R.maxDev <= v.wid / 2 },
+        { l: '角に必要な曲率 1 ÷ Rc', v: f(1 / v.Rc, 2), good: v.maxB >= 1 / v.Rc },
+        { l: '最も小さい円の半径 1 ÷ 上限', v: f(1 / v.maxB, 2) + ' m', good: 1 / v.maxB <= v.Rc },
+      ],
+      g1: svg, g1c: '構造：頭が通った道。曲率の上限が 1 ÷ 角の半径より小さいと、角で外側へ押し出されます。',
+      g2: chart({ xs: kx, series: [{ c: '#e0952f', y: kd }], xmin: 0.2, xmax: 5, ymin: 0, ymax: 3, bands: [], vlines: [], marks: [{ x: v.k, y: Math.min(3, R.done ? R.maxDev : 3), c: '#e2577f', t: '自分の選択' }, { x: 0.2, y: v.wid / 2, c: '#2e9d6a', r: 4, t: '壁まで ' + f(v.wid / 2, 2) }],
+        xlabel: '曲がる度合い k', ylabel: '中心から最も外れた距離 (m、行けなければ3)' }),
+      g2c: '成果：kが小さすぎると角を大きく回り、大きすぎると餌を行き過ぎて左右に揺れます（7章）。壁までの距離（緑の点）より下である必要があります。',
+      talk: [
+        ['doctor', ok ? `${f(R.time, 1)}秒で到着、最も外れた距離は ${f(R.maxDev, 2)} m です。通路の中をうまく回りました。` : v.maxB < 1 / v.Rc ? `曲率の上限 ${f(v.maxB, 1)} では半径 ${f(1 / v.maxB, 2)} m より小さく曲がれません。角は ${f(v.Rc, 1)} m です。` : `最も外れた距離が ${f(R.maxDev, 2)} m です。経路図のどこで外れるかを見てください。`],
+        ['sia', `報告します。必要な曲率は 1 ÷ ${f(v.Rc, 1)} = ${f(1 / v.Rc, 2)}、上限は ${f(v.maxB, 1)}、k = ${f(v.k, 1)} です。`],
+        ['fly', v.k >= 3.5 ? 'ガツンと曲げるから速いじゃん？ でもまっすぐな道で頭はどう動くの？' : '曲率の上限を最大まで上げて、kも最大にすれば終わりじゃない？'],
+        ['bot', '曲率は大きいほど良いです！ 半径が小さいほど速いですから！'],
+      ],
+    };
+  },
+  missions: [
+    { t: '角を曲がって通路の端まで', s: '40秒以内、中心から外れる ≤ 通路の幅 ÷ 2', check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v, dev: r.maxDev }; return r.ok; } },
+    { t: '罠の観察：急に曲げすぎると揺れる', s: '満たした後、kだけ 4.5 以上に上げて、外れる距離が最初より大きくなるのを見てください。',
+      check: (v, r, st) => !!st.m1 && v.k >= 4.5 && Math.abs(v.maxB - st.m1.maxB) < 1e-9 && v.Rc === st.m1.Rc && (r.maxDev > st.m1.dev * 1.2 || !r.done) },
+    { t: '条件が変わっても：もっと狭い角', s: '角の半径を最初に成功したときの 2/3 以下に変えて、また最初のミションの条件を満たしてください。',
+      check: (v, r, st) => !!st.m1 && v.Rc <= st.m1.Rc * 2 / 3 + 1e-9 && r.ok },
+  ],
+};
+
+// ── 공통 틀 ─────────────────────────────────────────────
+const SCENES = { rescue: RESCUE, studio: STUDIO, depot: DEPOT };
+const MEM = {};                                    // 탭마다 값·미션 기록 (이 탭에만)
+const root = document.getElementById('scene');
+function render(id) {
+  const S = SCENES[id] || RESCUE;
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === S.id));
+  const M = MEM[S.id] ||= { vals: Object.fromEntries([...S.env, ...S.dec].map(s => [s.k, s.v])), touched: false, pass: S.missions.map(() => false), st: {} };
+  const slider = (s, cls) => `<label for="${S.id}-${s.k}">${s.label}<span class="v" id="${S.id}-${s.k}-v"></span></label><input id="${S.id}-${s.k}" data-k="${s.k}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${M.vals[s.k]}">`;
+  root.innerHTML = `
+  <div class="sit"><h2>${S.title}</h2><p style="margin:0">${S.situation}</p></div>
+  <div class="ctlgrid"><div class="ctlbox env"><h3>環境条件（緑）</h3>${S.env.map(s => slider(s)).join('')}</div><div class="ctlbox dec"><h3>私の決定（青）</h3>${S.dec.map(s => slider(s)).join('')}</div></div>
+  <div class="cards" id="cards"></div>
+  <div class="graphs"><figure><div id="g1"></div><figcaption id="g1c"></figcaption></figure><figure><div id="g2"></div><figcaption id="g2c"></figcaption></figure></div>
+  <div class="talk" id="talk"></div>
+  <h2 style="margin-top:28px">ミション</h2><ul class="missions" id="ms"></ul>
+  <p class="back">学んだ場所をもう一度見る: ${S.learn.map(([h, t]) => `<a href="${h}">${t}</a>`).join(' · ')}</p>`;
+  const all = [...S.env, ...S.dec];
+  let pending = false;
+  const update = () => {
+    for (const s of all) document.getElementById(`${S.id}-${s.k}-v`).textContent = (+M.vals[s.k]).toFixed(s.d ?? 2);
+    const out = S.compute(M.vals);
+    document.getElementById('cards').innerHTML = out.cards.map(c => `<div class="card ${c.good ? 'good' : 'bad'}"><small>${c.l}</small><b>${c.v}</b></div>`).join('');
+    document.getElementById('g1').innerHTML = out.g1; document.getElementById('g1c').textContent = out.g1c;
+    document.getElementById('g2').innerHTML = out.g2; document.getElementById('g2c').textContent = out.g2c;
+    document.getElementById('talk').innerHTML = out.talk.map(([k, t]) => `<div class="say ${CAST[k][2]}"><img src="${CAST[k][1]}" alt="${CAST[k][0]}" width="52" height="52"><div class="b"><span class="who">${CAST[k][0]}</span>${t}</div></div>`).join('');
+    S.missions.forEach((m, i) => { if (M.touched && !M.pass[i] && m.check(M.vals, out.res, M.st)) M.pass[i] = true; });
+    document.getElementById('ms').innerHTML = S.missions.map((m, i) => `<li class="${M.pass[i] ? 'pass' : ''}" data-i="${i}"><span class="st">${M.pass[i] ? '✓' : i + 1}</span><div><b>${m.t}</b><small>${m.s}</small></div></li>`).join('')
+      + (M.touched ? '' : '<li><span class="st">!</span><div><small>値を直接動かすと判定が始まります。</small></div></li>');
+    window.__practice = { id: S.id, vals: M.vals, res: out.res, pass: M.pass.slice() };
+  };
+  root.querySelectorAll('input[type=range]').forEach(inp => inp.addEventListener('input', () => {
+    M.vals[inp.dataset.k] = +inp.value; M.touched = true;
+    if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; update(); }); }
+  }));
+  update();
+}
+const fromHash = () => render(location.hash.slice(1));
+addEventListener('hashchange', fromHash); fromHash();
+// 검사용: 값을 넣고 즉시 다시 계산
+window.__setPractice = (vals) => { const id = (location.hash.slice(1) || 'rescue'); const S = SCENES[id] || RESCUE, M = MEM[S.id]; Object.assign(M.vals, vals); M.touched = true;
+  for (const [k, v] of Object.entries(vals)) { const el = document.getElementById(`${S.id}-${k}`); if (el) el.value = v; } el_dispatch(S); };
+function el_dispatch(S) { const el = root.querySelector('input[type=range]'); el.dispatchEvent(new Event('input')); }
+</script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch04.html", "en": "ch04.en.html", "zh": "ch04.zh.html", "ja": "ch04.ja.html", "uz": "ch04.uz.html", "ru": "ch04.ru.html", "vi": "ch04.vi.html"}, "cur": "uz", "auto": true, "key": "creature_math_08_snake_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4-bob bukilgan tana qanchalik uzun — egri chiziq uzunligi · ilon matematikasi laboratoriyasi</title>
+<meta name="author" content="Ahn Sangsun (M-Robo kompaniyasi rahbari)">
+<meta name="description" content="Egri chiziqni mayda boʻlaklarga boʻlib, har bir boʻlak uzunligini Pifagor √(Δx² + Δy²) bilan oʻlchab, hammasini qoʻshamiz. Boʻlaklar qancha mayda boʻlsa, haqiqiy uzunlikka shuncha yaqinlashadi.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="4-bob egilgan tana qanchalik uzun — egri chiziq uzunligi">
+<meta property="og:description" content="Egri chiziqni mayda boʻlaklarga boʻlib, har bir boʻlak uzunligini Pifagor √(Δx² + Δy²) bilan oʻlchab, hammasini qoʻshamiz. Boʻlaklar qancha mayda boʻlsa, haqiqiy uzunlikka shuncha yaqinlashadi.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_08_snake/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "구불구불한 몸은 얼마나 길까 — 곡선의 길이", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "뱀 수학 연구실"}, "teaches": ["곡선의 길이", "피타고라스 정리", "극한"], "url": "https://adminmrobo.github.io/creature_math_08_snake/ch04.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="4-bob bukilgan tana qanchalik uzun — egri chiziq uzunligi · ilon matematikasi laboratoriyasi">
+<meta name="dc.title" content="4-bob bukilgan tana qanchalik uzun — egri chiziq uzunligi · ilon matematikasi laboratoriyasi">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Ilon matematikasi laboratoriyasi · creature_math_08_snake">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch04.html"><link rel="alternate" hreflang="en" href="ch04.en.html"><link rel="alternate" hreflang="zh-CN" href="ch04.zh.html"><link rel="alternate" hreflang="ja" href="ch04.ja.html"><link rel="alternate" hreflang="uz" href="ch04.uz.html"><link rel="alternate" hreflang="ru" href="ch04.ru.html"><link rel="alternate" hreflang="vi" href="ch04.vi.html"><link rel="alternate" hreflang="x-default" href="ch04.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Bob ro‘yxati"><a href="index.html">Bosh sahifa</a><a href="ch01.html">1 Sinus to‘lqini</a><a href="ch02.html">2 Harakatlanuvchi to‘lqin</a><a href="ch03.html">3 Burchaklarni qo‘shish</a><a href="ch04.html" class=on>4 Egri chiziq uzunligi</a><a href="ch05.html">5 Ishqalanish nosimmetriyasi</a><a href="ch06.html">6 Eng tez egilish</a><a href="ch07.html">7 Egrilik</a><a href="practice/">Yakuniy mashq sahifasi</a><a href="playground.html">Maydoncha</a></nav>
+<div class="kicker">Ilon matematikasi laboratoriyasi · 4-bob</div>
+<h1>Burishgan tana qanchalik uzun — egri chiziq uzunligi</h1>
+<figure class="hero"><img src="img/scene_02_moa_measure.webp" alt="Moa oʻlchov lentasini ilon-bot egilgan tanasi boʻylab qoʻyib uzunligini oʻlchaydi va boshdan dumgacha toʻgʻri masofa undan qisqaroq ekanini koʻrsatadi." width="1200" height="675"><figcaption>Moa oʻlchov lentasini ilon-bot egilgan tanasi boʻylab qoʻyib uzunligini oʻlchaydi va boshdan dumgacha toʻgʻri masofa undan qisqaroq ekanini koʻrsatadi.</figcaption></figure>
+
+<div class="three">
+  <h3>Birinchi marta kelganlar uchun — bu bobni 3 qatorda</h3>
+  <ol><li><b>Nima:</b> egri chiziqni mayda bo‘laklarga bo‘lamiz, har bir bo‘lakning uzunligini Pifagor bo‘yicha √(Δx² + Δy²) bilan o‘lchab, hammasini qo‘shamiz. Qanchalik mayda bo‘lsa, haqiqiy uzunlikka shunchalik yaqinlashadi.</li><li><b>Nega muhim:</b> bitta S (to‘lqin uzunligi 1) qanchalik katta tebransa, egri chiziq shunchalik uzun bo‘ladi. Aksincha, tana uzunligi belgilangan ilon qanchalik katta tebransa, bitta S shunchalik qisqa bo‘ladi.</li><li><b>Amaliyotda:</b> xaritada egri yo‘l masofasini o‘lchash, qirg‘oq chizig‘i uzunligi, kabel yoki shlang sotib olish miqdori, kiyim chokining uzunligini hisoblash uchun xuddi shu usul ishlatiladi.</li></ol>
+  <p class="note">Kod yoki formulani bilmasangiz ham bo‘ladi. Python kodi pastdagi yig‘ma qutida.</p>
+  <div class="map" aria-label="Umumiy xarita"><span class="">1 Sinus to‘lqini</span><i>→</i><span class="">2 Harakatlanuvchi to‘lqin</span><i>→</i><span class="">3 Burchaklarni qo‘shish</span><i>→</i><span class="on">4 Egri chiziq uzunligi</span><i>→</i><span class="">5 Ishqalanish nosimmetriyasi</span><i>→</i><span class="">6 Eng tez egilish</span><i>→</i><span class="">7 Egrilik</span></div>
+</div>
+<nav class="jump" aria-label="Bu bob ichida tezkor o‘tish"><a href="#situation">① Vaziyat</a><a href="#why">② Nega</a><a href="#diagram">③ Rasm</a><a href="#experiment">④ Tajriba</a><a href="#meaning">⑤ Ma’no</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Prompt</a><a href="#quiz">⑧ Savol</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Vaziyat — bugungi savol</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>Sena, xaritada tog‘ yo‘li necha km ekanini chizg‘ich bilan qanday o‘lchaymiz?</div></div><div class="say "><img src="img/cast/sia.png" alt="Sia" width="52" height="52"><div class="b"><span class="who">Sena</span>To‘g‘ri chiziq bo‘lsa oson… Yo‘lni mayda-mayda to‘g‘ri bo‘laklarga bo‘lib, ularni qo‘shsak bo‘lar ekan.</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>Aynan shunday. Har bir bo‘lak to‘g‘ri burchakli uchburchakning gipotenuzasi, shuning uchun Pifagor bilan o‘lchanadi.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Nega bu usul?</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Nega bu usul?</h3>
+      <p><b>Muammo</b> — 1-bobdagi S shakl y = A·sin(2πx ÷ λ) gorizontal bo‘ylab λ masofa yurganda vertikal ham tebranadi. Bu egri chiziqning haqiqiy uzunligi λ dan uzun. Qancha uzun?</p>
+      <p><b>Oldingi usulning chegarasi</b> — egri chiziq uzunligini aniq hisoblash formulasi (integral) sinus egri chizig‘ida toza javob bermaydi.</p>
+      <p><b>Yechim</b> — gorizontalni n bo‘lakka bo‘lamiz va har bir bo‘lak uchun √(Δx² + Δy²) ni qo‘shamiz. n ni 2, 4, 8, 16… qilib oshirsak, qiymat bitta songa yaqinlashadi.</p>
+      <div class="easy"><b>Oddiy tilda</b> burishgan yo‘lda qadamlarni sanasak, xaritadagi to‘g‘ri masofadan ko‘proq yurgan bo‘lamiz. Qadam qanchalik kichik bo‘lsa, haqiqiy uzunlikni shunchalik yaxshi sanaymiz.</div>
+    </div>
+    <div class="box math">
+      <h3>Matematik formulalardan qiynalgan yordamchi o‘rniga so‘rab beradi</h3>
+      <div class="qa"><img src="img/cast/sia.png" alt="Sia"><div><b>Sena</b> √ ichida Δx² va Δy² bor. Bir bo‘lakning uzunligi nega aynan shunday?</div></div>
+      <p class="school">Maktab matematikasi bo‘yicha: Pifagor teoremasi (gipotenuza² = katet² + katet²)</p>
+      <div class="formula">Bo‘lak uzunligi = √(Δx² + Δy²)<br>Egri chiziq uzunligi ≈ Σ √(Δx² + Δy²)  (bo‘laklar qanchalik mayda bo‘lsa, shunchalik aniq)<br>Tana uzunligi 1 bo‘lgan ilonning to‘lqin uzunligi = 1 ÷ (to‘lqin uzunligi 1 bo‘lgan egri chiziq uzunligi)</div>
+      <table class="parts"><tr><th>Bo‘lak</th><th>O‘qish va ma’nosi</th></tr><tr><td><b>Δx</b></td><td>Bitta bo‘lakning gorizontal uzunligi (λ ÷ n)</td></tr><tr><td><b>Δy</b></td><td>Shu bo‘lak davomida vertikal siljish</td></tr><tr><td><b>√(Δx² + Δy²)</b></td><td>Gorizontali Δx, vertikali Δy bo‘lgan to‘g‘ri burchakli uchburchakning gipotenuzasi = bo‘lakning to‘g‘ri uzunligi</td></tr><tr><td><b>n</b></td><td>Kesilgan bo‘laklar soni. Katta bo‘lsa, egri chiziqqa yaqinroq</td></tr></table>
+      <h3 style="margin-top:12px">Sonlar bilan bir marta ko‘rib chiqing</h3>
+      <ul class="calc"><li>A = 0.1, toʻlqin uzunligi 1 ni 2 boʻlakka boʻlsak → <b>1.0000</b> (nuqtalarning hammasi y = 0 da, shuning uchun egrilikni koʻrmadi!)</li><li>4 boʻlak → <b>1.0770</b>, 8 boʻlak → 1.0880, 16 boʻlak → 1.0913, 1000 boʻlak → <b>1.0924</b></li><li>A = 0.2 bo‘lsa egri chiziq uzunligi <b>1.3207</b> → tana uzunligi 1 bo‘lgan ilon A = 0.2 bilan tebransa, bitta S = 1 ÷ 1.3207 = <b>0.757</b></li><li>A = 0.05 → 0.976, A = 0.3 → <b>0.618</b>: qanchalik katta tebransa, bitta S shunchalik qisqa bo‘ladi</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.png" alt="Sia"><div><b>Sia</b> Har bir boʻlak kichik toʻgʻri burchakli uchburchak ekan-da. 2 boʻlakdek juda siyrak boʻlsa, egrilikni sezmay qoladi.</div></div>
+    </div>
+  </div>
+  <p class="relax">Shu yerda bir to‘xtasangiz ham bo‘ladi. Yuqoridagi hisoblar pastdagi tajriba paneli va Python kodida xuddi shu qiymatlar bilan qayta chiqadi.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Rasmda ko‘rish</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 280" role="img" aria-label="Sinus egri chizigʻi ustiga 4 boʻlakli siniq chiziq tushirilgan va bitta boʻlak kattalashtirilib, gorizontal Δx, vertikal Δy va gipotenuza √(Δx²+Δy²) boʻlgan toʻgʻri burchakli uchburchak sifatida koʻrsatilgan rasm">
+<rect width="860" height="280" fill="#fff"/>
+<line x1="40" y1="150" x2="520" y2="150" stroke="#c9d3dd"/>
+<path d="M40 150 C80 150 90 60 130 60 S180 150 220 150 S270 240 310 240 S360 150 400 150 S450 60 490 60 S510 110 520 130" fill="none" stroke="#c9d3dd" stroke-width="8" stroke-linecap="round"/>
+<polyline points="40,150 130,60 220,150 310,240 400,150 490,60" fill="none" stroke="#e2577f" stroke-width="3"/>
+<g fill="#e2577f"><circle cx="40" cy="150" r="5"/><circle cx="130" cy="60" r="5"/><circle cx="220" cy="150" r="5"/><circle cx="310" cy="240" r="5"/><circle cx="400" cy="150" r="5"/><circle cx="490" cy="60" r="5"/></g>
+<text x="60" y="270" font-size="14" fill="#5b6878">Kulrang = haqiqiy egri chiziq, pushti = bo‘laklar uzunligi yig‘indisi (biroz qisqa)</text>
+<g transform="translate(590 40)"><line x1="0" y1="190" x2="200" y2="190" stroke="#2f7fb8" stroke-width="3"/><line x1="200" y1="190" x2="200" y2="30" stroke="#e0952f" stroke-width="3"/><line x1="0" y1="190" x2="200" y2="30" stroke="#e2577f" stroke-width="4"/>
+<text x="80" y="214" font-size="16" fill="#2f7fb8">Δx</text><text x="208" y="115" font-size="16" fill="#e0952f">Δy</text><text x="10" y="96" font-size="16" fill="#e2577f">√(Δx² + Δy²)</text>
+<rect x="186" y="176" width="14" height="14" fill="none" stroke="#5b6878"/></g>
+</svg><figcaption>Egri chiziqni qisqa to‘g‘ri bo‘laklarga bo‘lsak, har bir bo‘lak to‘g‘ri burchakli uchburchakning gipotenuzasi bo‘ladi.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ O‘zingiz harakatlantirib ko‘ring</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>Bo‘laklar sonini 2 dan oshirib ko‘ring. Uzunlik qiymati qayerga yaqinlashadi?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="AbaBot" width="52" height="52"><div class="b"><span class="who">AbaBot</span>Bo‘laklarni ko‘p qilsak, uzunlik doim o‘sib boradi, oxiri yo‘q! Bu ham foydali-ku!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="Pashsha" width="52" height="52"><div class="b"><span class="who">Meva pashshasi</span>1000 boʻlak bilan 2000 boʻlakni solishtirib koʻr. Davom etib oshaveradimi?</div></div><div class="say "><img src="img/cast/sia.png" alt="Sia" width="52" height="52"><div class="b"><span class="who">Sena</span>1.0924 dan deyarli o‘zgarmayapti. O‘sadi, lekin bitta qiymatga yaqinlashadi. Haqiqiy egri chiziq uzunligi ham shu.</div></div></div>
+  <div id="anim" data-hint="조각 수와 진폭을 바꿔 보세요. 아래 막대는 &#x27;몸 길이 1인 뱀이면 S자 한 번이 얼마나 되나&#x27;입니다." data-alt="구불구불한 몸은 얼마나 길까 — 곡선의 길이 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?waves=2">3D maydonchada bu qiymatni o‘zgartirib ko‘ring →</a>
+  <details class="fold"><summary>15 soniyali shorts bilan qayta ko‘rish <span class="sub">video/shorts/short_ch4.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch4.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="4-bob 15 soniyali shorts: savol, tajriba ekrani, raqamli subtitr uchta"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ Bu sonlar nimani anglatadi</h2>
+  <div class="cols"><div><h3>Kundalik hayotda</h3><p>Velosiped ilovasi GPS nuqtalarini ulab masofani o‘lchaganda, nuqtalarni qanchalik tez-tez belgilasa, haqiqiy masofaga shunchalik yaqinlashadi. Burishgan tog‘ yo‘li xaritadagi to‘g‘ri masofadan ancha uzun.</p></div><div><h3>Amaliyotda</h3><p>CAD dasturidagi egri chiziq uzunligi, avtomobil navigatsiyasidagi yo‘l masofasi, simlar va shlanglar buyurtmasi, qirg‘oq o‘lchovi — hammasi mayda bo‘laklarga bo‘lib qo‘shish usulini ishlatadi. Matematikada buni integral bilan aniq yozamiz.</p></div></div>
+  <div class="limit"><h3>Bu usulning chegarasi — bu yerda soddalashtirildi</h3><p>Bo‘laklar yig‘indisi haqiqiy egri chiziqdan doim biroz qisqa bo‘ladi (to‘g‘ri chiziq eng qisqa). Shuningdek, qirg‘oq chizig‘idek kattalashtirilganda yanada burishgan egri chiziqlarda bo‘laklar mayda bo‘lgan sari uzunlik cheksiz o‘sishi mumkin. Ilon tanasidek silliq egri chiziq esa bitta qiymatga yaqinlashadi.</p><p class="kicker" style="margin:6px 0 0">Qirg‘oq paradoksi: Mandelbrot, B. (1967) How Long Is the Coast of Britain? Science 156(3775)</p></div>
+  <div class="box" style="margin-top:14px"><h3>Qo‘shimcha o‘qish — laboratoriyaning boshqa maqolalaridan davom eting</h3><ul><li><a href="https://adminmrobo.github.io/hello_space_lab/03_polar.html">Koordinatalar birinchi qadam 3-bob · Qutb koordinatalari</a> — yoy uzunligi = radius × burchak</li><li><a href="https://adminmrobo.github.io/structure_first_drawing_lab_01/04_motion.html">Tuzilmani avval chizish laboratoriyasi 01 · Harakatda burmalar ham harakatlanadi</a> — egilishda ichki va tashqi uzunlik farqi = qalinlik × egilish burchagi</li></ul><p class="kicker" style="margin:6px 0 0">Ko‘proq maqolalar: <a href="https://ahnboat.xyz/articlestudy/">ahnboat.xyz · Article &amp; Study</a> · <a href="https://adminmrobo.github.io/">adminmrobo.github.io</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Python bilan xuddi shu qiymatlarni tekshirish</h2>
+  <p>Quyidagi kod shu bobdagi hisob-kitobning aynan o‘zi. Haqiqatan bajarilgan chiqish va grafik ham qo‘shib berilgan.</p>
+  <details class="fold"><summary>Darsdagi Python kodi bilan (bilmasangiz ham bo‘ladi) <span class="sub">python/ch04_length.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Kod qatori</th><th>Ma’nosi</th></tr><tr><td><code>np.sqrt(np.diff(x) ** 2 + np.diff(y) ** 2)</code></td><td>Har bir bo‘lak uchun Pifagor gipotenuzasi</td></tr><tr><td><code>np.sum(...)</code></td><td>Bo‘lak uzunliklari yig‘indisi (Σ)</td></tr><tr><td><code>1 / L</code></td><td>Tana uzunligi 1 bo‘lgan ilon xuddi shu A bilan tebranganda bitta S ning uzunligi</td></tr></table>
+    <pre class="code"><code># 4-bob egri chiziq uzunligi — har bir mayda bo‘lak uchun Pifagor √(Δx² + Δy²) ni qo‘shamiz.
+# Ishga tushirish: python ch04_length.py  →  ch04_length.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+def length(A, lam=1.0, n=1000):
+    x = np.linspace(0, lam, n + 1); y = A * np.sin(2 * np.pi * x / lam)
+    return np.sum(np.sqrt(np.diff(x) ** 2 + np.diff(y) ** 2))
+print(&quot;Bitta to‘lqin (λ = 1) S ning uzunligi, A = 0.1:&quot;)
+for n in (2, 4, 8, 16, 1000):
+    print(f&quot;  {n:&gt;4} bo‘lakka bo‘lsak {length(0.1, n=n):.4f}&quot;)
+for A in (0.05, 0.1, 0.2, 0.3):
+    L = length(A)
+    print(f&quot;A = {A}: egri chiziq uzunligi {L:.4f} → tana uzunligi 1 bo‘lgan ilon hosil qiladigan to‘lqin = 1 ÷ {L:.4f} = {1/L:.3f}&quot;)
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 3.8), dpi=110)
+xf = np.linspace(0, 1, 400); a1.plot(xf, 0.1 * np.sin(2 * np.pi * xf), color=&quot;#c9d3dd&quot;, lw=4, label=&quot;curve&quot;)
+for n, col in ((4, &quot;#e2577f&quot;), (8, &quot;#e0952f&quot;), (16, &quot;#2f7fb8&quot;)):
+    x = np.linspace(0, 1, n + 1); a1.plot(x, 0.1 * np.sin(2 * np.pi * x), &quot;-o&quot;, ms=3, color=col, label=f&quot;{n} pieces: {length(0.1, n=n):.4f}&quot;)
+a1.set_aspect(&quot;equal&quot;); a1.set_ylim(-0.2, 0.25); a1.legend(fontsize=8, loc=&quot;upper right&quot;); a1.set_title(&quot;More pieces, closer to the true length&quot;)
+As = np.linspace(0, 0.4, 60); a2.plot(As, [length(a) for a in As], color=&quot;#2f7fb8&quot;)
+a2.set_xlabel(&quot;amplitude A (wavelength 1)&quot;); a2.set_ylabel(&quot;length of one S&quot;); a2.set_title(&quot;Bigger swing, longer body for one S&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch04_length.png&quot;)
+</code></pre>
+    <h3>Ishga tushirganda chiqadigan natija</h3>
+    <div class="out">Bir toʻlqin uzunligidagi (λ = 1) S-shakl uzunligi, A = 0.1:
+     2 boʻlakka boʻlsak 1.0000
+     4 boʻlakka boʻlsak 1.0770
+     8 boʻlakka boʻlsak 1.0880
+    16 boʻlakka boʻlsak 1.0913
+  1000 boʻlakka boʻlsak 1.0924
+A = 0.05: egri chiziq uzunligi 1.0242 → tana uzunligi 1 boʻlgan ilon hosil qiladigan toʻlqin uzunligi = 1 ÷ 1.0242 = 0.976
+A = 0.1: egri chiziq uzunligi 1.0924 → tana uzunligi 1 boʻlgan ilon hosil qiladigan toʻlqin uzunligi = 1 ÷ 1.0924 = 0.915
+A = 0.2: egri chiziq uzunligi 1.3207 → tana uzunligi 1 boʻlgan ilon hosil qiladigan toʻlqin uzunligi = 1 ÷ 1.3207 = 0.757
+A = 0.3: egri chiziq uzunligi 1.6186 → tana uzunligi 1 boʻlgan ilon hosil qiladigan toʻlqin uzunligi = 1 ÷ 1.6186 = 0.618</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_08_snake/blob/main/python/notebooks/ch04_length.ipynb">Colab’da darhol ishga tushirish (o‘rnatmasdan) →</a></p>
+  <figure class="result"><img src="img/py/ch04_length.webp" alt="Burishgan tana qanchalik uzun — egri chiziq uzunligi Python ishga tushirilgan natija grafigi" loading="lazy"><figcaption class="kicker">python/ch04_length.py ishga tushirish natijasi</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ Bu kodni AI yozib berishi uchun</h2>
+  <div class="prompt"><h3>Kod yozish uchun prompt</h3><button class="btn copy">Promptni nusxalash</button><pre>Python (numpy, matplotlib) da sinus egri chizigʻining uzunligini oʻlchaydigan kod yozib ber.
+- y = A × sin(2πx), x 0 dan 1 gacha (bitta toʻlqin uzunligi). Gorizontalni n boʻlakka boʻlib, har bir boʻlak uchun √(Δx² + Δy²) ni qoʻshamiz.
+- A = 0.1 boʻlganda n = 2, 4, 8, 16, 1000 uchun uzunliklarni verguldan keyin toʻrt xona aniqlikda chiqar.
+- A = 0.05, 0.1, 0.2, 0.3 uchun egri chiziq uzunligini (n = 1000) va «tana uzunligi 1 boʻlgan ilonning toʻlqin uzunligi = 1 ÷ egri chiziq uzunligi» ni chiqar.
+- Ikki katakli rasm: chapda egri chiziq va 4·8·16 boʻlakli siniq chiziqlar, oʻngda A (0~0.4) ga qarab egri chiziq uzunligi. Grafikdagi yozuvlar inglizcha boʻlsin.</pre></div>
+  <div class="aicheck"><h3>AI hukm bo‘limi — AI bergan kodda avval shularni tekshiring</h3><ol><li>√ ni olmasdan Δx² + Δy² ni to‘g‘ridan-to‘g‘ri qo‘shmadingizmi — aks holda uzunlik emas, yuza birligi chiqadi va 0.001 kabi juda kichik qiymat hosil bo‘ladi.</li><li>Faqat Δy ni qo‘shmadingizmi (faqat yuqoriga-pastga harakat) — A = 0.1 da 1.0924 o‘rniga 0.4 chiqsa, gorizontal ulushni tushirib qoldirgansiz.</li><li>n = 2 dagi 1.0000 ni ko‘rib ‘egri chiziq to‘g‘ri ekan’ deb xulosa chiqarmang — nuqtalar hammasi y = 0 da bo‘lgani uchun egrilikni o‘tkazib yuborgansiz.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">Yuqoridagi ro‘yxat bunday kodni yozishda odatda uchraydigan xatolar turlari. Haqiqatan tekshirish uchun AI yozgan kodni <code>ai.py</code> sifatida saqlab, <a href="python/check_ai.py">check_ai.py</a> bilan etalon qiymatlar bilan solishtiring: <code>python check_ai.py ch04 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Tekshiruv savollari</h2>
+  <div class="quiz" data-right="맞아요. √(0.09 + 0.16) = √0.25 = 0.5. 3 : 4 : 5 직각삼각형입니다." data-wrong="그냥 더하면 안 돼요. 제곱해서 더한 다음 제곱근: √(0.3² + 0.4²)."><b>Savol 1. Gorizontali 0.3, vertikali 0.4 siljigan bo‘lakning uzunligi?</b><div class="opts"><button class="opt" data-ok="0">0.7</button><button class="opt" data-ok="1">0.5</button><button class="opt" data-ok="0">0.25</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. x = 0, 0.5, 1에서 sin이 모두 0이라 굽은 것을 못 봅니다. 너무 성기게 자르면 생기는 일이에요." data-wrong="x = 0, 0.5, 1에서 y 값을 계산해 보세요."><b>2-savol. A = 0.1, toʻlqin uzunligi 1 ni 2 boʻlakka boʻlsak, uzunlik nega 1.0000 chiqadi?</b><div class="opts"><button class="opt" data-ok="0">Egri chiziq haqiqatan to‘g‘ri bo‘lgani uchun</button><button class="opt" data-ok="1">Kesilgan nuqtalar hammasi y = 0 da bo‘lib, egrilikni o‘tkazib yuborgani uchun</button><button class="opt" data-ok="0">Hisoblash xatosi</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 곡선이 길어지니 길이 1 안에 들어가는 S자 한 번은 짧아집니다(A = 0.3이면 0.618)." data-wrong="파장 1짜리 곡선이 1.3207로 길어진다면, 길이 1로는 S자를 얼마나 만들 수 있을까요?"><b>Savol 3. Tana uzunligi 1 bo‘lgan ilon qattiqroq tebransa (A ni oshirsa), bitta S ning uzunligi qanday bo‘ladi?</b><div class="opts"><button class="opt" data-ok="0">Uzunroq bo‘ladi</button><button class="opt" data-ok="1">Qisqaroq bo‘ladi</button><button class="opt" data-ok="0">Xuddi shunday</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch04.html">Chop etish uchun faoliyat varaqasi (3 savol · tajriba yozuv jadvali · AI natijasini tekshirish jadvali · o‘qituvchi javoblari) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>Ilon tanasini qanday shaklda tebratishini bilib oldik. Lekin faqat tebranish bilan u oldinga siljimaydi. Keyingi bobda er va tarozi orasidagi ishqalanish ilonni qanday oldinga itarishini ko‘ramiz.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch03.html"><small>← oldingi bob</small>3-bob Burchaklarni qo‘shish</a><a class="next" href="ch05.html"><small>keyingi bob →</small>5-bob Ishqalanish nosimmetriyasi</a></div>
+
+<section id="kg" aria-label="Bilimlar indeksi">
+  <h3>Bilimlar indeksi</h3>
+  <dl><dt>Egri chiziq uzunligi</dt><dd>Egri chiziqni mayda to‘g‘ri bo‘laklarga bo‘lib, ularning uzunliklari yig‘indisi yig‘iladigan qiymat</dd><dt>Pifagor teoremasi</dt><dd>To‘g‘ri burchakli uchburchakda gipotenuza² = katet² + katet²</dd><dt>Limit</dt><dd>Bo‘laklarni cheksiz mayda qilganda yig‘indi yaqinlashadigan qiymat</dd></dl>
+  <p class="kicker">Barcha boblarning tushuncha va bog‘lanishlarini <a href="index.html#export">bosh sahifadagi to‘plamdan</a> olishingiz mumkin.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch04", "nodes": [{"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm"}, "page": "ch04", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "‖w‖ = √(w₁² + w₂²)"}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch04", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch04", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/orthogonality", "type": "Concept", "label": {"ko": "직각(직교)", "en": "Orthogonality"}, "page": "ch04", "anchor": "#situation", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "겹침 점수 0."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch04", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:method/s09-01", "type": "Method", "label": {"ko": "SUM", "en": "SUM"}, "page": "ch04", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "crime", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "범위의 숫자를 더하거나 평균을 구해요."}}, {"id": "lab:concept/curvature", "type": "Concept", "label": {"ko": "곡률", "en": "Curvature", "uz": "Egrilik"}, "page": "ch04", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["geom", "math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다."}}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics"}, "page": "ch04", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch04", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch04", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/inner-product-orthogonality", "type": "Topic", "label": {"ko": "내적과 직교", "en": "Inner products and orthogonality"}, "page": "ch04", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch04", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/spreadsheets-automation", "type": "Topic", "label": {"ko": "스프레드시트 자동화", "en": "Spreadsheet automation"}, "page": "ch04", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch04", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/orthogonality", "p": "lab:broader", "o": "lab:topic/inner-product-orthogonality", "anchor": "#situation", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:method/s09-01", "p": "lab:broader", "o": "lab:topic/spreadsheets-automation", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/curvature", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#kg", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/04","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"4장 구불구불한 몸은 얼마나 길까 — 곡선의 길이 · 뱀 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"뱀 수학 연구실 · creature_math_08_snake","schema:about":[{"@id":"lab:concept/norm"},{"@id":"lab:concept/token"},{"@id":"lab:concept/prompt"},{"@id":"lab:concept/orthogonality"},{"@id":"lab:term/judgment"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"‖w‖ = √(w₁² + w₂²)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/orthogonality","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"직각(직교)","@language":"ko"},{"@value":"Orthogonality","@language":"en"}],"skos:definition":[{"@value":"겹침 점수 0.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#situation","lab:broader":[{"@id":"lab:topic/inner-product-orthogonality"}],"skos:broader":[{"@id":"lab:topic/inner-product-orthogonality"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:method/s09-01","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"SUM","@language":"ko"},{"@value":"SUM","@language":"en"}],"skos:definition":[{"@value":"범위의 숫자를 더하거나 평균을 구해요.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/spreadsheets-automation"}],"skos:broader":[{"@id":"lab:topic/spreadsheets-automation"}]},{"@id":"lab:concept/curvature","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"곡률","@language":"ko"},{"@value":"Curvature","@language":"en"}],"skos:definition":[{"@value":"닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/inner-product-orthogonality","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"내적과 직교","@language":"ko"},{"@value":"Inner products and orthogonality","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/spreadsheets-automation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"스프레드시트 자동화","@language":"ko"},{"@value":"Spreadsheet automation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "4-bob bukilgan tana qanchalik uzun — egri chiziq uzunligi · ilon matematikasi laboratoriyasi", "number": "04", "series": "Ilon matematikasi laboratoriyasi · creature_math_08_snake", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/norm", "lab:concept/token", "lab:concept/prompt", "lab:concept/orthogonality", "lab:term/judgment"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_08_snake/ch04.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 4장 구불구불한 몸은 얼마나 길까 — 곡선의 길이 · 뱀 수학 연구실. 뱀 수학 연구실 · creature_math_08_snake, v1.1.", "title_ko": "4장 구불구불한 몸은 얼마나 길까 — 곡선의 길이 · 뱀 수학 연구실", "series_ko": "뱀 수학 연구실 · creature_math_08_snake", "suggestedCitation_ko": "안상선 (2026). 4장 구불구불한 몸은 얼마나 길까 — 곡선의 길이 · 뱀 수학 연구실. 뱀 수학 연구실 · creature_math_08_snake, v1.1.", "language": ["uz"], "translationOf": "ch04.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Matn · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">tanishtiruv</a>) · M-Robo kompaniyasi rahbari · Rasm: GPT image · Dvigatel <a href="js/snake-core.js">snake-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch04.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

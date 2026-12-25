@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch02.html", "en": "ch02.en.html", "zh": "ch02.zh.html", "ja": "ch02.ja.html", "uz": "ch02.uz.html", "ru": "ch02.ru.html", "vi": "ch02.vi.html"}, "cur": "en", "auto": true, "key": "creature_math_08_snake_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2: Why Does the Wave Flow to the Tail? — Traveling Waves · Snake Math Lab</title>
+<meta name="author" content="Ahn Sangsun (CEO, M-Robo Inc.)">
+<meta name="description" content="If you subtract time t inside the sine's parentheses (x ÷ λ − f·t), the S flows toward the tail. The speed of flow is c = λ × f.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Chapter 2 Why does the wave flow toward the tail? — traveling wave">
+<meta property="og:description" content="If you subtract time t inside the sine's parentheses (x ÷ λ − f·t), the S flows toward the tail. The speed of flow is c = λ × f.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_08_snake/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "물결은 왜 꼬리로 흘러갈까 — 진행파", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "뱀 수학 연구실"}, "teaches": ["진행파", "진동수", "위상차"], "url": "https://adminmrobo.github.io/creature_math_08_snake/ch02.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Chapter 2: Why Does the Wave Flow to the Tail? — Traveling Waves · Snake Math Lab">
+<meta name="dc.title" content="Chapter 2: Why Does the Wave Flow to the Tail? — Traveling Waves · Snake Math Lab">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Snake Math Lab · creature_math_08_snake">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch02.html"><link rel="alternate" hreflang="en" href="ch02.en.html"><link rel="alternate" hreflang="zh-CN" href="ch02.zh.html"><link rel="alternate" hreflang="ja" href="ch02.ja.html"><link rel="alternate" hreflang="uz" href="ch02.uz.html"><link rel="alternate" hreflang="ru" href="ch02.ru.html"><link rel="alternate" hreflang="vi" href="ch02.vi.html"><link rel="alternate" hreflang="x-default" href="ch02.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Chapter list"><a href="index.html">Home</a><a href="ch01.html">1 Sine waves</a><a href="ch02.html" class=on>2 Traveling waves</a><a href="ch03.html">3 Adding angles</a><a href="ch04.html">4 Length of a curve</a><a href="ch05.html">5 Friction asymmetry</a><a href="ch06.html">6 Fastest bending</a><a href="ch07.html">7 Curvature</a><a href="practice/">Final-chapter practice</a><a href="playground.html">Playground</a></nav>
+<div class="kicker">Snake Math Lab · Chapter 2</div>
+<h1>Why Does the Wave Flow to the Tail? — Traveling Waves</h1>
+<figure class="hero"><img src="img/scene_01_sia_wave.webp" alt="Sia lies on the floor and watches the snake bot. The S-shaped wave in its body flows from head toward tail, one part after another, and the snake bot slides forward in the opposite direction." width="1200" height="675"><figcaption>Sia lies on the floor and watches the snake bot. The S-shaped wave in its body flows from head toward tail, one part after another, and the snake bot slides forward in the opposite direction.</figcaption></figure>
+
+<div class="three">
+  <h3>For first-time readers — this chapter in three lines</h3>
+  <ol><li><b>What:</b> If you subtract time t inside the sine's parentheses (x ÷ λ − f·t), the S flows toward the tail. The speed of flow is c = λ × f.</li><li><b>Why it matters:</b> A snake bends the same spot on its body one after another, each a little later. This timing difference creates the wave, and as the wave travels backward, the body moves forward.</li><li><b>On the shop floor:</b> The stadium "wave" cheer, the wriggling of earthworms and fish, and timing the joints of a snake robot all follow the same principle.</li></ol>
+  <p class="note">You don't need to know code or formulas. The Python code is in the collapsible box at the bottom.</p>
+  <div class="map" aria-label="Overall map"><span class="">1 Sine waves</span><i>→</i><span class="on">2 Traveling waves</span><i>→</i><span class="">3 Adding angles</span><i>→</i><span class="">4 Length of a curve</span><i>→</i><span class="">5 Friction asymmetry</span><i>→</i><span class="">6 Fastest bending</span><i>→</i><span class="">7 Curvature</span></div>
+</div>
+<nav class="jump" aria-label="Jump within this chapter"><a href="#situation">① Situation</a><a href="#why">② Why</a><a href="#diagram">③ Diagram</a><a href="#experiment">④ Experiment</a><a href="#meaning">⑤ Meaning</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Prompt</a><a href="#quiz">⑧ Questions</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Situation — today's question</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Haru, have you ever done the stadium wave? People just stand up and sit down in place.</div></div><div class="say "><img src="img/cast/haru.png" alt="Haru" width="52" height="52"><div class="b"><span class="who">Haru</span>The wave goes all the way around the stadium! Because each person stands up a little after the one beside them.</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>That's a traveling wave. Each part of the snake's body also just swings left and right in place, but when the timing is delayed bit by bit, the S flows toward the tail.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Why this method</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Why this method</h3>
+      <p><b>The problem</b> — The S in Chapter 1 stays still. For the snake to move, the S shape has to travel along the body.</p>
+      <p><b>Limits of the earlier approach</b> — If you draw many S pictures in advance and flip through them, every time you change the speed you have to redraw the pictures.</p>
+      <p><b>The solution</b> — Put −f·t inside the parentheses: y = A·sin(2π(x ÷ λ − f·t)). As time passes, the same height appears at a larger x, so the crest moves toward the tail.</p>
+      <div class="easy"><b>Put simply</b> Hold one end of a rope and shake it, and the wave runs to the other end. Your hand only moved up and down in place.</div>
+    </div>
+    <div class="box math">
+      <h3>The assistant who struggles with math formulas asks for us</h3>
+      <div class="qa"><img src="img/cast/haru.png" alt="Haru"><div><b>Haru</b> Why does subtracting −f·t make the shape go toward the tail? Doesn't subtracting send it backward?</div></div>
+      <p class="school">In school math: shifting a function (y = f(x − a) moves it right by a)</p>
+      <div class="formula">y = A · sin(2π · (x ÷ λ − f · t))<br>For the inside to stay the same, x ÷ λ − f·t = constant → x = constant + λ·f·t<br>Wave speed c = λ × f</div>
+      <table class="parts"><tr><th>Pieces</th><th>How to read it and what it means</th></tr><tr><td><b>f (frequency)</b></td><td>How many times one part swings left and right per second. Period T = 1 ÷ f</td></tr><tr><td><b>− f·t</b></td><td>As time grows, the inside shrinks → the same value appears farther back (larger x)</td></tr><tr><td><b>c = λ × f</b></td><td>f waves pass each second and each one is λ long → it moves λ·f per second</td></tr><tr><td><b>Timing difference</b></td><td>Adjacent parts are delayed by 2π·Δx ÷ λ for a spacing Δx</td></tr></table>
+      <h3 style="margin-top:12px">Try it once with numbers</h3>
+      <ul class="calc"><li>λ = 1, f = 0.8 → wave speed c = 1 × 0.8 = <b>0.8</b> (0.8 body lengths per second)</li><li>At t = 0 the crest is at x = 0.25 → at t = 0.25 s, x = 0.25 + 0.8 × 0.25 = <b>0.45</b> → at t = 0.5 s, <b>0.65</b></li><li>48 segments, one wave on the body → timing difference between adjacent segments 360 ÷ 48 = <b>7.5 degrees</b></li><li>Time for one swing (period) = 1 ÷ 0.8 = <b>1.25 seconds</b></li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="Haru"><div><b>Haru</b> So subtraction means "that value arrives only after time passes." That's why the back copies a little later, and the wave goes to the tail.</div></div>
+    </div>
+  </div>
+  <p class="relax">It's fine to pause here. These same numbers come back in the experiment panel below and in the Python code.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Looking at it as a picture</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 280" role="img" aria-label="A diagram in which the same S moves bit by bit to the right (toward the tail) at t = 0, 0.25, 0.5 s, and the crest points move to 0.25, 0.45, 0.65. Above it, arrows show the body moving left (forward) and the wave moving right (backward)">
+<rect width="860" height="280" fill="#fff"/>
+<defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#5b6878"/></marker></defs>
+<line x1="80" y1="150" x2="800" y2="150" stroke="#c9d3dd"/>
+<path d="M80 150 C125 150 135 70 170 70 S215 150 260 150 S305 230 350 230 S395 150 440 150 S485 70 530 70 S575 150 620 150 S665 230 710 230 S755 150 800 150" fill="none" stroke="#2f7fb8" stroke-width="3" opacity=".9"/>
+<path d="M80 205 C110 230 120 230 152 230 S205 150 250 150 S295 70 332 70 S385 150 430 150 S475 230 512 230 S565 150 610 150 S655 70 692 70 S745 150 790 150" fill="none" stroke="#e0952f" stroke-width="3" opacity=".9"/>
+<path d="M80 150 C90 110 100 70 134 70" fill="none" stroke="#e2577f" stroke-width="3" opacity=".0"/>
+<circle cx="170" cy="70" r="7" fill="#2f7fb8"/><text x="150" y="58" font-size="15" fill="#2f7fb8">t = 0 : 0.25</text>
+<circle cx="332" cy="70" r="7" fill="#e0952f"/><text x="300" y="58" font-size="15" fill="#e0952f">t = 0.25 : 0.45</text>
+<line x1="185" y1="80" x2="318" y2="80" stroke="#5b6878" stroke-width="2" marker-end="url(#a2)"/>
+<text x="470" y="30" font-size="15" fill="#e2577f">The wave (crest) travels toward the tail at c = λ × f = 0.8</text>
+<line x1="560" y1="40" x2="700" y2="40" stroke="#e2577f" stroke-width="3" marker-end="url(#a2)"/>
+<text x="90" y="30" font-size="15" fill="#2f8f63">The snake's body moves toward the front (head)</text>
+<line x1="250" y1="40" x2="110" y2="40" stroke="#2f8f63" stroke-width="3" marker-end="url(#a2)"/>
+<text x="80" y="270" font-size="14" fill="#5b6878">x = 0 (head)</text><text x="720" y="270" font-size="14" fill="#5b6878">x = 1 (tail)</text>
+</svg><figcaption>Each segment only swings left and right in place, but since the timing lags bit by bit, the S flows toward the tail.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ Try it yourself</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Change the frequency f. How does the time for the crest (orange dot) to reach the tail change?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="AbaBot" width="52" height="52"><div class="b"><span class="who">AbaBot</span>If I double f, the wave doubles in speed, so the wavelength doubles too!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="Fruit Fly" width="52" height="52"><div class="b"><span class="who">Fruit Fly</span>The wavelength is the same though? You didn't touch the λ slider.</div></div><div class="say "><img src="img/cast/haru.png" alt="Haru" width="52" height="52"><div class="b"><span class="who">Haru</span>Since c = λ × f, doubling only f doubles c, and λ stays the same. The number of waves stays the same, they just travel faster.</div></div></div>
+  <div id="anim" data-hint="위는 지금의 몸, 아래는 시간(세로)에 따라 마루가 어디 있는지 보여 주는 띠입니다. 기울어진 점선의 기울기가 물결 빠르기입니다." data-alt="물결은 왜 꼬리로 흘러갈까 — 진행파 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?freq=1.2">Change these values in the 3D playground →</a>
+  <details class="fold"><summary>Watch again as a 15-second short <span class="sub">video/shorts/short_ch2.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch2.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="Chapter 2 15-second short: the question, the experiment screen, three numeric captions"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ What these numbers mean</h2>
+  <div class="cols"><div><h3>In everyday terms</h3><p>A stadium wave, a wheat field rippling in the wind, and a wave racing along a rope when one end is shaken are all traveling waves. The stalks (or people) stay in place, but the pattern moves.</p></div><div><h3>On the shop floor</h3><p>Snake robots and fish robots send the same sine command to each joint but shift the timing a little (phase difference). Speeds of seismic waves, sound, and light are also computed with c = λ × f.</p></div></div>
+  <div class="limit"><h3>Limits of this method — we kept it simple here</h3><p>Here we gave the whole body the same amplitude and the same timing difference. A real snake may move the head less and the rear more, and it changes the timing when the ground is slippery. Also, even if the wave goes backward, the body doesn't necessarily go forward — that requires the friction of Chapter 5.</p><p class="kicker" style="margin:6px 0 0">The wave speed c = λ·f is a basic relation for all waves. Snake-robot joint timing: Hirose, S. (1993) Biologically Inspired Robots: Snake-like Locomotors and Manipulators, Oxford University Press</p></div>
+  <div class="box" style="margin-top:14px"><h3>Further study — continue from other lab articles</h3><ul><li><a href="https://adminmrobo.github.io/greek_letters_lab/parts/part03.html">AbaBot's Greek letters special, Part 3 · ι κ λ μ</a> — wavelength λ = speed ÷ frequency</li><li><a href="https://adminmrobo.github.io/ai-nlp-data-analysis/08-3_transformer.html">Transformer (natural language analysis)</a> — sine and cosine waves whose rhythm differs at each position (positional encoding)</li></ul><p class="kicker" style="margin:6px 0 0">More articles: <a href="https://ahnboat.xyz/articlestudy/">ahnboat.xyz · Article &amp; Study</a> · <a href="https://adminmrobo.github.io/">adminmrobo.github.io</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Checking the same values in Python</h2>
+  <p>The code below is this chapter's calculation, copied as is. The output and figure from an actual run are included.</p>
+  <details class="fold"><summary>Look at the lesson's Python code (you don't need to understand it) <span class="sub">python/ch02_wave.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Code line</th><th>Meaning</th></tr><tr><td><code>np.sin(2 * np.pi * (x / lam - f * t))</code></td><td>x ÷ λ − f·t — as time passes, the same shape slides backward (toward larger x)</td></tr><tr><td><code>c = lam * f</code></td><td>Wave speed</td></tr><tr><td><code>pcolormesh(XX, TT, ...)</code></td><td>Horizontal = position along the body, vertical = time. How tilted the stripes are is the speed</td></tr></table>
+    <pre class="code"><code># Chapter 2 traveling wave — as time t increases, the S-shape flows toward the tail: y = A·sin(2π(x ÷ λ − f·t))
+# Run: python ch02_wave.py  →  ch02_wave.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+A, lam, f = 0.1, 1.0, 0.8              # amplitude, wavelength, oscillations per second (frequency)
+def y(x, t): return A * np.sin(2 * np.pi * (x / lam - f * t))
+c = lam * f
+print(f&quot;Wave speed c = wavelength × frequency = {lam} × {f} = {c:.2f} (body lengths per second: {c:.2f})&quot;)
+for t in (0.0, 0.25, 0.5):
+    crest = 0.25 + c * t               # position of the crest (highest point)
+    print(f&quot;t = {t} s: crest position x = 0.25 + {c} × {t} = {crest:.3f}, y there = {y(crest, t):.4f}&quot;)
+N = 48
+print(f&quot;With {N} segments, the phase difference between neighboring segments = 360 ÷ {N} = {360/N:.1f} degrees&quot;)
+print(f&quot;Time for one oscillation (period) = 1 ÷ {f} = {1/f:.2f} s&quot;)
+
+xs = np.linspace(0, 1, 300)
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 3.8), dpi=110)
+for t, col in ((0, &quot;#2f7fb8&quot;), (0.25, &quot;#e0952f&quot;), (0.5, &quot;#e2577f&quot;)):
+    a1.plot(xs, y(xs, t), color=col, label=f&quot;t = {t} s&quot;)
+    a1.plot(0.25 + c * t, A, &quot;o&quot;, color=col)
+a1.set_title(&quot;The S moves toward the tail (x grows)&quot;); a1.set_aspect(&quot;equal&quot;); a1.set_ylim(-0.25, 0.25); a1.legend(fontsize=8); a1.set_xlabel(&quot;x (0 = head, 1 = tail)&quot;)
+T = np.linspace(0, 2.5, 200); X = np.linspace(0, 1, 120); XX, TT = np.meshgrid(X, T)
+a2.pcolormesh(XX, TT, y(XX, TT), cmap=&quot;coolwarm&quot;, shading=&quot;auto&quot;)
+a2.plot(0.25 + c * T, T, &quot;k--&quot;, lw=1)
+a2.set_xlim(0, 1); a2.set_xlabel(&quot;x along the body&quot;); a2.set_ylabel(&quot;time t (s)&quot;); a2.set_title(f&quot;Crests travel at c = {c:.2f} body/s&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch02_wave.png&quot;)
+</code></pre>
+    <h3>Output when you run it</h3>
+    <div class="out">Wave speed c = wavelength × frequency = 1.0 × 0.8 = 0.80 (body lengths per second: 0.80)
+t = 0.0 s: crest position x = 0.25 + 0.8 × 0.0 = 0.250, y there = 0.1000
+t = 0.25 s: crest position x = 0.25 + 0.8 × 0.25 = 0.450, y there = 0.1000
+t = 0.5 s: crest position x = 0.25 + 0.8 × 0.5 = 0.650, y there = 0.1000
+With 48 segments, the phase difference between neighboring segments = 360 ÷ 48 = 7.5 degrees
+Time for one oscillation (period) = 1 ÷ 0.8 = 1.25 s</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_08_snake/blob/main/python/notebooks/ch02_wave.ipynb">Run it right away in Colab (no installation) →</a></p>
+  <figure class="result"><img src="img/py/ch02_wave.webp" alt="Why does the wave flow toward the tail — graph from running the traveling-wave Python code" loading="lazy"><figcaption class="kicker">Output of python/ch02_wave.py</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ If you want AI to write this code</h2>
+  <div class="prompt"><h3>The prompt that makes the code</h3><button class="btn copy">Copy prompt</button><pre>Write Python code (numpy, matplotlib) that computes a traveling wave on a snake body.
+- y = A × sin(2π × (x ÷ λ − f × t)), A = 0.1, λ = 1, f = 0.8. x = 0 is the head, x = 1 is the tail.
+- Print the wave speed c = λ × f.
+- For t = 0, 0.25, 0.5 s, print the position 0.25 + c × t where the crest (initially at x = 0.25) is, and the y at that position.
+- With 48 segments, print the phase difference between neighboring segments (degrees) and the period 1 ÷ f.
+- Two panels: left shows the body shape at three times with the crest points; right shows a color map (pcolormesh) with horizontal x and vertical t, with a dashed line where the crest travels. Use English for graph labels.</pre></div>
+  <div class="aicheck"><h3>AI judgment corner — check these first in AI-written code</h3><ol><li>Did you avoid writing the sign as + f·t? Then the wave moves toward the head and the snake crawls backward (at t = 0.25 the crest is at 0.05 instead of 0.45).</li><li>Did you avoid writing the wave speed as λ ÷ f? λ ÷ f = 1.25 is not a speed; it equals the period. The correct value is c = λ × f = 0.8.</li><li>Did you avoid multiplying time t outside the sin (A·t·sin…)? Then the wave doesn't flow; it only keeps growing.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">The list above shows typical mistakes when writing code like this. To check for real, save the AI-written code as <code>ai.py</code> and compare it with the reference values using <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch02 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Check questions</h2>
+  <div class="quiz" data-right="맞아요. c = λ × f = 0.5 × 2 = 1. 1초에 몸 길이만큼 물결이 흘러갑니다." data-wrong="1초에 물결 f = 2개가 지나가고, 하나의 길이가 λ = 0.5예요. 곱해 보세요."><b>Question 1. With wavelength λ = 0.5 and frequency f = 2, what is the wave speed c?</b><div class="opts"><button class="opt" data-ok="0">0.25</button><button class="opt" data-ok="1">1</button><button class="opt" data-ok="0">4</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 물결이 머리 쪽으로 가면 뱀은 뒤로 기어갑니다." data-wrong="+f·t면 시간이 갈수록 같은 값이 더 작은 x(머리 쪽)에서 나타나요."><b>Question 2. In y = A·sin(2π(x ÷ λ − f·t)), if you change − to +, which way does the wave go?</b><div class="opts"><button class="opt" data-ok="0">Toward the tail</button><button class="opt" data-ok="1">Toward the head</button><button class="opt" data-ok="0">It stops</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. T = 1 ÷ f = 1 ÷ 0.8 = 1.25초." data-wrong="주기는 진동수의 역수예요. 1 ÷ 0.8을 계산해 보세요."><b>Question 3. With frequency f = 0.8, what is the time for one oscillation (period)?</b><div class="opts"><button class="opt" data-ok="0">0.8 s</button><button class="opt" data-ok="1">1.25 s</button><button class="opt" data-ok="0">8 s</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch02.html">Printable worksheet (3 questions · experiment log · AI result check · teacher answers) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>The S-shape now flows. But if you draw the body as y = A·sin(x), increasing A makes the body stretch like a rubber band. The next chapter builds a body whose length does not change, like a real snake's.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch01.html"><small>← Previous</small>Ch. 1 Sine waves</a><a class="next" href="ch03.html"><small>Next →</small>Ch. 3 Adding angles</a></div>
+
+<section id="kg" aria-label="Knowledge index">
+  <h3>Knowledge index</h3>
+  <dl><dt>traveling wave</dt><dd>A wave whose shape moves at a steady speed. The medium (the segments) just oscillates in place</dd><dt>Frequency</dt><dd>How many times per second it oscillates, f. Period T = 1 ÷ f</dd><dt>Phase difference</dt><dd>How much later a neighboring point does the same motion, measured as an angle</dd></dl>
+  <p class="kicker">The concepts and relationships of every chapter are available in the <a href="index.html#export">bundle on the home page</a>.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch02", "nodes": [{"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch02", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/multi-head", "type": "Concept", "label": {"ko": "머리 (멀티헤드)", "en": "Multi-head attention"}, "page": "ch02", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다."}}, {"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm"}, "page": "ch02", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "‖w‖ = √(w₁² + w₂²)"}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch02", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch02", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/curvature", "type": "Concept", "label": {"ko": "곡률", "en": "Curvature"}, "page": "ch02", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["geom", "math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다."}}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/multi-head-attention", "type": "Topic", "label": {"ko": "멀티헤드 어텐션", "en": "Multi-head attention"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics"}, "page": "ch02", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch02", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/multi-head", "p": "lab:broader", "o": "lab:topic/multi-head-attention", "anchor": "#meaning", "confidence": "medium"}, {"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#why", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/curvature", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#kg", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"2장 물결은 왜 꼬리로 흘러갈까 — 진행파 · 뱀 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"뱀 수학 연구실 · creature_math_08_snake","schema:about":[{"@id":"lab:concept/prompt"},{"@id":"lab:concept/multi-head"},{"@id":"lab:concept/norm"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/token"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/multi-head","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"머리 (멀티헤드)","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"skos:definition":[{"@value":"셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/multi-head-attention"}],"skos:broader":[{"@id":"lab:topic/multi-head-attention"}]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"‖w‖ = √(w₁² + w₂²)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/curvature","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"곡률","@language":"ko"},{"@value":"Curvature","@language":"en"}],"skos:definition":[{"@value":"닫힌 길로 평행이동하고 돌아왔을 때 화살표가 돌아간 정도. 좌표로 지울 수 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/multi-head-attention","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"멀티헤드 어텐션","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Chapter 2: Why Does the Wave Flow to the Tail? — Traveling Waves · Snake Math Lab", "number": "02", "series": "Snake Math Lab · creature_math_08_snake", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/prompt", "lab:concept/multi-head", "lab:concept/norm", "lab:term/judgment", "lab:concept/token"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_08_snake/ch02.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 2장 물결은 왜 꼬리로 흘러갈까 — 진행파 · 뱀 수학 연구실. 뱀 수학 연구실 · creature_math_08_snake, v1.1.", "title_ko": "2장 물결은 왜 꼬리로 흘러갈까 — 진행파 · 뱀 수학 연구실", "series_ko": "뱀 수학 연구실 · creature_math_08_snake", "suggestedCitation_ko": "안상선 (2026). 2장 물결은 왜 꼬리로 흘러갈까 — 진행파 · 뱀 수학 연구실. 뱀 수학 연구실 · creature_math_08_snake, v1.1.", "language": ["en"], "translationOf": "ch02.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">about</a>) · CEO, M-Robo Inc. · Illustrations: GPT Image · Engine <a href="js/snake-core.js">snake-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch02.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>
